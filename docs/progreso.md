@@ -82,7 +82,9 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 
 ## Icono de Windows
 
-Está dibujado a mano en `herramientas/dibujos/icono.mjs`, a 16, 24, 32 y 48. El de 256 es el de 32 ampliado ocho veces. **Falta aprobarlo y aplicarlo**: la app todavía sale con el de Electron.
+Está dibujado a mano en `herramientas/dibujos/icono.mjs`, a 16, 24, 32 y 48. El de 256 es el de 32 ampliado ocho veces. Aprobado el 2026-12-23. `npm run dibujos` los junta en `recursos/icono.ico`, que es el que carga la ventana.
+
+Windows lo usa en la ventana, la barra de tareas y Alt+Tab, también con `npm run dev`. Al preparar el paquete habrá que incluir la carpeta `recursos/` y poner el mismo archivo como icono del programa. Si en la fase 2 cambia el logo, hay que redibujarlo.
 
 Lo que pedirá la Microsoft Store al preparar el paquete (MSIX), según Microsoft a 2026-12-23. Los tamaños están en píxeles:
 
