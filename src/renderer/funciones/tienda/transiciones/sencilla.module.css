@@ -1,0 +1,44 @@
+/* El texto cambia de golpe. A su lado, dos compuertas se cierran sobre la portada y se abren con la nueva: se
+   juntan en el fotograma 3, que es cuando se cambia una por otra. */
+.nueva {
+  background: none;
+}
+
+.nueva::before {
+  --hoja: round(50% * (1 - max(var(--fotograma) - 3, 3 - var(--fotograma)) / 3), var(--pixel-escena));
+  position: absolute;
+  inset: 0 0 0 calc(var(--sangria) + var(--ancho-texto) - var(--pixel-escena) * 64);
+  z-index: 1;
+  background: linear-gradient(
+    var(--panel) calc(var(--hoja) - var(--pixel-escena)),
+    var(--agua-5) 0 var(--hoja),
+    transparent 0 calc(100% - var(--hoja)),
+    var(--agua-5) 0 calc(100% - var(--hoja) + var(--pixel-escena)),
+    var(--panel) 0
+  );
+  image-rendering: pixelated;
+  mask:
+    url('../imagenes/fundido.png') 0 0 / calc(var(--pixel-escena) * 64) repeat-y,
+    linear-gradient(currentColor, currentColor) calc(var(--pixel-escena) * 64) 0 no-repeat;
+  content: '';
+}
+
+.nueva > img {
+  clip-path: inset(0 calc((3 - var(--fotograma)) * 100%) 0 0);
+}
+
+.vieja > img {
+  clip-path: inset(0 calc((var(--fotograma) - 2) * 100%) 0 0);
+}
+
+.vieja > div {
+  visibility: hidden;
+}
+
+/* En ventanas pequeñas la portada llega hasta el texto: las compuertas la tapan entera por detrás de él. */
+@container (width < 58rem) {
+  .nueva::before {
+    left: 0;
+    mask: none;
+  }
+}

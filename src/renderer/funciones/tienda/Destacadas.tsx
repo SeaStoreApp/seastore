@@ -1,8 +1,10 @@
-import { useEffect, useState, type FocusEvent, type KeyboardEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FocusEvent, type KeyboardEvent } from 'react'
 import type { App } from '../../../compartido'
 import { Boton, DatosApp, Marco } from '../../componentes'
 import { textos } from '../../textos'
 import estilos from './Destacadas.module.css'
+import { EFECTOS, Selector, type Efecto } from './transiciones'
+import { usarRelevo } from './usarRelevo'
 
 /** Tiempo que se queda cada app antes de dar paso a la siguiente. */
 const ESPERA = 9000
@@ -16,21 +18,18 @@ interface Props {
 export function Destacadas({ apps, alAbrir }: Props) {
   const publicadas = apps.filter(({ estado }) => estado === 'publicada')
   const total = publicadas.length
-  const [{ actual, anterior }, setPaso] = useState<{ actual: number; anterior?: number }>({ actual: 0 })
+  const [efecto, setEfecto] = useState<Efecto>('ola')
+  const { capa, nueva, vieja } = EFECTOS[efecto]
+  const { actual, anterior = actual, fotograma, enMarcha, irA } = usarRelevo(total, EFECTOS[efecto])
   const [raton, setRaton] = useState(false)
   const [teclado, setTeclado] = useState(false)
   const parada = raton || teclado
-
-  const irA = (destino: number) => {
-    const siguiente = (destino + total) % total
-    if (siguiente !== actual) setPaso({ actual: siguiente, anterior: actual })
-  }
 
   useEffect(() => {
     if (parada || total < 2) return
     const reloj = window.setInterval(() => {
       if (document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      setPaso({ actual: (actual + 1) % total, anterior: actual })
+      irA(actual + 1)
     }, ESPERA)
     return () => window.clearInterval(reloj)
   }, [parada, actual, total])
@@ -44,6 +43,12 @@ export function Destacadas({ apps, alAbrir }: Props) {
   // Un clic también deja el foco puesto, pero no la para: solo cuenta quien se mueve con el teclado.
   const alEnfocar = ({ target }: FocusEvent) => setTeclado(target.matches(':focus-visible'))
 
+  // Al elegir una transición se enseña en el momento.
+  const probar = (elegido: Efecto) => {
+    setEfecto(elegido)
+    irA(actual + 1)
+  }
+
   return (
     <section
       className={estilos.destacadas}
@@ -56,11 +61,17 @@ export function Destacadas({ apps, alAbrir }: Props) {
     >
       <Marco>
         <div className={estilos.dentro}>
-          <div className={estilos.apps} aria-live={parada ? 'polite' : 'off'}>
+          <div className={estilos.apps} aria-live={parada ? 'polite' : 'off'} style={{ '--fotograma': fotograma } as CSSProperties}>
             {publicadas.map((app, i) => (
               <article
                 key={app.id}
-                className={`${estilos.app} ${i === actual ? estilos.actual : i === anterior ? estilos.anterior : ''} ${anterior === undefined ? '' : estilos.releva}`}
+                className={`${estilos.app} ${
+                  i === actual
+                    ? `${estilos.actual} ${anterior === actual ? '' : nueva}`
+                    : i === anterior
+                      ? `${estilos.anterior} ${vieja}`
+                      : ''
+                }`}
                 inert={i !== actual}
               >
                 <img className={estilos.portada} src={app.portada} alt="" draggable={false} />
@@ -72,7 +83,9 @@ export function Destacadas({ apps, alAbrir }: Props) {
                 </div>
               </article>
             ))}
+            {enMarcha && capa && <div className={`${estilos.capa} ${capa}`} />}
           </div>
+          {total > 1 && <Selector elegido={efecto} alElegir={probar} />}
           {total > 1 && (
             <div className={estilos.controles}>
               <div className={estilos.izquierda}>

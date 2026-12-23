@@ -6,6 +6,7 @@
 /* Donde empieza el texto, a la derecha de la flecha. Los puntos van debajo, en la misma línea. */
 .dentro {
   --sangria: calc(var(--pixel) * 46);
+  --ancho-texto: calc(var(--pixel) * 200);
 }
 
 /* Las apps van una encima de otra y ocupan hasta el canto interior del marco. */
@@ -21,6 +22,7 @@
   align-items: center;
   overflow: hidden;
   background: var(--agua-1);
+  isolation: isolate;
   visibility: hidden;
 }
 
@@ -33,26 +35,13 @@
   z-index: 1;
 }
 
-/* La nueva cuaja sobre la anterior píxel a píxel, sin fundidos. */
-.actual.releva {
-  animation: cuajar var(--duracion-relevo) step-end;
-  image-rendering: pixelated;
-  mask-size: calc(var(--pixel) * 4);
-}
-
-@keyframes cuajar {
-  0% {
-    mask-image: url('./imagenes/trama-1.png');
-  }
-  25% {
-    mask-image: url('./imagenes/trama-2.png');
-  }
-  50% {
-    mask-image: url('./imagenes/trama-3.png');
-  }
-  75% {
-    mask-image: url('./imagenes/trama-4.png');
-  }
+/* Lo que pasa por delante al cambiar de app. Las flechas y los puntos quedan encima. */
+.capa {
+  position: absolute;
+  inset: calc(var(--pixel) * -1);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 /* La portada se amplía como las escenas. Si no cabe entera se recorta por arriba y por abajo, y si sobra
@@ -72,10 +61,11 @@
 
 .texto {
   position: relative;
+  z-index: 2;
   display: grid;
   justify-items: start;
   gap: calc(var(--pixel) * 5);
-  width: calc(var(--pixel) * 200);
+  width: var(--ancho-texto);
   margin: 0 0 calc(var(--pixel) * 10) var(--sangria);
 }
 
@@ -157,12 +147,9 @@
     font: var(--letra-pagina);
   }
 
-  .texto {
-    width: calc(var(--pixel) * 230);
-  }
-
   .dentro {
     --sangria: calc(var(--pixel) * 64);
+    --ancho-texto: calc(var(--pixel) * 230);
   }
 }
 
@@ -171,6 +158,7 @@
 @container (width < 58rem) {
   .dentro {
     --sangria: calc(var(--pixel) * 14);
+    --ancho-texto: calc(var(--pixel) * 148);
   }
 
   .apps {
@@ -182,7 +170,6 @@
   }
 
   .texto {
-    width: calc(var(--pixel) * 148);
     margin-bottom: calc(var(--pixel) * 32);
   }
 

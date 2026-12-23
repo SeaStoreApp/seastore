@@ -1,0 +1,26 @@
+/* La masa de burbujas es más alta que la ventanilla: la tapa entera un instante. La app nueva empieza en
+   una línea que siempre queda detrás de ella. */
+.capa::before,
+.nueva {
+  --alto: round(up, 100% + var(--pixel-escena) * 108, var(--pixel-escena));
+  --y: round(down, 100% - (100% + var(--alto)) * var(--fotograma) / 24, var(--pixel-escena));
+}
+
+/* Los dos bordes se montan sobre la masa. */
+.capa::before {
+  position: absolute;
+  top: var(--y);
+  width: 100%;
+  height: var(--alto);
+  padding: calc(var(--pixel-escena) * 44) 0 calc(var(--pixel-escena) * 48);
+  background:
+    url('../imagenes/transicion-burbujas-arriba.png') 0 0 / calc(var(--pixel-escena) * 256) repeat-x border-box,
+    url('../imagenes/transicion-burbujas-abajo.png') 0 100% / calc(var(--pixel-escena) * 256) repeat-x border-box,
+    url('../imagenes/transicion-burbujas.png') 0 0 / calc(var(--pixel-escena) * 256) content-box;
+  image-rendering: pixelated;
+  content: '';
+}
+
+.nueva {
+  clip-path: inset(calc(var(--y) + var(--alto) / 2) 0 0 0);
+}

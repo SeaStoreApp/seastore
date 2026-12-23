@@ -59,8 +59,7 @@
   --ancho-desplazar: calc(var(--pixel) * 6);
 
   --duracion-corta: 90ms;
-  /* Lo que tarda una app destacada en dar paso a la siguiente y una vuelta de la ola de carga. */
-  --duracion-relevo: 450ms;
+  /* Una vuelta de la ola de carga. */
   --duracion-carga: 1100ms;
 
   color-scheme: dark;
@@ -76,7 +75,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duracion-corta: 0ms;
-    --duracion-relevo: 0ms;
     --duracion-carga: 0ms;
   }
 }

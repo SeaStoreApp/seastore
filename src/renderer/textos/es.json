@@ -17,6 +17,12 @@
   "proximamente": "Próximamente",
   "tienda": {
     "titulo": "Tienda",
+    "pruebaTransicion": {
+      "titulo": "Transición de prueba",
+      "ola": "A. Ola",
+      "burbujas": "B. Burbujas",
+      "sencilla": "C. Sencilla"
+    },
     "vacia": {
       "titulo": "Todavía no hay apps",
       "texto": "Aquí aparecerán las apps de SeaStore. Todas son gratuitas.",

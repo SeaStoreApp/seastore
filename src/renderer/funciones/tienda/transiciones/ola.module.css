@@ -1,0 +1,22 @@
+/* La app nueva empieza en una línea que siempre queda bajo el agua. La ola es más ancha que el texto, así
+   que nunca se ven a la vez trozos de los dos. */
+.capa::before,
+.nueva {
+  --ancho: calc(var(--pixel-escena) * 424);
+  --x: calc(round(down, (100% + var(--ancho)) * var(--fotograma) / 24, var(--pixel-escena)) - var(--ancho));
+}
+
+.capa::before {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--ancho);
+  height: calc(var(--pixel-escena) * 320);
+  background: url('../imagenes/transicion-ola.png') calc(var(--ancho) * mod(round(down, var(--fotograma) / 2, 1), 4) * -1) 0 / 400% 100%;
+  image-rendering: pixelated;
+  content: '';
+}
+
+.nueva {
+  clip-path: inset(0 calc(100% - var(--x) - var(--pixel-escena) * 200) 0 0);
+}
