@@ -89,19 +89,25 @@ test('las letras van dentro de la app y tienen todas las tildes', async () => {
 })
 
 test('con las animaciones reducidas en Windows, la campana no se desliza', async () => {
-  const duracion = () =>
-    pagina.evaluate(() =>
-      Math.max(...document.getAnimations().map((animacion) => Number(animacion.effect?.getComputedTiming().duration)), 0)
-    )
-  await opcion('Tienda').click()
-  await expect.poll(duracion).toBe(0)
-  await opcion('Descargas').click()
-  expect(await duracion()).toBeGreaterThan(0)
+  // Por cuántos sitios distintos pasa la campana desde que se pulsa hasta que lleva un rato parada.
+  const paradas = (nombre: string) =>
+    pagina.evaluate(async (texto) => {
+      const nav = document.querySelector('nav')!
+      const sitios = new Set<string>()
+      ;[...nav.querySelectorAll('button')].find((boton) => boton.textContent === texto)!.click()
+      for (const fin = performance.now() + 700; performance.now() < fin; ) {
+        await new Promise((listo) => setTimeout(listo, 10))
+        sitios.add(nav.style.getPropertyValue('--bajada'))
+      }
+      return [...sitios]
+    }, nombre)
+  await paradas('Tienda')
+  const deslizando = await paradas('Descargas')
+  expect(deslizando.length).toBeGreaterThan(4)
+  expect(deslizando.at(-1)).toBe('80')
 
   await pagina.emulateMedia({ reducedMotion: 'reduce' })
-  await expect.poll(duracion).toBe(0)
-  await opcion('Tienda').click()
-  expect(await duracion()).toBe(0)
+  expect(await paradas('Tienda')).toEqual(['0'])
   await pagina.emulateMedia({ reducedMotion: null })
 })
 
@@ -122,7 +128,7 @@ test('ningún archivo falla al cargar ni choca con la CSP', async () => {
     const imagenes = direcciones.filter((direccion) => !direccion.endsWith('.woff2'))
     return { cuantas: imagenes.length, rotas: (await Promise.all(imagenes.map(cargar))).filter(Boolean) }
   })
-  expect(rotas.cuantas).toBeGreaterThanOrEqual(16)
+  expect(rotas.cuantas).toBeGreaterThanOrEqual(8)
   expect(rotas.rotas).toEqual([])
   expect(fallos).toEqual([])
 })

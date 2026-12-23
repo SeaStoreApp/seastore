@@ -1,0 +1,109 @@
+import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
+
+let app: ElectronApplication
+let pagina: Page
+const fallos: string[] = []
+
+test.beforeAll(async ({}, info) => {
+  app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
+  app.on('window', (ventana) => {
+    ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text()))
+    ventana.on('pageerror', (error) => fallos.push(String(error)))
+  })
+  pagina = await app.firstWindow()
+  await pagina.waitForLoadState()
+})
+
+test.afterAll(async () => {
+  await app?.close()
+})
+
+const SECCIONES = ['Tienda', 'Biblioteca', 'Descargas']
+const ir = (nombre: string) => pagina.getByRole('navigation').getByRole('button', { name: nombre }).click()
+
+/** Lo que muestran ahora mismo los lienzos del menú y de la escena. */
+const dibujos = () => pagina.evaluate(() => [...document.querySelectorAll('canvas')].map((lienzo) => lienzo.toDataURL()))
+const esperar = (ms: number) => new Promise((listo) => setTimeout(listo, ms))
+
+/** Cuántos dibujos distintos se ven en cada lienzo en varias miradas seguidas. */
+async function distintos(miradas = 6, cada = 250): Promise<number[]> {
+  const vistos: string[][] = []
+  for (let i = 0; i < miradas; i++) {
+    vistos.push(await dibujos())
+    await esperar(cada)
+  }
+  return vistos[0]!.map((_, i) => new Set(vistos.map((lienzos) => lienzos[i])).size)
+}
+
+test('el mar del menú y el fondo de cada sección se mueven', async () => {
+  for (const seccion of SECCIONES) {
+    await ir(seccion)
+    await esperar(1000)
+    const [menu, escena] = await distintos()
+    expect(menu).toBeGreaterThan(3)
+    expect(escena).toBeGreaterThan(3)
+  }
+  expect(fallos).toEqual([])
+})
+
+test('los botones del menú no se mueven y se pueden pulsar', async () => {
+  const sitios = () =>
+    pagina.evaluate(() =>
+      [...document.querySelectorAll('nav button')].map((boton) => {
+        const { x, y, width, height } = boton.getBoundingClientRect()
+        const encima = document.elementFromPoint(x + width / 2, y + height / 2)
+        return [x, y, width, height, boton.contains(encima)]
+      })
+    )
+  const primero = await sitios()
+  expect(primero.map((sitio) => sitio[4])).toEqual([true, true, true])
+  for (let i = 0; i < 5; i++) {
+    await esperar(200)
+    expect(await sitios()).toEqual(primero)
+  }
+})
+
+test('cada píxel del dibujo ocupa un número entero de píxeles de la pantalla', async () => {
+  const lados = await pagina.evaluate(() =>
+    [...document.querySelectorAll('canvas')].map((lienzo) => {
+      const { width, height } = lienzo.getBoundingClientRect()
+      return [(width / lienzo.width) * devicePixelRatio, (height / lienzo.height) * devicePixelRatio, getComputedStyle(lienzo).imageRendering]
+    })
+  )
+  for (const [ancho, alto, ampliado] of lados) {
+    expect(ancho).toBeCloseTo(Math.round(Number(ancho)), 3)
+    expect(alto).toBeCloseTo(Math.round(Number(alto)), 3)
+    expect(ampliado).toBe('pixelated')
+  }
+})
+
+test('con la ventana oculta se para, y al volver sigue', async () => {
+  // Playwright hace creer a la página que siempre está a la vista, así que el aviso de Windows se imita.
+  const ocultar = (oculta: boolean) =>
+    pagina.evaluate((valor) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: valor })
+      document.dispatchEvent(new Event('visibilitychange'))
+    }, oculta)
+  await ocultar(true)
+  expect(await distintos()).toEqual([1, 1])
+  await ocultar(false)
+  for (const cuantos of await distintos()) expect(cuantos).toBeGreaterThan(3)
+})
+
+test('con las animaciones reducidas en Windows se queda quieta, dibujada entera, y siempre igual', async () => {
+  await pagina.emulateMedia({ reducedMotion: 'reduce' })
+  const quietas: string[][] = []
+  for (const seccion of [...SECCIONES, ...SECCIONES]) {
+    await ir(seccion)
+    await esperar(100)
+    expect(await distintos(4)).toEqual([1, 1])
+    quietas.push(await dibujos())
+  }
+  expect(quietas.slice(3)).toEqual(quietas.slice(0, 3))
+  expect(new Set(quietas.flat()).size).toBe(6)
+
+  await pagina.emulateMedia({ reducedMotion: null })
+  await esperar(1000)
+  for (const cuantos of await distintos()) expect(cuantos).toBeGreaterThan(3)
+  expect(fallos).toEqual([])
+})
