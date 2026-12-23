@@ -2,6 +2,7 @@
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import * as escenas from './escenas.mjs'
+import { ico } from './icono.mjs'
 import * as menu from './menu.mjs'
 
 const interfaz = resolve(import.meta.dirname, '../../src/renderer')
@@ -50,5 +51,8 @@ for (const [modulo, imagenes] of Object.entries({ componentes, animacion })) {
   for (const [nombre, dibujar] of Object.entries(imagenes)) writeFileSync(resolve(carpeta, `${nombre}.png`), dibujar().png())
   console.log(`${Object.keys(imagenes).length} imágenes en src/renderer/${modulo}/imagenes/`)
 }
+
+writeFileSync(resolve(import.meta.dirname, '../../recursos/icono.ico'), ico())
+console.log('El icono de Windows en recursos/icono.ico')
 
 writeFileSync(resolve(interfaz, 'animacion/imagenes/plano.json'), JSON.stringify(escenas.plano()) + '\n')
