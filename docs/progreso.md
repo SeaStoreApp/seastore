@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0, 1, 2, 3, 4, 5 y 6 terminadas. La siguiente es la 7, GitHub.
+**Fase 1:** partes 0 a 7 terminadas. La siguiente es la 8, el cierre de la fase.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -17,7 +17,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 4 | Tienda | Terminada |
 | 5 | Ficha de app y sello | Terminada |
 | 6 | Biblioteca y Descargas | Terminada |
-| 7 | GitHub | Pendiente |
+| 7 | GitHub | Terminada |
 | 8 | Cierre de la fase | Pendiente |
 
 ## Decisiones y motivos
@@ -46,6 +46,9 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | En la Biblioteca solo salen apps de la Store | Una web no se instala, así que no hay nada que detectar |
 | 2026-12-23 | Detrás de la Biblioteca y de Descargas llenas, el fondo va atenuado y sin el pulpo ni la grúa | Lo mismo que se decidió en la Tienda con el puesto: entre los paneles asomaban trozos sueltos |
 | 2026-12-23 | Código público en una organización gratuita de GitHub | El plan gratuito solo permite proteger `main` y usar Pages en repositorios públicos |
+| 2026-12-23 | La organización se llama `SeaStoreApp` | `SeaStore` ya estaba cogido en GitHub. La app se sigue llamando SeaStore |
+| 2026-12-23 | El repositorio no lleva licencia | Se puede ver el código, pero no se da permiso para usarlo |
+| 2026-12-23 | Se publican el nombre del autor de los commits y los documentos de `docs/` | Aprobado antes de subir nada, tras revisar todo el historial |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
 
@@ -123,6 +126,16 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Movido a `componentes/`** sin cambiar su aspecto, para no repetirlo: el botón con aviso, los dibujos de estado y la lista de novedades. Comparadas las capturas de antes y después, la Tienda y las fichas salen idénticas.
 - **Por decidir en la fase 4:** la ficha de una app instalada sigue diciendo «Obtener en Microsoft Store». Pasará a «Abrir» cuando SeaStore detecte lo instalado.
 - **Falta comprobar:** la app con un lector de pantalla, el botón de la Microsoft Store en la versión instalada y el aviso en un ordenador que de verdad no la tenga.
+
+## GitHub (parte 7)
+
+- **Repositorio:** [SeaStoreApp/seastore](https://github.com/SeaStoreApp/seastore), público. Solo se suben `main` y la rama de cada tarea.
+- **Comprobaciones:** `.github/workflows/comprobar.yml` pasa en un Windows limpio lo mismo que `npm run e2e`. Tarda unos dos minutos.
+- **Para cambiar `main`:** rama, propuesta (pull request), «Comprobaciones» en verde y unirla a mano. Ya no se puede subir nada directamente, tampoco siendo administrador.
+- **La regla** se llama «Proteger main» y está en Settings → Rules → Rulesets. Pide que la rama esté al día con `main`, así que a veces hay que pulsar «Update branch» antes de unir.
+- **Probado** con un cambio roto a propósito: el botón de unir quedó desactivado. Se cerró sin unir y se borró su rama.
+- **El Windows de GitHub** trae las animaciones apagadas, una pantalla de 1024 de ancho y ninguna Microsoft Store. Las pruebas no deben dar por hecho lo contrario.
+- **Visto de paso, sin tocar:** en ventanas estrechas, al final de la lista de la Biblioteca se recortan 0,7 píxeles del borde de la última app. No se aprecia.
 
 ## Icono de Windows
 

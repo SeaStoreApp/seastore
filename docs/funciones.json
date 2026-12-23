@@ -46,14 +46,14 @@
     "fase": 1,
     "descripcion": "GitHub repite las comprobaciones y pasa las pruebas de extremo a extremo",
     "comoSeComprueba": "Subir un cambio y ver el resultado en GitHub",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "main-protegida",
     "fase": 1,
     "descripcion": "En main solo entra código con las comprobaciones en verde y fusionado a mano",
     "comoSeComprueba": "Subir un cambio roto y ver que GitHub no deja fusionarlo",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "navegacion",
