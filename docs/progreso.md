@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0, 1, 2, 3, 4 y 5 terminadas. La 6, la Biblioteca y Descargas, está hecha en la rama `parte-6-biblioteca` y pendiente de aprobar.
+**Fase 1:** partes 0, 1, 2, 3, 4, 5 y 6 terminadas. La siguiente es la 7, GitHub.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -16,7 +16,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 3 | Estilo y menú | Terminada |
 | 4 | Tienda | Terminada |
 | 5 | Ficha de app y sello | Terminada |
-| 6 | Biblioteca y Descargas | Hecha, por aprobar |
+| 6 | Biblioteca y Descargas | Terminada |
 | 7 | GitHub | Pendiente |
 | 8 | Cierre de la fase | Pendiente |
 
