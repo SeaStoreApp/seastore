@@ -32,7 +32,7 @@
     "fase": 1,
     "descripcion": "Se pide confirmación para git push y para editar tests/contrastados/",
     "comoSeComprueba": "Pedir ambas cosas y ver que aparece la pregunta",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "permiso-denegar",
