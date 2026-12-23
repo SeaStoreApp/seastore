@@ -13,7 +13,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 | 1 | Muestra: icono y portada de la Calculadora | Aprobada el 2026-12-23 |
 | 2a | Canalizaciones y REBT Suite | Aprobada el 2026-12-23 |
 | 2b | Asistente SEA y Planner SEA | Aprobada el 2026-12-23 |
-| 2c | Scratchy SEA y hoja con los seis iconos | Hecha, pendiente de aprobar |
+| 2c | Scratchy SEA y hoja con los seis iconos | Aprobada el 2026-12-23 |
 | 3 | Animaciones del cofre y de las burbujas | Por hacer |
 
 El plan aprobado de las partes 1 a 8 de la fase 1 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
