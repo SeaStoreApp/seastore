@@ -193,7 +193,7 @@
     "fase": 2,
     "descripcion": "Una imagen aprobada nunca se sobrescribe sin avisar",
     "comoSeComprueba": "Cambiar el dibujo de una imagen aprobada, pasar npm run dibujos y ver que avisa y no la toca",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-cupo",
@@ -207,7 +207,7 @@
     "fase": 2,
     "descripcion": "Un script comprueba el nombre y el tamaño de cada imagen",
     "comoSeComprueba": "Pasarlo con una imagen de tamaño incorrecto y ver que falla",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-logo",

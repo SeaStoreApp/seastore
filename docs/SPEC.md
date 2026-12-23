@@ -455,7 +455,7 @@ Claude dibuja las imágenes por código, píxel a píxel, con la calidad del pul
 
 **`portada.png` · 480×270.** Cada una es una escena propia, dentro del mundo marino de SeaStore, con profundidad, luz y un detalle que recordar. No es un icono en grande.
 
-El título no se tapa: la izquierda se oscurece hasta el color del panel. Lo importante va entre las columnas 250 y 418 y las filas 65 a 205, porque la Tienda recorta la portada por arriba y por abajo.
+El título no se tapa: la izquierda se oscurece hasta el color del panel. Lo importante va entre las columnas 262 y 418 y las filas 65 a 205, y lo secundario puede llegar a la 440: la Tienda recorta la portada por arriba y por abajo, y en una ventana pequeña también por la derecha.
 
 | App | Color | Silueta del icono | Escena de la portada | Detalle que recordar |
 |---|---|---|---|---|

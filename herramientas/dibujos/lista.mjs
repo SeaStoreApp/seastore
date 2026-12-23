@@ -1,5 +1,7 @@
 // Todas las imágenes que dibuja `npm run dibujos` y dónde va cada una.
 import { Buffer } from 'node:buffer'
+import calculadoraIcono from './apps/calculadora-electrica/icono.mjs'
+import calculadoraPortada from './apps/calculadora-electrica/portada.mjs'
 import * as bocetos from './bocetos.mjs'
 import * as burbujas from './burbujas.mjs'
 import * as escenas from './escenas.mjs'
@@ -70,6 +72,12 @@ const funcionTienda = {
   'transicion-burbujas-abajo': burbujas.transicionBurbujasAbajo
 }
 
+/** Los definitivos: cada uno en su archivo. Sustituyen al boceto con el mismo nombre. */
+const definitivos = {
+  'calculadora-electrica/icono': calculadoraIcono,
+  'calculadora-electrica/portada': calculadoraPortada
+}
+
 /** Iconos, portadas y capturas de las apps, en la ruta que les da el catálogo. */
 const catalogo = {
   ...Object.fromEntries(
@@ -78,7 +86,8 @@ const catalogo = {
       [`${id}/portada`, () => bocetos.portada(id)],
       ...Array.from({ length: bocetos.CAPTURAS[id] ?? 0 }, (_, i) => [`${id}/captura-${i + 1}`, () => bocetos.captura(id, i)])
     ])
-  )
+  ),
+  ...definitivos
 }
 
 const carpetas = {
