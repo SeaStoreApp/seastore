@@ -22,6 +22,9 @@ const componentes = {
   'menu-juegos': tienda.menuJuegos,
   'menu-web': tienda.menuWeb,
   'menu-store': tienda.menuStore,
+  'menu-flecha': tienda.menuFlecha,
+  'menu-reproducir': tienda.menuReproducir,
+  'menu-sello': tienda.menuSello,
   borrar: tienda.borrar,
   campana: menu.campana,
   'campana-luz': menu.campanaLuz,
@@ -70,11 +73,12 @@ const funcionTienda = {
   'transicion-burbujas-abajo': burbujas.transicionBurbujasAbajo
 }
 
-/** Iconos y portadas de las apps, en la ruta que les da el catálogo. */
+/** Iconos, portadas y capturas de las apps, en la ruta que les da el catálogo. */
 const catalogo = Object.fromEntries(
   apps.IDS.flatMap((id) => [
     [`${id}/icono`, () => apps.icono(id)],
-    [`${id}/portada`, () => apps.portada(id)]
+    [`${id}/portada`, () => apps.portada(id)],
+    ...Array.from({ length: apps.CAPTURAS[id] ?? 0 }, (_, i) => [`${id}/captura-${i + 1}`, () => apps.captura(id, i)])
   ])
 )
 

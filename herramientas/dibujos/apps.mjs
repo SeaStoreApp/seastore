@@ -1,4 +1,4 @@
-// Iconos (64×64) y portadas (480×270) provisionales de las apps, con el nombre y el tamaño finales. Son
+// Iconos (64×64), portadas (480×270) y capturas (1280×720) provisionales de las apps, con el nombre y el tamaño finales. Son
 // bocetos sobre una carta náutica, con su recuadro discontinuo, para que nadie los tome por definitivos.
 import { Lienzo } from './lienzo.mjs'
 import { C } from './paleta.mjs'
@@ -10,9 +10,13 @@ const APPS = {
   'scratchy-sea': { tonos: ['#40307a', '#7a5cc9', '#a78bfa', '#ddd6fe'], dibujar: rasca },
   'asistente-sea': { tonos: ['#1d4073', '#3b7dd0', '#60a5fa', '#bfdbfe'], dibujar: cuaderno },
   'rebt-suite': { tonos: ['#6b3410', '#c26a26', '#fb923c', '#fed7aa'], dibujar: cuadroElectrico },
-  'planner-sea': { tonos: ['#6d2148', '#c04486', '#f472b6', '#fbcfe8'], dibujar: tablero }
+  'planner-sea': { tonos: ['#6d2148', '#c04486', '#f472b6', '#fbcfe8'], dibujar: tablero },
+  'app-de-ejemplo': { tonos: ['#5b4630', '#a9865a', '#e2c08d', '#f7e6c8'], dibujar: concha }
 }
 export const IDS = Object.keys(APPS)
+
+/** Cuántas capturas tiene cada una. Las demás enseñan cómo queda una ficha sin ninguna. */
+export const CAPTURAS = { 'calculadora-electrica': 2, canalizaciones: 3, 'app-de-ejemplo': 3 }
 
 /**
  * Plantilla de 48×48 que se dibuja a la escala `e`. El mismo dibujo sirve para el icono y, más grande y
@@ -157,6 +161,26 @@ function tablero(p, [sombra, medio, base, luz]) {
   })
 }
 
+/** Una concha: no se parece a ninguna app de verdad. */
+function concha(p, [sombra, medio, base, luz]) {
+  const borde = (i, r) => {
+    const a = Math.PI * (1.09 + (i / 8) * 0.82)
+    return [24 + Math.cos(a) * r, 40 + Math.sin(a) * r * 1.1]
+  }
+  const puntas = Array.from({ length: 9 }, (_, i) => borde(i, 23))
+  p.rect(14, 38, 20, 7, medio)
+  p.rect(16, 43, 16, 2, sombra)
+  for (const [x, y] of puntas) p.disco(x, y, 4.4, medio)
+  p.poligono([[20, 44], ...puntas, [28, 44]], base)
+  for (const [x, y] of puntas) p.disco(x, y - 0.6, 3.4, base)
+  for (let i = 0; i < 9; i++) {
+    const [x, y] = borde(i, 24)
+    p.linea(24, 41, x, y, luz, 1)
+    if (i < 8) p.linea(24, 41, ...borde(i + 0.5, 22), medio, 1.4)
+  }
+  p.disco(24, 41, 3.4, luz)
+}
+
 /** Recuadro discontinuo de boceto, con las esquinas marcadas. */
 function recuadro(l, x, y, ancho, alto, trazo, color, esquina) {
   for (let i = 0; i < ancho; i++) if (i % (trazo * 2) < trazo) for (const j of [0, alto - 1]) l.punto(x + i, y + j, color)
@@ -218,9 +242,81 @@ export function portada(id) {
   for (const [x, y, a, b] of [[x0 + w + 8, y0, 1, h], [x0 + w + 6, y0, 5, 1], [x0 + w + 6, y0 + h - 1, 5, 1]]) l.rect(x, y, a, b, C.agua5)
   for (let y = y0 + 12; y < y0 + h - 4; y += 12) l.rect(x0 + w + 7, y, 3, 1, C.agua5)
 
-  const rotulo = 'BOCETO PROVISIONAL'
-  const inicio = x0 + Math.round((w - rotulo.length * 6) / 2)
-  l.rect(inicio - 4, y0 - 4, rotulo.length * 6 + 7, 9, C.panel)
-  ;[...rotulo].forEach((letra, i) => l.sprite(inicio + i * 6, y0 - 3, LETRAS[letra] ?? [], { '#': C.agua6 }))
+  rotular(l, x0 + Math.round(w / 2), y0 - 3, C.panel)
   return l
+}
+
+/** «BOCETO PROVISIONAL», centrado en `x`. */
+function rotular(l, x, y, fondo) {
+  const rotulo = 'BOCETO PROVISIONAL'
+  const inicio = x - Math.round((rotulo.length * 6) / 2)
+  l.rect(inicio - 4, y - 1, rotulo.length * 6 + 7, 9, fondo)
+  ;[...rotulo].forEach((letra, i) => l.sprite(inicio + i * 6, y, LETRAS[letra] ?? [], { '#': C.agua6 }))
+}
+
+/**
+ * Esquema de una ventana con los colores de la app. Mide 1280×720, como una captura de verdad: se dibuja
+ * a un cuarto y se amplía. `cual` elige entre un formulario, una lista y un gráfico.
+ */
+export function captura(id, cual) {
+  const { tonos, dibujar } = APPS[id]
+  const [sombra, medio, base] = tonos
+  const l = new Lienzo(320, 180, C.fondo)
+  const linea = (x, y, ancho, color = C.agua5) => l.rect(x, y, ancho, 3, color)
+
+  l.rect(0, 0, 320, 14, C.panel)
+  l.rect(6, 5, 4, 4, base)
+  linea(14, 6, 46, C.agua6)
+  for (const x of [288, 298, 308]) l.rect(x, 5, 4, 4, C.agua5)
+  l.rect(0, 14, 320, 1, C.agua4)
+
+  const vistas = [
+    () => {
+      for (let i = 0; i < 4; i++) {
+        linea(20, 32 + i * 28, 38 + ((i * 17) % 30))
+        l.rect(20, 38 + i * 28, 118, 13, C.panel)
+        l.rect(20, 50 + i * 28, 118, 1, i === 1 ? base : C.agua4)
+        linea(25, 43 + i * 28, 24 + ((i * 23) % 40), C.blanco)
+      }
+      l.rect(20, 146, 54, 13, base)
+      linea(30, 151, 34, sombra)
+      l.rect(160, 30, 140, 130, C.panel)
+      l.trama(160, 30, 140, 130, sombra, (x, y) => 0.7 - Math.hypot(x - 230, y - 80) / 90)
+      dibujar(plantilla(l, 206, 56, 1), tonos)
+      linea(196, 124, 68, C.blanco)
+      linea(208, 132, 44)
+    },
+    () => {
+      linea(20, 28, 70, C.blanco)
+      for (let i = 0; i < 6; i++) {
+        l.rect(20, 40 + i * 20, 280, 16, i === 2 ? C.agua4 : C.panel)
+        l.rect(20, 40 + i * 20, 3, 16, i === 2 ? base : medio)
+        l.rect(30, 45 + i * 20, 6, 6, i % 3 === 0 ? base : C.agua5)
+        linea(44, 46 + i * 20, 60 + ((i * 31) % 50), C.blanco)
+        linea(180, 46 + i * 20, 30 + ((i * 13) % 26))
+        linea(262, 46 + i * 20, 26, i === 2 ? base : C.agua6)
+      }
+    },
+    () => {
+      linea(20, 28, 54, C.blanco)
+      l.rect(20, 38, 190, 122, C.panel)
+      for (let y = 56; y < 150; y += 20) for (let x = 28; x < 204; x += 4) l.rect(x, y, 2, 1, C.agua4)
+      ;[46, 70, 58, 88, 64, 40, 76].forEach((alto, i) => {
+        l.rect(32 + i * 24, 148 - alto, 14, alto, i === 3 ? base : medio)
+        l.rect(32 + i * 24, 148 - alto, 14, 2, tonos[3])
+      })
+      l.rect(28, 148, 176, 1, C.agua6)
+      for (let i = 0; i < 3; i++) {
+        l.rect(222, 38 + i * 42, 78, 38, C.panel)
+        linea(230, 46 + i * 42, 30)
+        l.rect(230, 56 + i * 42, 40 - i * 8, 8, i === 0 ? base : C.agua6)
+      }
+    }
+  ]
+  vistas[cual % vistas.length]()
+  rotular(l, 160, 168, C.fondo)
+
+  const grande = new Lienzo(1280, 720)
+  for (let y = 0; y < 720; y++) for (let x = 0; x < 1280; x++) grande.pixeles[y * 1280 + x] = l.color(x >> 2, y >> 2)
+  return grande
 }
