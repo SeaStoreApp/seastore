@@ -2,6 +2,10 @@
 import { Buffer } from 'node:buffer'
 import calculadoraIcono from './apps/calculadora-electrica/icono.mjs'
 import calculadoraPortada from './apps/calculadora-electrica/portada.mjs'
+import canalizacionesIcono from './apps/canalizaciones/icono.mjs'
+import canalizacionesPortada from './apps/canalizaciones/portada.mjs'
+import rebtIcono from './apps/rebt-suite/icono.mjs'
+import rebtPortada from './apps/rebt-suite/portada.mjs'
 import * as bocetos from './bocetos.mjs'
 import * as burbujas from './burbujas.mjs'
 import * as escenas from './escenas.mjs'
@@ -75,7 +79,11 @@ const funcionTienda = {
 /** Los definitivos: cada uno en su archivo. Sustituyen al boceto con el mismo nombre. */
 const definitivos = {
   'calculadora-electrica/icono': calculadoraIcono,
-  'calculadora-electrica/portada': calculadoraPortada
+  'calculadora-electrica/portada': calculadoraPortada,
+  'canalizaciones/icono': canalizacionesIcono,
+  'canalizaciones/portada': canalizacionesPortada,
+  'rebt-suite/icono': rebtIcono,
+  'rebt-suite/portada': rebtPortada
 }
 
 /** Iconos, portadas y capturas de las apps, en la ruta que les da el catálogo. */
