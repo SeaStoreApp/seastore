@@ -88,35 +88,35 @@
     "fase": 1,
     "descripcion": "La Tienda muestra una app destacada que va rotando",
     "comoSeComprueba": "Esperar a que cambie y cambiarla a mano",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "tienda-categorias",
     "fase": 1,
     "descripcion": "La Tienda filtra por Electricidad, Estudios y Juegos",
     "comoSeComprueba": "Elegir cada categoría y ver solo sus apps",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "tienda-buscador",
     "fase": 1,
     "descripcion": "El buscador encuentra apps aunque se escriba sin tildes",
     "comoSeComprueba": "Buscar \"electrica\" y encontrar la Calculadora eléctrica",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "tienda-olas",
     "fase": 1,
     "descripcion": "El fondo de la Tienda tiene olas animadas muy suaves",
     "comoSeComprueba": "Mirar la Tienda durante unos segundos",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "estados-pantalla",
     "fase": 1,
     "descripcion": "Hay pantallas cuidadas para los estados vacío, cargando, sin conexión y error",
     "comoSeComprueba": "Forzar cada estado y mirarlo",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "accesibilidad",

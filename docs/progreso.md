@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0, 1, 2 y 3 terminadas. La siguiente es la 4, la Tienda.
+**Fase 1:** partes 0, 1, 2 y 3 terminadas. La 4, la Tienda, está hecha en la rama `parte-4-tienda` y espera el visto bueno.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -14,7 +14,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 1 | Una ventana que se abre | Terminada |
 | 2 | Protecciones automáticas | Terminada |
 | 3 | Estilo y menú | Terminada |
-| 4 | Tienda | Pendiente |
+| 4 | Tienda | Hecha, por aprobar |
 | 5 | Ficha de app y sello | Pendiente |
 | 6 | Biblioteca y Descargas | Pendiente |
 | 7 | GitHub | Pendiente |
@@ -36,6 +36,9 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | Todo el dibujo se mide en píxeles propios (`--pixel`) | Con Windows al 125 %, 2 px serían 2,5 de la pantalla y el pixel art saldría irregular. `tema/pixel.ts` lo ajusta |
 | 2026-12-23 | Sin barra de título de Windows: sus botones flotan sobre la app | Una franja gris o blanca encima rompía el estilo |
 | 2026-12-23 | La animación del mar se pinta en dos lienzos pequeños, sin la librería Motion | Un píxel del lienzo es un píxel del dibujo, así que nada queda entre dos píxeles. Motion, que pide la especificación para la interfaz, mueve elementos de la página y no fotogramas |
+| 2026-12-23 | La Tienda usa el mar ya aprobado, sin las tres capas de fondo de la especificación | Se pidió no tocar el fondo. Detrás de las tarjetas va sin el puesto y atenuado, para que no compita con ellas |
+| 2026-12-23 | La destacada rota entre todas las apps publicadas | El catálogo de la especificación no tiene ningún campo para elegir destacadas |
+| 2026-12-23 | Buscar mira siempre en todas las categorías | Buscando dentro de una, una app de otra parecería no existir |
 | 2026-12-23 | Código público en una organización gratuita de GitHub | El plan gratuito solo permite proteger `main` y usar Pages en repositorios públicos |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
@@ -78,7 +81,17 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 | Con las animaciones reducidas | 0,05 % | 0 % |
 
 - **Falta comprobar:** la opción de Windows que reduce las animaciones, activándola de verdad. Solo se ha simulado.
-- **Para la parte 4:** la escena de la Tienda vacía ya tiene cielo y mar propios. Al añadir las tres capas del fondo animado hay que decidir si la sustituyen.
+
+## Tienda (parte 4)
+
+- **Datos:** son inventados y están en `src/main/catalogo/datos.ts`. Llegan a la interfaz por el IPC, así que en la fase 4 solo cambia su origen. Los resúmenes de las apps son un borrador por revisar.
+- **Ver cada estado:** `npm run estado vacio`, `cargando`, `sin-conexion` o `error`. No funciona en la app empaquetada.
+- **Destacada:** cambia cada 9 segundos (`ESPERA`, en `Destacadas.tsx`). Con las animaciones reducidas no cambia sola.
+- **Provisional:** al abrir una app sale el aviso «La ficha de… todavía no está hecha». Se quita en la parte 5, en `Listado.tsx`.
+- **Imágenes de las apps:** son bocetos rotulados que dibuja `npm run dibujos`, en `src/renderer/public/apps/`. Tienen el nombre y el tamaño finales. Quien las sustituya en la fase 2 tiene que quitarlas antes de `generar.mjs`, o las pisaría.
+- **Portadas:** la Tienda las recorta por arriba y por abajo. Lo importante tiene que caber en las 140 filas centrales y a la derecha.
+- **Cortes por tamaño:** los `@container` nuevos van en `rem`, que son ocho píxeles del dibujo. En píxeles fijos se descolocaban con Windows al 125 %.
+- **Falta comprobar:** la app con un lector de pantalla, y el consumo del fondo con las tarjetas delante.
 
 ## Pendiente de decidir
 
