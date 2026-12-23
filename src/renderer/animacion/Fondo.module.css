@@ -58,6 +58,13 @@
   }
 }
 
+/* Aquí el texto ocupa todo el ancho (HorizonteApp.module.css) y el dibujo quedaría debajo. */
+@container (width < 24rem) {
+  .horizonte > * {
+    display: none;
+  }
+}
+
 .icono {
   position: absolute;
   right: calc(var(--pixel-escena) * var(--margen-motivo));
