@@ -4,3 +4,5 @@ PROMPT_UNICO_SEASTORE.md
 node_modules/
 out/
 dist/
+test-results/
+playwright-report/

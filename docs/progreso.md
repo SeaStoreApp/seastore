@@ -4,14 +4,14 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** parte 0 terminada. Sigue la parte 1.
+**Fase 1:** parte 1 hecha en la rama `parte-1-ventana`, a falta de probarla y aprobarla. Después se une a `main` y sigue la parte 2.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
 | Parte | Contenido | Estado |
 |---|---|---|
 | 0 | Especificación y carpeta | Terminada |
-| 1 | Una ventana que se abre | Pendiente |
+| 1 | Una ventana que se abre | Hecha, sin aprobar |
 | 2 | Protecciones automáticas | Pendiente |
 | 3 | Estilo y menú | Pendiente |
 | 4 | Tienda | Pendiente |
@@ -33,6 +33,24 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | Código público en una organización gratuita de GitHub | El plan gratuito solo permite proteger `main` y usar Pages en repositorios públicos |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
+
+## Prueba técnica: detectar y abrir apps de la Store (2026-12-23)
+
+Hecha con Electron 45.8.2 en desarrollo y la Calculadora de Windows 11.2607.0.0, instalada desde la Store.
+
+| Qué se probó | Resultado |
+|---|---|
+| `app.getApplicationNameForProtocol('ms-calculator:')` | `"Calculadora"`: la detecta |
+| Lo mismo con un protocolo inventado | `""`: no la da por instalada |
+| `shell.openExternal('ms-calculator:')` | Abre la Calculadora |
+| `app.getApplicationInfoForProtocol` | Da error con apps de la Store: no usarla |
+
+Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El nombre que devuelve Windows está traducido, así que solo sirve para saber si hay algo instalado, no para identificar la app.
+
+## Para `CLAUDE.md` (parte 2)
+
+- No usar `await app.whenReady()` en el nivel superior de `src/main/index.ts`: la app se queda bloqueada sin ventana y sin mostrar ningún error.
+- `npm run dev` usa una CSP más abierta que la app compilada, porque la recarga al guardar lo necesita. La estricta se comprueba con `npm run e2e`.
 
 ## Pendiente de decidir
 
