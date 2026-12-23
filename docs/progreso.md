@@ -6,6 +6,8 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 **Fase 1:** parte 0 terminada. Sigue la parte 1.
 
+El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
+
 | Parte | Contenido | Estado |
 |---|---|---|
 | 0 | Especificación y carpeta | Terminada |
