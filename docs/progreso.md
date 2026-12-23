@@ -12,7 +12,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 |---|---|---|
 | 1 | Muestra: icono y portada de la Calculadora | Aprobada el 2026-12-23 |
 | 2a | Canalizaciones y REBT Suite | Aprobada el 2026-12-23 |
-| 2b | Asistente SEA y Planner SEA | Por hacer |
+| 2b | Asistente SEA y Planner SEA | Hecha, pendiente de aprobar |
 | 2c | Scratchy SEA y hoja con los seis iconos | Por hacer |
 | 3 | Animaciones del cofre y de las burbujas | Por hacer |
 

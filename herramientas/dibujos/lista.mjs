@@ -1,9 +1,13 @@
 // Todas las imágenes que dibuja `npm run dibujos` y dónde va cada una.
 import { Buffer } from 'node:buffer'
+import asistenteIcono from './apps/asistente-sea/icono.mjs'
+import asistentePortada from './apps/asistente-sea/portada.mjs'
 import calculadoraIcono from './apps/calculadora-electrica/icono.mjs'
 import calculadoraPortada from './apps/calculadora-electrica/portada.mjs'
 import canalizacionesIcono from './apps/canalizaciones/icono.mjs'
 import canalizacionesPortada from './apps/canalizaciones/portada.mjs'
+import plannerIcono from './apps/planner-sea/icono.mjs'
+import plannerPortada from './apps/planner-sea/portada.mjs'
 import rebtIcono from './apps/rebt-suite/icono.mjs'
 import rebtPortada from './apps/rebt-suite/portada.mjs'
 import * as bocetos from './bocetos.mjs'
@@ -83,7 +87,11 @@ const definitivos = {
   'canalizaciones/icono': canalizacionesIcono,
   'canalizaciones/portada': canalizacionesPortada,
   'rebt-suite/icono': rebtIcono,
-  'rebt-suite/portada': rebtPortada
+  'rebt-suite/portada': rebtPortada,
+  'asistente-sea/icono': asistenteIcono,
+  'asistente-sea/portada': asistentePortada,
+  'planner-sea/icono': plannerIcono,
+  'planner-sea/portada': plannerPortada
 }
 
 /** Iconos, portadas y capturas de las apps, en la ruta que les da el catálogo. */
