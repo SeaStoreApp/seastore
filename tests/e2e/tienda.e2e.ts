@@ -96,6 +96,38 @@ test('con las animaciones reducidas en Windows no cambia sola, pero sí a mano',
   await pagina.emulateMedia({ reducedMotion: null })
 })
 
+for (const nombre of ['A. Ola', 'B. Burbujas', 'C. Sencilla']) {
+  test(`transición ${nombre}: dura menos de un segundo, atiende a varias pulsaciones y el marco no se mueve`, async () => {
+    const enMarcha = () => destacadas().locator('article').evaluateAll((apps) => apps.filter((app) => app.checkVisibility({ visibilityProperty: true })).length)
+    const marco = () => destacadas().boundingBox()
+    const quieto = await marco()
+
+    await pagina.getByRole('group', { name: 'Transición de prueba' }).getByRole('button', { name: nombre }).click()
+    await expect(destacada()).toHaveText('Canalizaciones')
+    expect(await enMarcha()).toBe(2)
+    expect(await marco()).toEqual(quieto)
+
+    // Cuatro pulsaciones seguidas sin esperar a que acabe: ni se pierde ninguna ni vuelve a empezar.
+    for (const app of ['Asistente SEA', 'REBT Suite', 'Calculadora eléctrica', 'Canalizaciones']) {
+      await boton('App siguiente').click()
+      await expect(destacada()).toHaveText(app)
+      expect(await marco()).toEqual(quieto)
+    }
+    await pagina.clock.runFor(1000)
+    expect(await enMarcha()).toBe(1)
+    await expect(destacada()).toHaveText('Canalizaciones')
+    expect(await marco()).toEqual(quieto)
+  })
+}
+
+test('con las animaciones reducidas cambia sin efecto', async () => {
+  await pagina.emulateMedia({ reducedMotion: 'reduce' })
+  await boton('App siguiente').click()
+  await expect(destacadas().locator('article:visible')).toHaveCount(1)
+  await expect(destacada()).toHaveText('Canalizaciones')
+  await pagina.emulateMedia({ reducedMotion: null })
+})
+
 test('cada tarjeta dice qué es, su categoría, si es web o de la Store y si aún no ha salido', async () => {
   await expect(tarjetas()).toHaveCount(6)
   const calculadora = tarjetas().filter({ hasText: 'Calculadora eléctrica' })
