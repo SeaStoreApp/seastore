@@ -4,14 +4,14 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** parte 1 hecha en la rama `parte-1-ventana`, a falta de probarla y aprobarla. Después se une a `main` y sigue la parte 2.
+**Fase 1:** partes 0 y 1 terminadas. Sigue la parte 2.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
 | Parte | Contenido | Estado |
 |---|---|---|
 | 0 | Especificación y carpeta | Terminada |
-| 1 | Una ventana que se abre | Hecha, sin aprobar |
+| 1 | Una ventana que se abre | Terminada |
 | 2 | Protecciones automáticas | Pendiente |
 | 3 | Estilo y menú | Pendiente |
 | 4 | Tienda | Pendiente |
