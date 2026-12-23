@@ -1,6 +1,7 @@
-import { app, BrowserWindow, Menu, nativeTheme, session } from 'electron'
+import { app, BrowserWindow, Menu, nativeTheme, screen, session } from 'electron'
 import { join } from 'node:path'
 import { registrarIpc } from './ipc'
+import { medidaMinima } from './medidas'
 import { registrarEsquema, servirPaginas } from './paginas'
 import { esPaginaPropia, PAGINA_INICIAL } from './rutas'
 
@@ -39,8 +40,7 @@ async function abrirVentana(): Promise<void> {
     icon: join(import.meta.dirname, '../../recursos/icono.ico'),
     width: 1280,
     height: 720,
-    minWidth: 960,
-    minHeight: 600,
+    ...medidaMinima(screen.getPrimaryDisplay().workAreaSize),
     // Los botones de Windows flotan sobre la interfaz. El alto es `--alto-barra` en tema.css.
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#00000000', symbolColor: 'white', height: 36 },
