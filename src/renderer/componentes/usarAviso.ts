@@ -11,5 +11,7 @@ export function usarAviso(): [visible: boolean, avisar: () => void] {
     const reloj = window.setTimeout(() => setVeces(0), DURACION)
     return () => window.clearTimeout(reloj)
   }, [veces])
+  // Al irse a otra sección la pantalla solo se esconde: sin esto, el aviso seguiría ahí al volver.
+  useEffect(() => () => setVeces(0), [])
   return [veces > 0, () => setVeces((antes) => antes + 1)]
 }

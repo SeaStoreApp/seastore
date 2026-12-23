@@ -180,6 +180,15 @@ test('al pulsar el sello se ve qué se comprobó, con qué, en qué versión y c
   await expect(boton('Cálculos comprobados')).toBeFocused()
 })
 
+test('un doble clic en el sello lo abre y no lo cierra', async () => {
+  await abrir('App de ejemplo')
+  // Junto al borde: ahí el segundo clic cae fuera de la ventana del sello, que ya está encima.
+  await boton('Cálculos comprobados').dblclick({ position: { x: 8, y: 8 }, delay: 50 })
+  await expect(dialogo('Cálculos comprobados: App de ejemplo')).toBeVisible()
+  await pagina.mouse.click(8, 300)
+  await expect(dialogo('Cálculos comprobados: App de ejemplo')).toHaveCount(0)
+})
+
 test('al volver, la Tienda sigue en la misma posición y con el foco en la app', async () => {
   await tarjeta('Scratchy SEA').scrollIntoViewIfNeeded()
   const antes = await desplazamiento()

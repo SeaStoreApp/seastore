@@ -26,7 +26,8 @@ export function Dialogo({ etiqueta, alCerrar, entero = false, children }: Props)
       aria-label={etiqueta}
       // En desarrollo, React lo cierra y lo vuelve a abrir al montarlo: ese aviso no cuenta.
       onClose={() => !dialogo.current?.open && alCerrar()}
-      onClick={(evento) => evento.target === evento.currentTarget && alCerrar()}
+      // El segundo clic de un doble clic no cuenta: el primero es el que lo ha abierto.
+      onClick={(evento) => evento.target === evento.currentTarget && evento.detail < 2 && alCerrar()}
     >
       {children}
     </dialog>

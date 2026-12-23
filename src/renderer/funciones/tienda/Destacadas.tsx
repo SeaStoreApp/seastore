@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type FocusEvent, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent } from 'react'
 import type { App } from '../../../compartido'
 import { Boton, DatosApp, Marco } from '../../componentes'
 import { textos } from '../../textos'
@@ -21,6 +21,13 @@ export function Destacadas({ apps, alAbrir }: Props) {
   const [raton, setRaton] = useState(false)
   const [teclado, setTeclado] = useState(false)
   const parada = raton || teclado
+  const caja = useRef<HTMLDivElement>(null)
+
+  // La app que sale se desactiva: si el foco estaba en su botón, pasa al de la nueva para no perderse.
+  useLayoutEffect(() => {
+    if (caja.current?.querySelector('[inert] :focus'))
+      caja.current.querySelector<HTMLElement>('article:not([inert]) button')?.focus({ preventScroll: true })
+  }, [actual])
 
   useEffect(() => {
     if (parada || total < 2) return
@@ -52,7 +59,7 @@ export function Destacadas({ apps, alAbrir }: Props) {
     >
       <Marco>
         <div className={estilos.dentro}>
-          <div className={estilos.apps} aria-live={parada ? 'polite' : 'off'} style={{ '--avance': avance } as CSSProperties}>
+          <div ref={caja} className={estilos.apps} aria-live={parada ? 'polite' : 'off'} style={{ '--avance': avance } as CSSProperties}>
             {publicadas.map((app, i) => (
               <article
                 key={app.id}

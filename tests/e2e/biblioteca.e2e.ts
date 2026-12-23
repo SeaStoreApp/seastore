@@ -167,6 +167,17 @@ test('Abrir dice que aún no funciona, y no abre nada', async () => {
   expect(app.windows()).toHaveLength(1)
 })
 
+test('el aviso de Abrir no sigue ahí al volver de otra sección', async () => {
+  await abrirCon('')
+  await boton('Abrir').click()
+  await expect(contenido().getByText('Todavía no se puede abrir')).toBeVisible()
+  await menu('Descargas').click()
+  await expect(titulo()).toHaveText('Descargas')
+  await menu('Biblioteca').click()
+  await expect(boton('Abrir')).toBeVisible()
+  await expect(contenido().getByText('Todavía no se puede abrir')).toHaveCount(0)
+})
+
 test('mientras se cargan se dice, y si falla se puede reintentar sin perder el foco', async () => {
   await abrirCon('biblioteca-cargando')
   await expect(contenido().getByRole('heading', { name: 'Ordenando tu biblioteca' })).toBeVisible()
