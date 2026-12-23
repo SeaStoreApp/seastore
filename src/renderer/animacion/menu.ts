@@ -1,14 +1,12 @@
 import { AJUSTES } from './ajustes'
 import { ATADO_Y, Boya } from './boya'
 import { Burbujas } from './burbujas'
-import { ruido } from './calculo'
+import { ruido, umbral } from './calculo'
 import { color, fondo, hoja, plano } from './imagenes'
 import { enCalma, type Medidas, type Pieza } from './motor'
 import { alturaOla } from './olas'
 import { Travesia } from './peces'
 
-/** Filas del lienzo que asoman por encima de la superficie. Es `--sobra-arriba` en Fondo.module.css. */
-const CIELO = 10
 /** De una sección a la siguiente y sitio de la campana en la primera, como en MenuLateral.module.css. */
 const [FILA, CAMPANA] = [40, 35]
 const FONDO_MENU = 190
@@ -81,11 +79,11 @@ export class Menu implements Pieza {
     if (u === 1) this.viaje = undefined
   }
 
-  pintar(ctx: CanvasRenderingContext2D, { ancho, alto }: Medidas): void {
-    const mar = alto - CIELO
+  pintar(ctx: CanvasRenderingContext2D, { ancho, alto, sobra }: Medidas): void {
+    const mar = alto - sobra
     const { colores } = this
     ctx.save()
-    ctx.translate(0, CIELO)
+    ctx.translate(0, sobra)
 
     ctx.fillStyle = colores.agua
     ctx.fillRect(0, 14, ancho, mar - 14)
@@ -96,18 +94,18 @@ export class Menu implements Pieza {
     fondo(ctx, 'menu-suelo', 1, mar)
     for (const b of this.burbujas) b.pintar(ctx, 0, mar)
 
-    this.pintarSuperficie(ctx, ancho)
+    this.pintarSuperficie(ctx, ancho, sobra)
     this.pintarBoya(ctx)
     ctx.restore()
   }
 
-  private pintarSuperficie(ctx: CanvasRenderingContext2D, ancho: number): void {
+  private pintarSuperficie(ctx: CanvasRenderingContext2D, ancho: number, sobra: number): void {
     const { colores } = this
     const alturas = Array.from({ length: ancho }, (_, x) => Math.round(alturaOla(x, this.tiempo, this.viveza)))
     ctx.fillStyle = colores.agua
     ctx.fillRect(0, 0, ancho, 14)
     ctx.drawImage(this.tramado, 0, 14)
-    alturas.forEach((y, x) => ctx.clearRect(x, -CIELO, 1, y + CIELO))
+    alturas.forEach((y, x) => ctx.clearRect(x, -sobra, 1, y + sobra))
     for (const [tono, desde, grosor] of [
       [colores.espuma, 0, 1],
       [colores.claro, 1, 2],
@@ -142,11 +140,10 @@ export function postura(vueltas: number): number {
 
 /** La luz que entra bajo la superficie: el mismo tramado del dibujo, que se va aclarando hacia abajo. */
 function tramadoSuperficie(tono: string): OffscreenCanvas {
-  const TRAMA = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
   const lienzo = new OffscreenCanvas(120, 12)
   const ctx = lienzo.getContext('2d')!
   ctx.fillStyle = tono
   for (let y = 0; y < 12; y++)
-    for (let x = 0; x < 120; x++) if (1 - y / 11 > (TRAMA[((y + 14) & 3) * 4 + (x & 3)]! + 0.5) / 16) ctx.fillRect(x, y, 1, 1)
+    for (let x = 0; x < 120; x++) if (1 - y / 11 > umbral(x, y + 14)) ctx.fillRect(x, y, 1, 1)
   return lienzo
 }

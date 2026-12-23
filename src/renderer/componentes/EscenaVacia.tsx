@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { FondoEscena } from '../animacion'
+import { DibujoEstado, type NombreDibujo } from './DibujoEstado'
 import estilos from './EscenaVacia.module.css'
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
   titulo: string
   texto: string
   /** Dibujo pequeño encima del título, cuando la escena no basta para contar qué pasa. */
-  dibujo?: ReactNode
+  dibujo?: NombreDibujo
   children?: ReactNode
 }
 
@@ -17,7 +18,7 @@ export function EscenaVacia({ escena, titulo, texto, dibujo, children }: Props) 
     <section className={estilos.marco}>
       <FondoEscena escena={escena} />
       <div className={estilos.mensaje} role="status">
-        {dibujo}
+        {dibujo && <DibujoEstado nombre={dibujo} />}
         <h3 className={estilos.titulo}>{titulo}</h3>
         <p className={estilos.texto}>{texto}</p>
         {children}

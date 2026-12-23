@@ -1,11 +1,13 @@
 import { ESLint } from 'eslint'
-import { expect, it } from 'vitest'
+import { beforeAll, expect, it } from 'vitest'
 
 const eslint = new ESLint()
+// La primera vez tarda en cargar las reglas.
+beforeAll(() => avisos(''), 30_000)
 
 async function avisos(declaracion: string, archivo = 'src/renderer/componentes/Prueba.module.css'): Promise<string[]> {
   const [resultado] = await eslint.lintText(`.prueba { ${declaracion} }`, { filePath: archivo })
-  return resultado?.messages.map(({ message }) => message.split(' van ')[0] ?? '') ?? []
+  return resultado?.messages.map(({ message }) => message.split(/ (?:van|no se) /)[0] ?? '') ?? []
 }
 
 it.each([
@@ -20,7 +22,10 @@ it.each([
   ['font-family: sans-serif', 'Las letras'],
   ['padding: 8px', 'Las medidas'],
   ['margin: calc(var(--pixel) + 1rem)', 'Las medidas'],
-  ['transition: color 200ms', 'Las medidas']
+  ['transition: color 200ms', 'Las medidas'],
+  ["composes: borde from '../../componentes/Borde.module.css'", 'Los archivos de otro módulo'],
+  ["background: url('../tema/fondo.png')", 'Los archivos de otro módulo'],
+  ["--dibujo: url('../tema/fondo.png')", 'Los archivos de otro módulo']
 ])('fuera de tema/ no se admite «%s»', async (declaracion, aviso) => {
   expect(await avisos(declaracion)).toEqual([aviso])
 })

@@ -123,7 +123,7 @@
     "fase": 1,
     "descripcion": "Buen contraste y uso completo con teclado",
     "comoSeComprueba": "Medir el contraste y recorrer toda la app sin ratón",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "reducir-animaciones",

@@ -1,14 +1,12 @@
-import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { abrirApp } from './abrir'
 
 let app: ElectronApplication
 let pagina: Page
-const fallos: string[] = []
+let fallos: string[]
 
 test.beforeAll(async ({}, info) => {
-  app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
-  // La CSP y los archivos que no cargan se avisan por la consola.
-  app.on('window', (ventana) => ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text())))
-  pagina = await app.firstWindow()
+  ;({ app, pagina, fallos } = await abrirApp(info))
   await pagina.waitForLoadState()
 })
 

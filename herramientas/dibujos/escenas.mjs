@@ -592,12 +592,11 @@ function cangrejo(l, x, y) {
 
 export const plano = () => {
   const [tienda, biblioteca, descargas] = [planoTienda(), planoBiblioteca(), planoDescargas()]
-  const columnas = (algas) => algas.map(([x]) => x)
   return {
     altoAlgas: ALTO_ALGAS,
     pulpo: PULPO.recuadro.slice(0, 2),
     tienda: { olas: tienda.olas, estrellas: tienda.estrellas },
-    biblioteca: { bancos: biblioteca.bancos, algas: columnas(biblioteca.algas), rayos: biblioteca.rayos },
-    descargas: { plancton: descargas.plancton, algas: columnas(descargas.algas) }
+    biblioteca: { bancos: biblioteca.bancos, rayos: biblioteca.rayos },
+    descargas: { plancton: descargas.plancton }
   }
 }

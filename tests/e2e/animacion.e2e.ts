@@ -1,20 +1,13 @@
-import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { abrirApp } from './abrir'
 
 let app: ElectronApplication
 let pagina: Page
-const fallos: string[] = []
+let fallos: string[]
 
 test.beforeAll(async ({}, info) => {
   // Con la Biblioteca y Descargas vacías se ven sus escenas enteras, con el pulpo y la grúa.
-  app = await _electron.launch({
-    args: ['.', `--user-data-dir=${info.outputPath('datos')}`],
-    env: { ...process.env, SEASTORE_ESTADO: 'biblioteca-0' }
-  })
-  app.on('window', (ventana) => {
-    ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text()))
-    ventana.on('pageerror', (error) => fallos.push(String(error)))
-  })
-  pagina = await app.firstWindow()
+  ;({ app, pagina, fallos } = await abrirApp(info, { SEASTORE_ESTADO: 'biblioteca-0' }))
   await pagina.waitForLoadState()
 })
 
@@ -31,6 +24,20 @@ const dibujos = () =>
     // La Tienda sigue ahí, escondida, mientras se está en otra sección: no cuenta.
     [...document.querySelectorAll('canvas')].filter((lienzo) => lienzo.checkVisibility()).map((lienzo) => lienzo.toDataURL())
   )
+
+/** Como la opción de Windows. Espera a que la página reciba el aviso, que con el equipo cargado llega tarde. */
+async function reducirAnimaciones(): Promise<void> {
+  const avisada = pagina.evaluate(
+    () =>
+      new Promise<void>((listo) => {
+        const opcion = matchMedia('(prefers-reduced-motion: reduce)')
+        if (opcion.matches) listo()
+        else opcion.addEventListener('change', () => listo(), { once: true })
+      })
+  )
+  await pagina.emulateMedia({ reducedMotion: 'reduce' })
+  await avisada
+}
 const esperar = (ms: number) => new Promise((listo) => setTimeout(listo, ms))
 
 /** Cuántos dibujos distintos se ven en cada lienzo en varias miradas seguidas. */
@@ -70,7 +77,7 @@ test('la cabecera de una ficha se mueve, y la Tienda escondida detrás no gasta'
 })
 
 test('con las animaciones reducidas en Windows, la cabecera de una ficha se queda quieta', async () => {
-  await pagina.emulateMedia({ reducedMotion: 'reduce' })
+  await reducirAnimaciones()
   await ir('Tienda')
   await pagina.getByRole('heading', { level: 4, name: 'Canalizaciones' }).getByRole('button').click()
   await esperar(1000)
@@ -125,7 +132,7 @@ test('con la ventana oculta se para, y al volver sigue', async () => {
 })
 
 test('con las animaciones reducidas en Windows se queda quieta, dibujada entera, y siempre igual', async () => {
-  await pagina.emulateMedia({ reducedMotion: 'reduce' })
+  await reducirAnimaciones()
   const quietas: string[][] = []
   for (const seccion of [...SECCIONES, ...SECCIONES]) {
     await ir(seccion)

@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from 'react'
 import { FondoMenu } from '../animacion'
 import { textos } from '../textos'
+import { Icono } from './Icono'
 import estilos from './MenuLateral.module.css'
 
 /** De la superficie al fondo: el orden es también la profundidad de cada una. */
@@ -33,7 +34,7 @@ export function MenuLateral({ activa, alElegir }: Props) {
                 onClick={() => alElegir(seccion)}
               >
                 <span className={estilos.parada}>
-                  <span className={`${estilos.icono} ${estilos[seccion]}`} />
+                  <Icono nombre={seccion} />
                 </span>
                 {textos.menu[seccion]}
               </button>

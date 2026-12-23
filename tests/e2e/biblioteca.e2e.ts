@@ -1,16 +1,12 @@
-import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { abrirApp } from './abrir'
 
 let app: ElectronApplication
 let pagina: Page
-const fallos: string[] = []
+let fallos: string[]
 
 test.beforeAll(async ({}, info) => {
-  app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
-  app.on('window', (ventana) => {
-    ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text()))
-    ventana.on('pageerror', (error) => fallos.push(String(error)))
-  })
-  pagina = await app.firstWindow()
+  ;({ app, pagina, fallos } = await abrirApp(info))
   // El ratón de verdad pasa de largo: si cruzara la ventana, cambiaría el resultado.
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setIgnoreMouseEvents(true))
 })
@@ -169,6 +165,17 @@ test('Abrir dice que aún no funciona, y no abre nada', async () => {
   await boton('Abrir').press('Enter')
   await expect(contenido().getByText('Todavía no se puede abrir')).toBeVisible()
   expect(app.windows()).toHaveLength(1)
+})
+
+test('el aviso de Abrir no sigue ahí al volver de otra sección', async () => {
+  await abrirCon('')
+  await boton('Abrir').click()
+  await expect(contenido().getByText('Todavía no se puede abrir')).toBeVisible()
+  await menu('Descargas').click()
+  await expect(titulo()).toHaveText('Descargas')
+  await menu('Biblioteca').click()
+  await expect(boton('Abrir')).toBeVisible()
+  await expect(contenido().getByText('Todavía no se puede abrir')).toHaveCount(0)
 })
 
 test('mientras se cargan se dice, y si falla se puede reintentar sin perder el foco', async () => {

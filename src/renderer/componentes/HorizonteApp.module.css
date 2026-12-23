@@ -18,3 +18,11 @@
     padding-left: calc(var(--pixel) * 10);
   }
 }
+
+/* Con Windows muy ampliado y la ventana pequeña no caben el icono y los botones: se quedan los botones. */
+@container (width < 24rem) {
+  .texto {
+    padding-block: calc(var(--pixel) * 8);
+    padding-right: calc(var(--pixel) * 10);
+  }
+}

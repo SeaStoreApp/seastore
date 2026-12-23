@@ -31,22 +31,32 @@ const permitido = {
   componentes: ['animacion', 'tema', 'textos', 'compartido']
 }
 
+// Al final, las propiedades de los componentes propios que se leen en pantalla.
 const ATRIBUTOS_VISIBLES =
-  '/^(alt|title|placeholder|label|aria-label|aria-description|aria-roledescription|aria-valuetext)$/'
+  '/^(alt|title|placeholder|label|aria-label|aria-description|aria-roledescription|aria-valuetext|titulo|texto|etiqueta|aviso)$/'
+const DENTRO = ':matches(JSXElement, JSXFragment) > JSXExpressionContainer'
 const sinTextosSueltos = [
   // «SeaStore» es el nombre de la app y no se traduce.
   'JSXText[value=/\\p{L}/u]:not([value=/^\\s*SeaStore\\s*$/])',
-  ':matches(JSXElement, JSXFragment) > JSXExpressionContainer > Literal[value=/\\p{L}/u]',
-  ':matches(JSXElement, JSXFragment) > JSXExpressionContainer > TemplateLiteral > TemplateElement[value.raw=/\\p{L}/u]',
+  `${DENTRO} > Literal[value=/\\p{L}/u]`,
+  `${DENTRO} > TemplateLiteral > TemplateElement[value.raw=/\\p{L}/u]`,
+  `${DENTRO} > :matches(LogicalExpression, ConditionalExpression) > Literal[value=/\\p{L}/u]`,
+  `${DENTRO} > :matches(LogicalExpression, ConditionalExpression) > TemplateLiteral > TemplateElement[value.raw=/\\p{L}/u]`,
   `JSXAttribute[name.name=${ATRIBUTOS_VISIBLES}] Literal[value=/\\p{L}/u]`,
   `JSXAttribute[name.name=${ATRIBUTOS_VISIBLES}] TemplateElement[value.raw=/\\p{L}/u]`
 ].map((selector) => ({ selector, message: 'Los textos van solo en src/renderer/textos/.' }))
 
-const COLOR = '/#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\\b|\\b(rgb|hsl)a?\\(/i'
+const COLOR = /#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b|\b(rgb|hsl)a?\(/i
 const sinColoresSueltos = [`Literal[value=${COLOR}]`, `TemplateElement[value.raw=${COLOR}]`].map((selector) => ({
   selector,
   message: 'Los colores van solo en src/renderer/tema/.'
 }))
+
+// `style` solo pasa datos al CSS, en variables propias (`--algo`).
+const sinEstilosSueltos = {
+  selector: 'JSXAttribute[name.name="style"] ObjectExpression > Property:not([key.value=/^--/])',
+  message: 'El aspecto va en el CSS del módulo; `style` solo le pasa variables.'
+}
 
 // Lo mismo para el CSS: fuera de tema/, los colores, las letras y las medidas son siempre `var(--...)`.
 // Se admiten las unidades que dependen del hueco o del texto, no de una medida elegida a mano.
@@ -56,6 +66,7 @@ const soloTema = {
   create(contexto) {
     const { lexer } = contexto.sourceCode
     const avisar = (node, que) => contexto.report({ node, message: `${que} van solo en src/renderer/tema/.` })
+    const avisarAjeno = (node) => contexto.report({ node, message: 'Los archivos de otro módulo no se usan desde el CSS.' })
     let propiedad = ''
     return {
       Declaration: (nodo) => (propiedad = nodo.property),
@@ -74,11 +85,15 @@ const soloTema = {
       'Declaration Dimension'(nodo) {
         if (!UNIDADES_LIBRES.includes(nodo.unit)) avisar(nodo, 'Las medidas')
       },
+      'Declaration :matches(String, Url)'(nodo) {
+        if (nodo.value.startsWith('../')) avisarAjeno(nodo)
+      },
       // El valor de una variable propia (`--algo: ...`) llega sin analizar, como texto.
       'Declaration > Raw'(nodo) {
+        if (/url\(\s*['"]?\.\.\//.test(nodo.value)) avisarAjeno(nodo)
         const valor = nodo.value.replace(/url\([^)]*\)|--[\w-]+/g, '')
         const palabras = valor.match(/[a-z]+/gi) ?? []
-        if (new RegExp(COLOR.slice(1, -2), 'i').test(valor) || palabras.some((p) => lexer.match('<named-color>', p).matched))
+        if (COLOR.test(valor) || palabras.some((p) => lexer.match('<named-color>', p).matched))
           avisar(nodo, 'Los colores')
         const unidades = [...valor.matchAll(/(?<![\w#])[\d.]+([a-z]+)/gi)].map(([, unidad]) => unidad)
         if (unidades.some((unidad) => !UNIDADES_LIBRES.includes(unidad))) avisar(nodo, 'Las medidas')
@@ -132,7 +147,7 @@ export default defineConfig(
   {
     files: ['src/renderer/**'],
     ignores: ['src/renderer/tema/**', 'src/renderer/textos/**', '**/*.css'],
-    rules: { 'no-restricted-syntax': ['error', ...sinTextosSueltos, ...sinColoresSueltos] }
+    rules: { 'no-restricted-syntax': ['error', ...sinTextosSueltos, ...sinColoresSueltos, sinEstilosSueltos] }
   },
   {
     files: ['src/**/*.css'],

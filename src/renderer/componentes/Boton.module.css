@@ -35,7 +35,6 @@
 
 .secundario:hover {
   --cara: var(--agua-4);
-  --luz: var(--agua-5);
   --sombra: var(--agua-3);
   --borde: var(--acento);
 }

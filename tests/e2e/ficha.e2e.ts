@@ -1,16 +1,12 @@
-import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { abrirApp } from './abrir'
 
 let app: ElectronApplication
 let pagina: Page
-const fallos: string[] = []
+let fallos: string[]
 
 test.beforeAll(async ({}, info) => {
-  app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
-  app.on('window', (ventana) => {
-    ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text()))
-    ventana.on('pageerror', (error) => fallos.push(String(error)))
-  })
-  pagina = await app.firstWindow()
+  ;({ app, pagina, fallos } = await abrirApp(info))
   // El ratón de verdad pasa de largo: si cruzara la ventana, cambiaría el resultado.
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setIgnoreMouseEvents(true))
   await pagina.clock.install()
@@ -182,6 +178,15 @@ test('al pulsar el sello se ve qué se comprobó, con qué, en qué versión y c
   await detalle.getByRole('button', { name: 'Entendido' }).press('Enter')
   await expect(detalle).toHaveCount(0)
   await expect(boton('Cálculos comprobados')).toBeFocused()
+})
+
+test('un doble clic en el sello lo abre y no lo cierra', async () => {
+  await abrir('App de ejemplo')
+  // Junto al borde: ahí el segundo clic cae fuera de la ventana del sello, que ya está encima.
+  await boton('Cálculos comprobados').dblclick({ position: { x: 8, y: 8 }, delay: 50 })
+  await expect(dialogo('Cálculos comprobados: App de ejemplo')).toBeVisible()
+  await pagina.mouse.click(8, 300)
+  await expect(dialogo('Cálculos comprobados: App de ejemplo')).toHaveCount(0)
 })
 
 test('al volver, la Tienda sigue en la misma posición y con el foco en la app', async () => {
