@@ -57,5 +57,9 @@
   "src/renderer/public/apps/canalizaciones/icono.png",
   "src/renderer/public/apps/canalizaciones/portada.png",
   "src/renderer/public/apps/rebt-suite/icono.png",
-  "src/renderer/public/apps/rebt-suite/portada.png"
+  "src/renderer/public/apps/rebt-suite/portada.png",
+  "src/renderer/public/apps/asistente-sea/icono.png",
+  "src/renderer/public/apps/asistente-sea/portada.png",
+  "src/renderer/public/apps/planner-sea/icono.png",
+  "src/renderer/public/apps/planner-sea/portada.png"
 ]
