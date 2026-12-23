@@ -172,6 +172,14 @@ test('el buscador no necesita tildes, mira en todas las categorías y se vacía 
   await expect(nombres()).toHaveCount(7)
 })
 
+test('elegir una categoría borra la búsqueda y enseña todas sus apps', async () => {
+  await buscador().fill('electrica')
+  await expect(nombres()).toHaveText(['Calculadora eléctrica'])
+  await categoria('Juegos').click()
+  await expect(buscador()).toHaveValue('')
+  await expect(nombres()).toHaveText(['Scratchy SEA'])
+})
+
 test('si no hay resultados lo dice, y se vuelve a ver todo con el teclado', async () => {
   await buscador().fill('zapato')
   await expect(pagina.getByRole('heading', { name: 'La red ha salido vacía' })).toBeVisible()
