@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** las ocho partes están hechas. Falta que quien lleva el proyecto una la parte 8 y pruebe la opción de Windows que reduce las animaciones. La fase 2 no se empieza hasta entonces.
+**Fase 1:** las ocho partes están hechas. Falta que quien lleva el proyecto pruebe la opción de Windows que reduce las animaciones. La fase 2 no se empieza hasta entonces.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -18,7 +18,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 5 | Ficha de app y sello | Terminada |
 | 6 | Biblioteca y Descargas | Terminada |
 | 7 | GitHub | Terminada |
-| 8 | Cierre de la fase | Pendiente de unir |
+| 8 | Cierre de la fase | Terminada |
 
 ## Decisiones y motivos
 
@@ -39,6 +39,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | La Tienda usa el mar ya aprobado, sin las tres capas de fondo de la especificación | Se pidió no tocar el fondo. Detrás de las tarjetas va sin el puesto y atenuado, para que no compita con ellas |
 | 2026-12-23 | La destacada rota entre todas las apps publicadas | El catálogo de la especificación no tiene ningún campo para elegir destacadas |
 | 2026-12-23 | Buscar mira siempre en todas las categorías | Buscando dentro de una, una app de otra parecería no existir |
+| 2026-12-23 | Elegir una categoría borra la búsqueda | Combinadas, podía parecer que una app no existe. Lo decidió quien lleva el proyecto |
 | 2026-12-23 | El catálogo tiene un campo nuevo, `paraQuien` | Se pidió que la ficha diga enseguida para quién es la app. Añadido al apartado 4 de la especificación con el visto bueno de quien lleva el proyecto |
 | 2026-12-23 | La Tienda se esconde en vez de cerrarse al abrir una ficha | Así conserva la posición, la búsqueda y la categoría. También al volver de la Biblioteca o de Descargas |
 | 2026-12-23 | El botón de la ficha va arriba, en la línea del título, que no se desplaza | Está siempre a la vista y no tapa el contenido |
@@ -172,7 +173,6 @@ Descartados tras comprobarlos: el permiso de PowerShell ya cubre `git -c`, porqu
 
 - **Abrirse:** de 0,6 a 0,7 segundos hasta la primera imagen y de 0,7 a 0,8 hasta ver la Tienda entera, en seis veces. El primer arranque tras encender el ordenador será más lento y no se ha medido.
 - **No se ha podido comprobar:** un lector de pantalla, la opción de Windows que reduce las animaciones activada de verdad, un ordenador sin Microsoft Store y la app instalada.
-- **Por decidir:** con una búsqueda escrita, elegir una categoría busca solo dentro de ella y puede decir que no hay nada. Al escribir, en cambio, se busca en todas.
 - **Sin tocar:** `Fondo.module.css` y `EscenaVacia.module.css` cambian de tamaño a 880 píxeles fijos, no en `rem`. Pasarlo a `rem` cambiaría el aspecto al 125 %.
 
 Para otras fases:

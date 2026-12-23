@@ -48,6 +48,12 @@ function Escaparate({ apps, abrirFicha }: { apps: App[]; abrirFicha: (app: App) 
     setCategoria('todas')
   }
 
+  // Por lo mismo, elegir una categoría la enseña entera.
+  const elegir = (nueva: Categoria | 'todas') => {
+    setBusqueda('')
+    setCategoria(nueva)
+  }
+
   const verTodas = () => {
     buscar('')
     buscador.current?.focus()
@@ -58,7 +64,7 @@ function Escaparate({ apps, abrirFicha }: { apps: App[]; abrirFicha: (app: App) 
       titulo={textos.tienda.titulo}
       junto={
         <>
-          <Categorias elegida={categoria} alElegir={setCategoria} />
+          <Categorias elegida={categoria} alElegir={elegir} />
           <div className={estilos.buscador}>
             <Buscador ref={buscador} etiqueta={textos.tienda.buscar} valor={busqueda} alCambiar={buscar} />
           </div>
