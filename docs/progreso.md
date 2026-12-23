@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0, 1 y 2 terminadas. La parte 3 está hecha en la rama `parte-3-estilo`, sin unir a `main` hasta que se apruebe el estilo.
+**Fase 1:** partes 0, 1 y 2 terminadas. La parte 3 está hecha en la rama `parte-3-estilo`. El estilo está aprobado y falta el visto bueno a la animación para unirla a `main`.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -13,7 +13,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 0 | Especificación y carpeta | Terminada |
 | 1 | Una ventana que se abre | Terminada |
 | 2 | Protecciones automáticas | Terminada |
-| 3 | Estilo y menú | Hecha, a falta de aprobar el estilo |
+| 3 | Estilo y menú | Estilo aprobado, a falta de aprobar la animación |
 | 4 | Tienda | Pendiente |
 | 5 | Ficha de app y sello | Pendiente |
 | 6 | Biblioteca y Descargas | Pendiente |
@@ -32,9 +32,10 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | TypeScript 6.0.3 en vez de 7 | typescript-eslint 8.77 todavía no admite la 7 |
 | 2026-12-23 | `npm run build` pasa antes `npm run comprobar` | La especificación pide que saltarse un límite haga fallar la compilación |
 | 2026-12-23 | La carpeta de claves será `~/SeaStore-claves/` | Tiene que estar fuera del proyecto y con un nombre fijo para poder bloquear su lectura. Todavía no existe: se crea en la fase 4 |
-| 2026-12-23 | Letra Jersey en vez de Pixelify Sans, a falta de aprobarla | Pixelify Sans tiene todas las tildes y la ñ, pero su «B» parece una «G» y se lee mal en «Biblioteca». Jersey es igual de libre (OFL) |
+| 2026-12-23 | Letra Jersey en vez de Pixelify Sans, aprobada | Pixelify Sans tiene todas las tildes y la ñ, pero su «B» parece una «G» y se lee mal en «Biblioteca». Jersey es igual de libre (OFL) |
 | 2026-12-23 | Todo el dibujo se mide en píxeles propios (`--pixel`) | Con Windows al 125 %, 2 px serían 2,5 de la pantalla y el pixel art saldría irregular. `tema/pixel.ts` lo ajusta |
 | 2026-12-23 | Sin barra de título de Windows: sus botones flotan sobre la app | Una franja gris o blanca encima rompía el estilo |
+| 2026-12-23 | La animación del mar se pinta en dos lienzos pequeños, sin la librería Motion | Un píxel del lienzo es un píxel del dibujo, así que nada queda entre dos píxeles. Motion, que pide la especificación para la interfaz, mueve elementos de la página y no fotogramas |
 | 2026-12-23 | Código público en una organización gratuita de GitHub | El plan gratuito solo permite proteger `main` y usar Pages en repositorios públicos |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
@@ -64,6 +65,18 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Idea:** la app es un corte del mar. La Tienda está en la superficie, la Biblioteca a media agua y Descargas en el fondo. Una campana de buceo baja hasta la sección elegida.
 - **Imágenes:** las dibuja `npm run dibujos` desde `herramientas/dibujos/`. Son provisionales. `logo-32.png` se sustituye en la fase 2 por el logo que se apruebe.
 - **Regla del CSS:** fuera de `tema/`, los colores, letras y medidas sueltos dan error. La prueba `tests/limites-css.test.ts` vigila que la regla siga saltando.
+- **Movimiento:** está en `src/renderer/animacion/`. Las velocidades e intensidades se cambian solo en `ajustes.ts`. Sin movimiento, cada escena es idéntica al dibujo aprobado.
+- **La campana la mueve la animación**, no el CSS: así la cuerda nunca se separa de ella.
+- **Se para** con la ventana minimizada, oculta o tapada del todo. Comprobado en la app real. Playwright finge que la ventana siempre se ve, así que su prueba imita el aviso.
+- **Consumo** en un i5-1135G7 con gráfica Iris Xe, a 15 dibujos por segundo. Es la parte del total del equipo:
+
+| Situación | Procesador | Gráfica |
+|---|---|---|
+| Antes de animar | 0,0-0,2 % | 0 % |
+| Animada, a 1280×720 | 1,6-1,9 % | 1,6-2,2 % |
+| Animada, a pantalla completa (1920×1080) | 1,8-2,0 % | 2,7-3,1 % |
+| Con las animaciones reducidas | 0,05 % | 0 % |
+
 - **Falta comprobar:** la opción de Windows que reduce las animaciones, activándola de verdad. Solo se ha simulado.
 - **Para la parte 4:** la escena de la Tienda vacía ya tiene cielo y mar propios. Al añadir las tres capas del fondo animado hay que decidir si la sustituyen.
 

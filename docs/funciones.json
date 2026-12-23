@@ -67,7 +67,7 @@
     "fase": 1,
     "descripcion": "Pixel art marino con los colores del apartado 7 y marcos y botones con bordes de píxel",
     "comoSeComprueba": "Capturas a 1280×720 y 1920×1080 comparadas con el apartado 7",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "letras-incluidas",
