@@ -63,5 +63,7 @@
   "src/renderer/public/apps/planner-sea/icono.png",
   "src/renderer/public/apps/planner-sea/portada.png",
   "src/renderer/public/apps/scratchy-sea/icono.png",
-  "src/renderer/public/apps/scratchy-sea/portada.png"
+  "src/renderer/public/apps/scratchy-sea/portada.png",
+  "src/renderer/componentes/imagenes/anim-burbujas.png",
+  "src/renderer/componentes/imagenes/anim-cofre.png"
 ]
