@@ -16,13 +16,15 @@
     "tipos": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "pruebas": "vitest run --allowOnly=false",
-    "e2e": "npm run build && playwright test"
+    "e2e": "npm run build && playwright test",
+    "dibujos": "node herramientas/dibujos/generar.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@eslint/css": "2.0.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",

@@ -1,3 +1,4 @@
+import css from '@eslint/css'
 import js from '@eslint/js'
 import { defineConfig } from 'eslint/config'
 import boundaries from 'eslint-plugin-boundaries'
@@ -46,9 +47,48 @@ const sinColoresSueltos = [`Literal[value=${COLOR}]`, `TemplateElement[value.raw
   message: 'Los colores van solo en src/renderer/tema/.'
 }))
 
+// Lo mismo para el CSS: fuera de tema/, los colores, las letras y las medidas son siempre `var(--...)`.
+// Se admiten las unidades que dependen del hueco o del texto, no de una medida elegida a mano.
+const UNIDADES_LIBRES = ['fr', 'ch', 'vh', 'deg']
+const soloTema = {
+  meta: { languages: ['css/css'] },
+  create(contexto) {
+    const { lexer } = contexto.sourceCode
+    const avisar = (node, que) => contexto.report({ node, message: `${que} van solo en src/renderer/tema/.` })
+    let propiedad = ''
+    return {
+      Declaration: (nodo) => (propiedad = nodo.property),
+      'Declaration Hash': (nodo) => avisar(nodo, 'Los colores'),
+      'Declaration Function'(nodo) {
+        if (/^(rgb|hsl)a?$|^(hwb|lab|lch|oklab|oklch|color|color-mix)$/i.test(nodo.name)) avisar(nodo, 'Los colores')
+      },
+      'Declaration Identifier'(nodo) {
+        if (lexer.match('<named-color>', nodo.name).matched) avisar(nodo, 'Los colores')
+        if (/^font(-family)?$/.test(propiedad) && !nodo.name.startsWith('--') && nodo.name !== 'inherit')
+          avisar(nodo, 'Las letras')
+      },
+      'Declaration String'(nodo) {
+        if (/^font(-family)?$/.test(propiedad)) avisar(nodo, 'Las letras')
+      },
+      'Declaration Dimension'(nodo) {
+        if (!UNIDADES_LIBRES.includes(nodo.unit)) avisar(nodo, 'Las medidas')
+      },
+      // El valor de una variable propia (`--algo: ...`) llega sin analizar, como texto.
+      'Declaration > Raw'(nodo) {
+        const valor = nodo.value.replace(/url\([^)]*\)|--[\w-]+/g, '')
+        const palabras = valor.match(/[a-z]+/gi) ?? []
+        if (new RegExp(COLOR.slice(1, -2), 'i').test(valor) || palabras.some((p) => lexer.match('<named-color>', p).matched))
+          avisar(nodo, 'Los colores')
+        const unidades = [...valor.matchAll(/(?<![\w#])[\d.]+([a-z]+)/gi)].map(([, unidad]) => unidad)
+        if (unidades.some((unidad) => !UNIDADES_LIBRES.includes(unidad))) avisar(nodo, 'Las medidas')
+      }
+    }
+  }
+}
+
 export default defineConfig(
   { ignores: ['out/', 'dist/', 'test-results/', 'playwright-report/'] },
-  js.configs.recommended,
+  { files: ['**/*.{js,mjs,ts,tsx}'], extends: [js.configs.recommended] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommendedTypeChecked],
@@ -65,6 +105,7 @@ export default defineConfig(
   },
   {
     files: ['src/**'],
+    ignores: ['**/*.css'],
     plugins: { boundaries },
     settings: {
       'boundaries/elements': modulos,
@@ -89,7 +130,14 @@ export default defineConfig(
   },
   {
     files: ['src/renderer/**'],
-    ignores: ['src/renderer/tema/**', 'src/renderer/textos/**'],
+    ignores: ['src/renderer/tema/**', 'src/renderer/textos/**', '**/*.css'],
     rules: { 'no-restricted-syntax': ['error', ...sinTextosSueltos, ...sinColoresSueltos] }
+  },
+  {
+    files: ['src/**/*.css'],
+    ignores: ['src/renderer/tema/**'],
+    language: 'css/css',
+    plugins: { css, seastore: { rules: { 'solo-tema': soloTema } } },
+    rules: { 'seastore/solo-tema': 'error' }
   }
 )
