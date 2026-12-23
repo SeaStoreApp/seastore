@@ -12,6 +12,13 @@ const app = (id: string, datos: Partial<App>): App => ({
   color: '',
   icono: '',
   portada: '',
+  paraQuien: '',
+  descripcion: '',
+  necesitaInternet: false,
+  edadRecomendada: null,
+  capturas: [],
+  funciones: [],
+  novedades: [],
   ...datos
 })
 const APPS = [
