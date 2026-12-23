@@ -4,9 +4,19 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** terminada y con todas sus funciones verificadas. La siguiente es la fase 2, que se empieza cuando lo pida quien lleva el proyecto.
+**Fase 1:** terminada y con todas sus funciones verificadas.
 
-El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
+**Fase 2, las imágenes:** terminada. Todas sus funciones están verificadas, salvo `imagenes-cupo`, aparcada con Cloudflare.
+
+| Parte | Contenido | Estado |
+|---|---|---|
+| 1 | Muestra: icono y portada de la Calculadora | Aprobada el 2026-12-23 |
+| 2a | Canalizaciones y REBT Suite | Aprobada el 2026-12-23 |
+| 2b | Asistente SEA y Planner SEA | Aprobada el 2026-12-23 |
+| 2c | Scratchy SEA y hoja con los seis iconos | Aprobada el 2026-12-23 |
+| 3 | Animaciones del cofre y de las burbujas | Aprobada el 2026-12-23 |
+
+El plan aprobado de las partes 1 a 8 de la fase 1 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
 | Parte | Contenido | Estado |
 |---|---|---|
@@ -50,6 +60,8 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | La organización se llama `SeaStoreApp` | `SeaStore` ya estaba cogido en GitHub. La app se sigue llamando SeaStore |
 | 2026-12-23 | El repositorio no lleva licencia | Se puede ver el código, pero no se da permiso para usarlo |
 | 2026-12-23 | Se publican el nombre del autor de los commits y los documentos de `docs/` | Aprobado antes de subir nada, tras revisar todo el historial |
+| 2026-12-23 | Las imágenes se dibujan por código y no con Cloudflare, que queda aparcado | Lo decidió quien lleva el proyecto, por la calidad del pulpo, la boya y el logo |
+| 2026-12-23 | El logo se queda en 32×32 y la Tienda, con su mar de la fase 1 | Ya estaban aprobados. La especificación pedía un logo de 64×64 y un fondo nuevo de tres capas |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
 
@@ -76,7 +88,7 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 ## Estilo (parte 3)
 
 - **Idea:** la app es un corte del mar. La Tienda está en la superficie, la Biblioteca a media agua y Descargas en el fondo. Una campana de buceo baja hasta la sección elegida.
-- **Imágenes:** las dibuja `npm run dibujos` desde `herramientas/dibujos/`. Son provisionales. `logo-32.png` se sustituye en la fase 2 por el logo que se apruebe.
+- **Imágenes:** las dibuja `npm run dibujos` desde `herramientas/dibujos/`. Aprobadas.
 - **Regla del CSS:** fuera de `tema/`, los colores, letras y medidas sueltos dan error. La prueba `tests/limites-css.test.ts` vigila que la regla siga saltando.
 - **Movimiento:** está en `src/renderer/animacion/`. Las velocidades e intensidades se cambian solo en `ajustes.ts`. Sin movimiento, cada escena es idéntica al dibujo aprobado.
 - **La campana la mueve la animación**, no el CSS: así la cuerda nunca se separa de ella.
@@ -98,8 +110,8 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Ver cada estado:** `npm run estado vacio`, `cargando`, `sin-conexion` o `error`. No funciona en la app empaquetada.
 - **Destacada:** cambia cada 9 segundos (`ESPERA`, en `Destacadas.tsx`). Con las animaciones reducidas no cambia sola.
 - **Cambio de app destacada:** suben burbujas, lo tapan todo un instante y descubren la siguiente, en menos de un segundo. Se eligió el 2026-12-23 entre tres. El tiempo está en `usarRelevo.ts` y el dibujo en `herramientas/dibujos/burbujas.mjs`. Si se pulsa otra vez a mitad, el efecto sigue y descubre la última pedida.
-- **Imágenes de las apps:** son bocetos rotulados que dibuja `npm run dibujos`, en `src/renderer/public/apps/`. Tienen el nombre y el tamaño finales. Quien las sustituya en la fase 2 tiene que quitarlas antes de `generar.mjs`, o las pisaría.
-- **Portadas:** la Tienda las recorta por arriba y por abajo. Lo importante tiene que caber en las 140 filas centrales y a la derecha.
+- **Imágenes de las apps:** las dibuja `npm run dibujos` en `src/renderer/public/apps/`. Son bocetos rotulados hasta que tienen su dibujo definitivo (fase 2).
+- **Portadas:** la Tienda las recorta por arriba y por abajo. Lo importante tiene que caber entre las columnas 262 y 418 y las filas 65 a 205.
 - **Cortes por tamaño:** los `@container` nuevos van en `rem`, que son ocho píxeles del dibujo. En píxeles fijos se descolocaban con Windows al 125 %.
 - **Falta comprobar:** la app con un lector de pantalla.
 
@@ -181,6 +193,22 @@ Para otras fases:
 - **Fase 4:** una fecha mal escrita en el catálogo dejaría la app en blanco. Hay que validar las fechas y que un fallo en una pantalla no tire toda la interfaz.
 - **Fase 4:** la Biblioteca y la Tienda leen el catálogo cada una por su lado; con internet serían dos descargas.
 - **Al empaquetar:** desactivar en Electron lo que solo sirve para desarrollar (`RunAsNode`, `NODE_OPTIONS`, `--inspect`) y cargar solo desde el paquete.
+
+## Imágenes (fase 2)
+
+- **Dónde está cada cosa:** los definitivos, en `herramientas/dibujos/apps/<app>/`; los bocetos, en `bocetos.mjs`; la lista de todos, en `lista.mjs`.
+- **Aprobadas:** están en `herramientas/dibujos/aprobadas.json`. `npm run dibujos` no las sobrescribe ni las vuelve a crear si faltan: avisa y termina con error. Además, `npm run comprobar` falla si su dibujo cambia. Para cambiar una a propósito, se quita de la lista hasta que se apruebe la nueva.
+- **Comprobado** cambiando la boya y el tamaño de un icono: las dos cosas saltan.
+- **La prueba dura para una portada es la ventana más pequeña (960×600):** el texto llega hasta la columna 257 y los puntos de debajo, hasta la 209.
+- **`anim-burbujas` (fases 4 y 6):** en bucle, unos 120 ms por fotograma, con el texto «Esperando a la Microsoft Store». SeaStore no sabe cuánto falta ni si se ha cancelado: la espera debe tener final.
+- **`anim-cofre` (fases 4 y 6):** se reproduce una vez, cuando se detecta la app instalada, y se queda en el último fotograma.
+- **Con las animaciones reducidas en Windows:** las burbujas se quedan quietas en el primer fotograma y el cofre, abierto en el último.
+- **Portadas de Planner SEA y Scratchy SEA:** no salen todavía en la app, porque la Tienda solo destaca apps publicadas. Se probaron en ese hueco cambiando la imagen solo para la captura. Al publicarlas hay que volver a mirarlas con su texto.
+- **Cierre:** al cambiar cada uno de los 12 dibujos, solo salta el suyo. Tras simplificar el código, las 77 imágenes salen idénticas.
+- **Sin usar:** en `bocetos.mjs`, los bocetos de Scratchy SEA, Asistente SEA, REBT Suite y Planner SEA. Borrarlos necesita permiso.
+- **Pasan de la columna 440, aprobadas así:** la cola de la ballena de Canalizaciones y el borde del ojo de buey de la Calculadora. En la ventana más pequeña se cortan, pero se siguen entendiendo.
+- **`menu-ajustes.png`** no se ha dibujado: está reservado en SPEC hasta que haya una sección de Ajustes.
+- **Siguen provisionales:** las capturas de la Calculadora y de Canalizaciones, hasta que existan, y todo lo de la App de ejemplo, que se quita antes de publicar.
 
 ## Icono de Windows
 

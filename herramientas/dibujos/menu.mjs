@@ -1,4 +1,4 @@
-// Menú lateral: iconos de 16×16, logo provisional, superficie del mar, fondo marino y campana de buceo.
+// Menú lateral: iconos de 16×16, logo, superficie del mar, fondo marino y campana de buceo.
 import { azar, Lienzo } from './lienzo.mjs'
 import { C } from './paleta.mjs'
 
@@ -68,7 +68,7 @@ export const menuDescargas = () =>
     '................'
   ])
 
-/** Provisional hasta la fase 2: la ola en forma de S, ya simplificada para 32×32. */
+/** La ola en forma de S, simplificada para 32×32. */
 export function logo32() {
   const l = new Lienzo(32, 32)
   // La cresta empieza fina, engorda en el lomo y se abre en la base, como una ola que rompe.

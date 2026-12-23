@@ -55,7 +55,7 @@ SeaStore es una tienda de apps para Windows, pública y siempre gratuita. Desde 
 
 | Repositorio | Contenido |
 |---|---|
-| `seastore` | El launcher y la herramienta de imágenes. Es el único que se crea al principio; los demás, cuando toque su fase |
+| `seastore` | El launcher y el código que dibuja las imágenes. Es el único que se crea al principio; los demás, cuando toque su fase |
 | `seastore-catalogo` | Catálogo, imágenes y página del reproductor |
 | `calculadora-electrica` | App de la Microsoft Store |
 | `canalizaciones` | App web |
@@ -293,14 +293,15 @@ Organización parecida a la de Steam, pero con identidad propia: **pixel art mar
 
 ### Imágenes
 
-Se generan con la herramienta del apartado 11. Hasta que apruebe las definitivas, usa imágenes provisionales con **los nombres y tamaños finales**, para que baste con sustituir los archivos:
+Se dibujan por código, como explica el apartado 11. Hasta que apruebe las definitivas, usa imágenes provisionales con **los nombres y tamaños finales**, para que baste con sustituir los archivos:
 
 | Imagen | Tamaño |
 |---|---|
-| Logo | 64×64 |
+| Logo | 32×32 |
+| Icono de Windows | 16, 24, 32 y 48, dibujados aparte. El de 256 es el de 32 ampliado |
 | Icono de cada app | 64×64 |
 | Portada de cada app | 480×270 |
-| Fondo de la Tienda (3 capas) | 480×270 |
+| Fondo de la Tienda | 480×270, se repite en horizontal |
 | Iconos de menú | 16×16 |
 | Animaciones | 32×32 por fotograma, en tira horizontal |
 
@@ -405,7 +406,7 @@ Las soluciones deben ser generales. No escribas código que solo sirva para pasa
 | Fase | Qué incluye | Terminada cuando |
 |---|---|---|
 | **1. Base y diseño** | Ruta para que Windows no bloquee las apps (6.1), estructura, protecciones, skills del apartado 12, seguimiento y pantallas con datos inventados | He elegido la ruta de distribución, navego por las cuatro secciones y un fallo provocado queda bloqueado |
-| **2. Imágenes** | Herramienta del apartado 11, logo, iconos y portadas | He aprobado el logo y las demás imágenes tienen el tamaño y el nombre correctos |
+| **2. Imágenes** | Iconos, portadas y animaciones, dibujados por código (apartado 11) | He aprobado cada imagen y todas tienen el tamaño y el nombre correctos |
 | **3. Calculadora eléctrica** | App completa y su paquete para la Microsoft Store | Pasan los casos del apartado 8.1 y otros 10 que haré a mano, funcionan los ejemplos y Defender no detecta nada |
 | **4. Catálogo e instalación** | Catálogo firmado; obtener por la Microsoft Store, detectar y abrir. La Calculadora tiene que estar ya en la Store | Obtengo la Calculadora desde SeaStore a través de la Store, se rechaza un catálogo manipulado y el sello desaparece al simular una versión sin revisar |
 | **5. Actualizar y desinstalar** | Apps y la propia SeaStore | Paso de la 1.0.0 a la 1.0.1 por la Store sin perder datos, también en SeaStore, y desinstalar no borra datos sin preguntar |
@@ -433,7 +434,78 @@ Después, para y entrégame:
 
 ## 11. Imágenes
 
-### Herramienta
+### Método: dibujo por código
+
+Claude dibuja las imágenes por código, píxel a píxel, con la calidad del pulpo, la boya y el logo ya aprobados. Sustituye a Cloudflare, que queda como alternativa aparcada al final de este apartado.
+
+- El código está en `herramientas/dibujos/`. No forma parte de la app ni se incluye en su paquete. `npm run dibujos` crea los PNG.
+- Cada icono y cada portada va en su propio archivo, `apps/<app>/icono.mjs` y `apps/<app>/portada.mjs`, para cambiar uno sin tocar los demás. Todos comparten la paleta y las piezas que ya existen.
+- Pixel art real: tamaño exacto, un color por píxel, pocos colores, sin suavizado y con transparencia donde se pida. Sin letras, números ni marcas.
+- Una imagen aprobada nunca se sobrescribe sin avisar. Solo pasa a definitiva la que yo elija.
+- Las capturas de cada app se hacen cuando existe la app. No se inventan.
+- Orden: primero el icono y la portada de la Calculadora; después, los de las demás apps de dos en dos; al final, las animaciones. Se para en cada entrega hasta que la apruebe.
+
+**Ya aprobados, no se tocan:** el logo, el icono de Windows, los iconos de menú y los fondos.
+
+### Iconos de apps
+
+**`icono.png` · 64×64 · fondo transparente.** Se distinguen entre sí en pequeño, también por la forma y no solo por el color, y se entienden en gris. Se apoyan en la última fila: en la ficha flotan sobre el mar.
+
+### Portadas de apps
+
+**`portada.png` · 480×270.** Cada una es una escena propia, dentro del mundo marino de SeaStore, con profundidad, luz y un detalle que recordar. No es un icono en grande.
+
+El título no se tapa: la izquierda se oscurece hasta el color del panel. Lo importante va entre las columnas 262 y 418 y las filas 65 a 205, y lo secundario puede llegar a la 440: la Tienda recorta la portada por arriba y por abajo, y en una ventana pequeña también por la derecha.
+
+| App | Color | Silueta del icono | Escena de la portada | Detalle que recordar |
+|---|---|---|---|---|
+| Calculadora eléctrica | `#FACC15` | Calculadora alta con un rayo en la pantalla | Banco de taller de noche, con un ojo de buey que da al mar, calculadora grande, multímetro y bombilla encendida | La bombilla la enciende una anguila eléctrica desde su pecera |
+| Canalizaciones | `#4ADE80` | Círculo: corte de un tubo con cables | Pasillo de cristal bajo el mar, con bandejas y cables de colores que se pierden al fondo | Una ballena pasa por fuera |
+| REBT Suite | `#FB923C` | Cuadro eléctrico con la puerta abierta a un lado | Al pie de un faro, de noche: cuadro abierto, cableado ordenado y planos sobre una caja | Los cables suben por la torre y encienden el faro |
+| Asistente SEA | `#60A5FA` | Cuaderno abierto con una campanilla que sobresale | Escritorio con portátil, cuadernos y calendario ante una ventana al mar, al atardecer | Una gaviota trae un aviso en el pico |
+| Planner SEA | `#F472B6` | Pizarra con patas y tres columnas | Tablón de un camarote con tarjetas unidas por cabos | Tres cangrejos ermitaños mueven las tarjetas en equipo |
+| Scratchy SEA | `#A78BFA` | Rasca inclinado con una moneda que sobresale | Cofre que se abre en el fondo del mar, con monedas y cartas volando | Un pez curioso con una moneda en la cabeza |
+
+En Scratchy SEA, nada representa a personas reales: las cartas solo llevan conchas, anclas y peces.
+
+### Fondo de la Tienda
+
+Es el mar ya aprobado en la fase 1. Se repite en horizontal sin que se note el corte.
+
+### Iconos de menú y animaciones
+
+Fondo transparente.
+
+**Iconos de menú, 16×16, un solo color `#E6F1F5`, trazos de 1 píxel:**
+
+| Archivo | Dibujo |
+|---|---|
+| `menu-tienda.png` | Escaparate |
+| `menu-biblioteca.png` | Estantería con libros |
+| `menu-descargas.png` | Flecha hacia una bandeja |
+| `menu-ajustes.png` | Engranaje. Reservado: todavía no hay sección de Ajustes |
+| `menu-buscar.png` | Lupa |
+| `menu-electricidad.png` | Rayo |
+| `menu-estudios.png` | Libro abierto |
+| `menu-juegos.png` | Mando |
+| `menu-web.png` | Globo terráqueo |
+| `menu-store.png` | Ventana de escritorio |
+
+**Animaciones, 32×32 por fotograma, en tira horizontal:**
+
+| Archivo | Fotogramas | Dibujo |
+|---|---|---|
+| `anim-burbujas.png` | 6 | Burbujas turquesas que suben, en bucle |
+| `anim-cofre.png` | 6 | Cofre pequeño que se abre con brillo turquesa |
+| `anim-carga.png` | 8 | Ola pequeña que rueda, en bucle |
+
+SeaStore no sabe cuánto falta para que termine una instalación ni si se ha cancelado en la Microsoft Store. Las burbujas solo indican que se está esperando: sin nada que parezca un porcentaje, y la espera tiene que tener final.
+
+### Alternativa aparcada: Cloudflare
+
+Solo se usa si los dibujos por código no me convencen. No se monta nada de esto sin pedírmelo. Las descripciones siguen valiendo como ideas.
+
+#### Herramienta
 
 Genera las imágenes con el plan gratuito de Cloudflare Workers AI.
 
@@ -449,7 +521,7 @@ Genera las imágenes con el plan gratuito de Cloudflare Workers AI.
 
 **La clave:** guíame paso a paso para crear la cuenta gratuita y la clave con permiso solo para Workers AI. La escribo yo en `.env`, que está excluido de Git. No me la pidas en el chat, no leas ese archivo y no la muestres en registros ni commits.
 
-### Bloque de estilo (siempre delante)
+#### Bloque de estilo (siempre delante)
 
 ```
 True pixel art, 16-bit era game style, strict uniform pixel grid, hard edges,
@@ -459,7 +531,7 @@ Clean, professional, readable at small size. No text, no letters, no watermark,
 no existing brands or characters.
 ```
 
-### Logo
+#### Logo
 
 **`logo.png` · 64×64 · fondo transparente**
 
@@ -470,7 +542,7 @@ off-white foam, bold simple silhouette, centered, transparent background, 64x64.
 
 Para el icono de Windows harán falta también versiones de 16×16 y 32×32. Redibújalas simplificadas en vez de reducir la grande.
 
-### Iconos de apps
+#### Iconos de apps
 
 **`icono.png` · 64×64 · fondo transparente**
 
@@ -510,7 +582,7 @@ App icon: kanban board with three columns of cards, accent pink #F472B6,
 centered, transparent background, 64x64.
 ```
 
-### Portadas de apps
+#### Portadas de apps
 
 **`portada.png` · 480×270**
 
@@ -555,7 +627,7 @@ Wide banner: team wall board with cards and sticky notes connected by strings,
 pink #F472B6 highlights, empty darker space on the left for a title, 480x270.
 ```
 
-### Fondo de la Tienda
+#### Fondo de la Tienda
 
 Tres capas para que se muevan a distinta velocidad. Deben poder repetirse en horizontal.
 
@@ -576,33 +648,6 @@ low contrast, transparent above the water, seamless horizontal tile, 480x270.
 Foreground waves with thin turquoise foam in the lower quarter, low contrast,
 transparent above the waves, seamless horizontal tile, 480x270.
 ```
-
-### Iconos de menú y animaciones
-
-Dibújalos por código, píxel a píxel, sin gastar cupo. Fondo transparente.
-
-**Iconos de menú, 16×16, un solo color `#E6F1F5`, trazos de 1 píxel:**
-
-| Archivo | Dibujo |
-|---|---|
-| `menu-tienda.png` | Escaparate |
-| `menu-biblioteca.png` | Estantería con libros |
-| `menu-descargas.png` | Flecha hacia una bandeja |
-| `menu-ajustes.png` | Engranaje. Reservado: todavía no hay sección de Ajustes |
-| `menu-buscar.png` | Lupa |
-| `menu-electricidad.png` | Rayo |
-| `menu-estudios.png` | Libro abierto |
-| `menu-juegos.png` | Mando |
-| `menu-web.png` | Globo terráqueo |
-| `menu-store.png` | Ventana de escritorio |
-
-**Animaciones, 32×32 por fotograma, en tira horizontal:**
-
-| Archivo | Fotogramas | Dibujo |
-|---|---|---|
-| `anim-burbujas.png` | 6 | Burbujas turquesas que suben, en bucle |
-| `anim-cofre.png` | 6 | Cofre pequeño que se abre con brillo turquesa |
-| `anim-carga.png` | 8 | Ola pequeña que rueda, en bucle |
 
 ## 12. Skills y herramientas
 

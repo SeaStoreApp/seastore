@@ -177,28 +177,28 @@
   {
     "id": "imagenes-generar",
     "fase": 2,
-    "descripcion": "La herramienta genera 4 variantes de cada imagen en borradores con el plan gratuito de Cloudflare",
-    "comoSeComprueba": "Generar el logo y ver las 4 variantes",
-    "verificada": false
+    "descripcion": "Cada icono y portada se dibuja por código en su propio archivo, y cambiar uno no altera los demás",
+    "comoSeComprueba": "Cambiar un dibujo, pasar npm run dibujos y ver que solo cambia su imagen",
+    "verificada": true
   },
   {
     "id": "imagenes-pixel-art",
     "fase": 2,
-    "descripcion": "Convierte las variantes en pixel art real: tamaño exacto, un color por píxel, paleta limitada y transparencia",
+    "descripcion": "Las imágenes son pixel art real: tamaño exacto, sin suavizado y con pocos colores",
     "comoSeComprueba": "Analizar los píxeles del resultado",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-aprobadas",
     "fase": 2,
-    "descripcion": "Nunca sobrescribe una imagen aprobada, y solo pasa a definitiva la elegida",
-    "comoSeComprueba": "Volver a generar una imagen aprobada y ver que no cambia",
-    "verificada": false
+    "descripcion": "Una imagen aprobada nunca se sobrescribe sin avisar",
+    "comoSeComprueba": "Cambiar el dibujo de una imagen aprobada, pasar npm run dibujos y ver que avisa y no la toca",
+    "verificada": true
   },
   {
     "id": "imagenes-cupo",
     "fase": 2,
-    "descripcion": "Si se agota el cupo diario, para, guarda el progreso y avisa",
+    "descripcion": "Aparcada: solo se aplica si se recupera Cloudflare. Si se agota el cupo diario, para, guarda el progreso y avisa",
     "comoSeComprueba": "Simular el cupo agotado y continuar después",
     "verificada": false
   },
@@ -207,42 +207,42 @@
     "fase": 2,
     "descripcion": "Un script comprueba el nombre y el tamaño de cada imagen",
     "comoSeComprueba": "Pasarlo con una imagen de tamaño incorrecto y ver que falla",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-logo",
     "fase": 2,
-    "descripcion": "Logo de 64×64 aprobado, con versiones simplificadas de 16×16 y 32×32 para Windows",
+    "descripcion": "Logo aprobado de 32×32, y el icono de Windows a 16, 24, 32 y 48",
     "comoSeComprueba": "Aprobación de quien lleva el proyecto",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-apps",
     "fase": 2,
     "descripcion": "Icono y portada de cada app",
     "comoSeComprueba": "Pasar el script de validación y mirarlas en la app",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-fondo",
     "fase": 2,
-    "descripcion": "Las tres capas del fondo de la Tienda se repiten en horizontal sin que se note el corte",
+    "descripcion": "El mar aprobado de la Tienda se repite en horizontal sin que se note el corte",
     "comoSeComprueba": "Mirar la Tienda a 1920×1080",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-menu",
     "fase": 2,
     "descripcion": "Iconos de menú de 16×16 dibujados por código",
     "comoSeComprueba": "Pasar el script de validación y mirarlos en la app",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-animaciones",
     "fase": 2,
     "descripcion": "Tiras de animación de burbujas, cofre y carga dibujadas por código",
     "comoSeComprueba": "Pasar el script de validación y reproducirlas",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-ohm",

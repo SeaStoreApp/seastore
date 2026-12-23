@@ -1,8 +1,11 @@
 // Lienzo mínimo para dibujar pixel art por código: cada píxel es de un color o transparente.
 import { Buffer } from 'node:buffer'
-import { crc32, deflateSync } from 'node:zlib'
+import { crc32, deflateSync, inflateSync } from 'node:zlib'
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+
+/** Cuánto tiene que valer una densidad de 0 a 1 para pintar este píxel. Es lo que hace el tramado. */
+export const umbral = (x, y) => (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16
 
 export class Lienzo {
   constructor(ancho, alto, fondo) {
@@ -61,7 +64,7 @@ export class Lienzo {
   trama(x, y, ancho, alto, color, densidad) {
     for (let j = y; j < y + alto; j++)
       for (let i = x; i < x + ancho; i++)
-        if (densidad(i, j) > (BAYER[(j & 3) * 4 + (i & 3)] + 0.5) / 16) this.punto(i, j, color)
+        if (densidad(i, j) > umbral(i, j)) this.punto(i, j, color)
   }
 
   /** Dibujo escrito con letras. Lo que no está en `colores` se deja como estaba. */
@@ -111,6 +114,15 @@ export class Lienzo {
       bloque('IEND', Buffer.alloc(0))
     ])
   }
+}
+
+/** Medidas y píxeles (RGBA) de un PNG hecho con `Lienzo.png()`. */
+export function leerPng(png) {
+  const [ancho, alto] = [png.readUInt32BE(16), png.readUInt32BE(20)]
+  const filas = inflateSync(png.subarray(41, 41 + png.readUInt32BE(33)))
+  const pixeles = []
+  for (let y = 0; y < alto; y++) for (let x = 0; x < ancho; x++) pixeles.push(filas.readUInt32BE(y * (1 + ancho * 4) + 1 + x * 4))
+  return { ancho, alto, pixeles }
 }
 
 function bloque(tipo, datos) {
