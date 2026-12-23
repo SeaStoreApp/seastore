@@ -10,6 +10,8 @@ import plannerIcono from './apps/planner-sea/icono.mjs'
 import plannerPortada from './apps/planner-sea/portada.mjs'
 import rebtIcono from './apps/rebt-suite/icono.mjs'
 import rebtPortada from './apps/rebt-suite/portada.mjs'
+import scratchyIcono from './apps/scratchy-sea/icono.mjs'
+import scratchyPortada from './apps/scratchy-sea/portada.mjs'
 import * as bocetos from './bocetos.mjs'
 import * as burbujas from './burbujas.mjs'
 import * as escenas from './escenas.mjs'
@@ -91,7 +93,9 @@ const definitivos = {
   'asistente-sea/icono': asistenteIcono,
   'asistente-sea/portada': asistentePortada,
   'planner-sea/icono': plannerIcono,
-  'planner-sea/portada': plannerPortada
+  'planner-sea/portada': plannerPortada,
+  'scratchy-sea/icono': scratchyIcono,
+  'scratchy-sea/portada': scratchyPortada
 }
 
 /** Iconos, portadas y capturas de las apps, en la ruta que les da el catálogo. */
