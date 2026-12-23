@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0, 1, 2, 3, 4 y 5 terminadas. La siguiente es la 6, la Biblioteca y Descargas.
+**Fase 1:** partes 0, 1, 2, 3, 4 y 5 terminadas. La 6, la Biblioteca y Descargas, está hecha en la rama `parte-6-biblioteca` y pendiente de aprobar.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -16,7 +16,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 3 | Estilo y menú | Terminada |
 | 4 | Tienda | Terminada |
 | 5 | Ficha de app y sello | Terminada |
-| 6 | Biblioteca y Descargas | Pendiente |
+| 6 | Biblioteca y Descargas | Hecha, por aprobar |
 | 7 | GitHub | Pendiente |
 | 8 | Cierre de la fase | Pendiente |
 
@@ -42,6 +42,9 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | El catálogo tiene un campo nuevo, `paraQuien` | Se pidió que la ficha diga enseguida para quién es la app. Añadido al apartado 4 de la especificación con el visto bueno de quien lleva el proyecto |
 | 2026-12-23 | La Tienda se esconde en vez de cerrarse al abrir una ficha | Así conserva la posición, la búsqueda y la categoría. También al volver de la Biblioteca o de Descargas |
 | 2026-12-23 | El botón de la ficha va arriba, en la línea del título, que no se desplaza | Está siempre a la vista y no tapa el contenido |
+| 2026-12-23 | La Biblioteca se pide aparte del catálogo | Así funciona sin internet: abrir lo instalado no depende de él |
+| 2026-12-23 | En la Biblioteca solo salen apps de la Store | Una web no se instala, así que no hay nada que detectar |
+| 2026-12-23 | Detrás de la Biblioteca y de Descargas llenas, el fondo va atenuado y sin el pulpo ni la grúa | Lo mismo que se decidió en la Tienda con el puesto: entre los paneles asomaban trozos sueltos |
 | 2026-12-23 | Código público en una organización gratuita de GitHub | El plan gratuito solo permite proteger `main` y usar Pages en repositorios públicos |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
@@ -107,6 +110,19 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **El sello vale para una sola versión:** si la app cambia de versión, desaparece solo.
 - **Adelantado de la fase 6:** la galería de capturas y la cabecera animada. En `funciones.json` siguen sin verificar hasta entonces.
 - **Falta comprobar:** la ficha con un lector de pantalla y el consumo de la cabecera animada.
+
+## Biblioteca y Descargas (parte 6)
+
+- **Datos:** las apps instaladas son inventadas. Salen de `src/main/apps-windows/`: por defecto, las de la Store ya publicadas del catálogo. Las de relleno están en su `datos.ts` y se quitan en la fase 4.
+- **Ver cada estado:** `npm run estado` con `biblioteca-0`, `biblioteca-1`, `biblioteca-6`, `biblioteca-40`, `biblioteca-cargando` o `biblioteca-error`. Cambian a la vez la Biblioteca y Descargas. Con `sin-store`, la Microsoft Store no se abre.
+- **Buscador:** aparece a partir de seis apps (`BUSCADOR_DESDE`, en `Biblioteca.tsx`) y mira solo el nombre.
+- **Teclado:** la lista es una sola parada del tabulador. Dentro se elige con las flechas, Inicio y Fin.
+- **Al volver** de una ficha o de otra sección, siguen la app elegida, la búsqueda y la posición.
+- **Nombres largos:** se ven enteros, en varias líneas. Las palabras de quince letras o más se parten entre sílabas y con guion (`conGuiones`, en `textos/`).
+- **Botón de la Microsoft Store:** funciona de verdad, también en desarrollo. «Abrir» todavía no: solo avisa.
+- **Movido a `componentes/`** sin cambiar su aspecto, para no repetirlo: el botón con aviso, los dibujos de estado y la lista de novedades. Comparadas las capturas de antes y después, la Tienda y las fichas salen idénticas.
+- **Por decidir en la fase 4:** la ficha de una app instalada sigue diciendo «Obtener en Microsoft Store». Pasará a «Abrir» cuando SeaStore detecte lo instalado.
+- **Falta comprobar:** la app con un lector de pantalla, el botón de la Microsoft Store en la versión instalada y el aviso en un ordenador que de verdad no la tenga.
 
 ## Icono de Windows
 

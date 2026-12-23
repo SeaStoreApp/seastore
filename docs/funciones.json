@@ -60,7 +60,7 @@
     "fase": 1,
     "descripcion": "Se navega por Tienda, Ficha de app, Biblioteca y Descargas",
     "comoSeComprueba": "Recorrer las cuatro secciones con ratón y con teclado",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "tema-visual",
@@ -165,14 +165,14 @@
     "fase": 1,
     "descripcion": "Lista lateral con las apps instaladas y botón Abrir",
     "comoSeComprueba": "Abrir la Biblioteca y elegir una app",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "descargas-novedades",
     "fase": 1,
     "descripcion": "Descargas muestra las novedades de las apps",
     "comoSeComprueba": "Abrir Descargas y leerlas",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "imagenes-generar",
