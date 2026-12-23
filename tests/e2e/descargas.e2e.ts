@@ -12,7 +12,7 @@ test.beforeAll(async ({}, info) => {
   })
   pagina = await app.firstWindow()
   // En las pruebas no se abre la Microsoft Store de verdad: solo se apunta qué se le ha pedido a Windows.
-  await app.evaluate(({ BrowserWindow, shell }) => {
+  await app.evaluate(({ app, BrowserWindow, shell }) => {
     BrowserWindow.getAllWindows()[0]!.setIgnoreMouseEvents(true)
     const abiertas = ((globalThis as Record<string, unknown>)['abiertas'] = [] as string[])
     shell.openExternal = (direccion) => {
@@ -20,6 +20,8 @@ test.beforeAll(async ({}, info) => {
       abiertas.push(direccion)
       return Promise.resolve()
     }
+    // El Windows de GitHub no trae la Microsoft Store. Donde sí está, se le pregunta de verdad.
+    if (app.getApplicationNameForProtocol('ms-windows-store:') === '') app.getApplicationNameForProtocol = () => 'Microsoft Store'
   })
 })
 

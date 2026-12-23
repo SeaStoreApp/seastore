@@ -95,7 +95,7 @@ test('con las animaciones reducidas en Windows no cambia sola, pero sí a mano',
   await expect(destacada()).toHaveText('Calculadora eléctrica')
   await boton('App siguiente').click()
   await expect(destacada()).toHaveText('Canalizaciones')
-  await pagina.emulateMedia({ reducedMotion: null })
+  await pagina.emulateMedia({ reducedMotion: 'no-preference' })
 })
 
 test('las burbujas tardan menos de un segundo, atienden a varias pulsaciones y no mueven el marco', async () => {
@@ -121,7 +121,7 @@ test('con las animaciones reducidas cambia sin efecto', async () => {
   await boton('App siguiente').click()
   await expect(destacadas().locator('article:visible')).toHaveCount(1)
   await expect(destacada()).toHaveText('Canalizaciones')
-  await pagina.emulateMedia({ reducedMotion: null })
+  await pagina.emulateMedia({ reducedMotion: 'no-preference' })
 })
 
 test('cada tarjeta dice qué es, su categoría, si es web o de la Store y si aún no ha salido', async () => {

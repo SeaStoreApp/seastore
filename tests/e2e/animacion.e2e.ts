@@ -75,7 +75,8 @@ test('con las animaciones reducidas en Windows, la cabecera de una ficha se qued
   await pagina.getByRole('heading', { level: 4, name: 'Canalizaciones' }).getByRole('button').click()
   await esperar(1000)
   expect(await distintos()).toEqual([1, 1, 1])
-  await pagina.emulateMedia({ reducedMotion: null })
+  // No `null`: volvería a lo que diga este Windows, y el de GitHub trae las animaciones apagadas.
+  await pagina.emulateMedia({ reducedMotion: 'no-preference' })
   await ir('Tienda')
 })
 
@@ -135,7 +136,7 @@ test('con las animaciones reducidas en Windows se queda quieta, dibujada entera,
   expect(quietas.slice(3)).toEqual(quietas.slice(0, 3))
   expect(new Set(quietas.flat()).size).toBe(6)
 
-  await pagina.emulateMedia({ reducedMotion: null })
+  await pagina.emulateMedia({ reducedMotion: 'no-preference' })
   await esperar(1000)
   for (const cuantos of await distintos()) expect(cuantos).toBeGreaterThan(3)
   expect(fallos).toEqual([])

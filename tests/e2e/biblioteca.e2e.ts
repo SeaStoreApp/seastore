@@ -71,6 +71,8 @@ test('las apps van por orden alfabético, y al elegir una se ve su información'
 })
 
 test('la lista es una sola parada del tabulador y se recorre con flechas, Inicio y Fin', async () => {
+  // El tamaño con el que se abre la app: la pantalla de GitHub es más pequeña y la encogería.
+  await pagina.setViewportSize({ width: 1280, height: 720 })
   await abrirCon('biblioteca-40')
   await buscador().focus()
   await pagina.keyboard.press('Tab')

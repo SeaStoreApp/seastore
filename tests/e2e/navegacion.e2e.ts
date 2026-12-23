@@ -110,7 +110,7 @@ test('con las animaciones reducidas en Windows, la campana no se desliza', async
 
   await pagina.emulateMedia({ reducedMotion: 'reduce' })
   expect(await paradas('Tienda')).toEqual(['0'])
-  await pagina.emulateMedia({ reducedMotion: null })
+  await pagina.emulateMedia({ reducedMotion: 'no-preference' })
 })
 
 test('ningún archivo falla al cargar ni choca con la CSP', async () => {
