@@ -14,7 +14,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 | 2a | Canalizaciones y REBT Suite | Aprobada el 2026-12-23 |
 | 2b | Asistente SEA y Planner SEA | Aprobada el 2026-12-23 |
 | 2c | Scratchy SEA y hoja con los seis iconos | Aprobada el 2026-12-23 |
-| 3 | Animaciones del cofre y de las burbujas | Por hacer |
+| 3 | Animaciones del cofre y de las burbujas | Hecha, pendiente de aprobar |
 
 El plan aprobado de las partes 1 a 8 de la fase 1 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -200,6 +200,9 @@ Para otras fases:
 - **Aprobadas:** están en `herramientas/dibujos/aprobadas.json`. `npm run dibujos` no las sobrescribe, y `npm run comprobar` falla si su dibujo cambia. Para cambiar una a propósito, se quita de la lista hasta que se apruebe la nueva.
 - **Comprobado** cambiando la boya y el tamaño de un icono: las dos cosas saltan.
 - **La prueba dura para una portada es la ventana más pequeña (960×600):** el texto llega hasta la columna 257 y los puntos de debajo, hasta la 209.
+- **`anim-burbujas` (fases 4 y 6):** en bucle, unos 120 ms por fotograma, con el texto «Esperando a la Microsoft Store». SeaStore no sabe cuánto falta ni si se ha cancelado: la espera debe tener final.
+- **`anim-cofre` (fases 4 y 6):** se reproduce una vez, cuando se detecta la app instalada, y se queda en el último fotograma.
+- **Con las animaciones reducidas en Windows:** las burbujas se quedan quietas en el primer fotograma y el cofre, abierto en el último.
 - **Siguen provisionales:** las capturas de la Calculadora y de Canalizaciones, hasta que existan, y todo lo de la App de ejemplo, que se quita antes de publicar.
 
 ## Icono de Windows

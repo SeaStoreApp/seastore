@@ -19,7 +19,8 @@ const MEDIDAS = [
   [/^captura-\d+\.png$/, 1280, 720],
   [/^logo-32\.png$/, 32, 32],
   [/^menu-(?!fondo|algas|suelo)\w+\.png$/, 16, 16],
-  [/^anim-carga\.png$/, 32 * 8, 32]
+  [/^anim-carga\.png$/, 32 * 8, 32],
+  [/^anim-(burbujas|cofre)\.png$/, 32 * 6, 32]
 ]
 /** Colores como máximo. Un suavizado los multiplicaría. */
 const COLORES = { 'icono.png': 16, 'portada.png': 32 }

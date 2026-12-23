@@ -1,5 +1,7 @@
 // Todas las imágenes que dibuja `npm run dibujos` y dónde va cada una.
 import { Buffer } from 'node:buffer'
+import animBurbujas from './animaciones/burbujas.mjs'
+import animCofre from './animaciones/cofre.mjs'
 import asistenteIcono from './apps/asistente-sea/icono.mjs'
 import asistentePortada from './apps/asistente-sea/portada.mjs'
 import calculadoraIcono from './apps/calculadora-electrica/icono.mjs'
@@ -36,6 +38,8 @@ const componentes = {
   'menu-sello': tienda.menuSello,
   borrar: tienda.borrar,
   'anim-carga': tienda.animCarga,
+  'anim-burbujas': animBurbujas,
+  'anim-cofre': animCofre,
   'estado-sin-conexion': tienda.estadoSinConexion,
   'estado-error': tienda.estadoError,
   'estado-sin-resultados': tienda.estadoSinResultados,
