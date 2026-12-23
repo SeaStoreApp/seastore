@@ -75,6 +75,18 @@ test('se detiene al llegar con el teclado y se cambia con las flechas', async ()
   await expect(destacada()).toHaveText('App de ejemplo')
 })
 
+test('al cambiar de app desde su botón, el foco pasa al de la nueva y no se pierde', async () => {
+  await buscador().focus()
+  await pagina.keyboard.press('Tab')
+  for (const nombre of ['Canalizaciones', 'Asistente SEA']) {
+    await pagina.keyboard.press('ArrowRight')
+    await expect(destacada()).toHaveText(nombre)
+    await expect(enPantalla().getByRole('button', { name: 'Ver la app' })).toBeFocused()
+  }
+  await pagina.clock.runFor(UNA_ESPERA * 3)
+  await expect(destacada()).toHaveText('Asistente SEA')
+})
+
 test('se pasa a mano con los botones y los puntos, y luego sigue sola', async () => {
   await boton('App anterior').click()
   await expect(destacada()).toHaveText('App de ejemplo')
@@ -179,6 +191,22 @@ test('las tarjetas se recorren con el teclado y el foco se ve', async () => {
   }
   await pagina.keyboard.press('Enter')
   await expect(pagina.getByRole('heading', { level: 2, name: 'Planner SEA' })).toBeVisible()
+})
+
+test('con un tema de contraste de Windows se sigue viendo todo igual', async () => {
+  const colores = () =>
+    pagina.evaluate(() =>
+      [...document.querySelectorAll('main *')].map((e) => {
+        const { color, backgroundColor, boxShadow } = getComputedStyle(e)
+        return [color, backgroundColor, boxShadow].join()
+      })
+    )
+  await pagina.emulateMedia({ reducedMotion: 'reduce' })
+  const antes = await colores()
+  await pagina.emulateMedia({ forcedColors: 'active' })
+  expect(await pagina.evaluate(() => matchMedia('(forced-colors: active)').matches)).toBe(true)
+  expect(await colores()).toEqual(antes)
+  await pagina.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' })
 })
 
 test('todas las imágenes cargan y nada choca con la CSP', async () => {

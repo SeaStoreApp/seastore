@@ -63,6 +63,10 @@
   --duracion-carga: 1100ms;
 
   color-scheme: dark;
+
+  /* Los temas de contraste de Windows borrarían los iconos y los bordes, que son dibujos. Los colores de la
+     app ya contrastan de sobra: el texto que menos, 5,4 a 1. */
+  forced-color-adjust: none;
 }
 
 /* Desde esta anchura cabe el dibujo más ampliado. */
