@@ -1,0 +1,772 @@
+[
+  {
+    "id": "ventana-segura",
+    "fase": 1,
+    "descripcion": "La ventana se abre aislada, con CSP estricta y sin poder salir a páginas externas",
+    "comoSeComprueba": "npm run e2e sobre la app compilada",
+    "verificada": true
+  },
+  {
+    "id": "comprobar-un-comando",
+    "fase": 1,
+    "descripcion": "npm run comprobar pasa tipos, lint, límites entre módulos y pruebas rápidas",
+    "comoSeComprueba": "Provocar un fallo de cada clase y ver que termina con error",
+    "verificada": true
+  },
+  {
+    "id": "limites-modulos",
+    "fase": 1,
+    "descripcion": "Un módulo no puede usar archivos internos de otro ni una función de la interfaz usar otra, y los colores y textos sueltos dan error",
+    "comoSeComprueba": "Escribir importaciones, colores y textos prohibidos y permitidos, y ver que solo saltan los prohibidos",
+    "verificada": true
+  },
+  {
+    "id": "hook-stop",
+    "fase": 1,
+    "descripcion": "Claude no puede dar un turno por terminado si falla npm run comprobar",
+    "comoSeComprueba": "Intentar terminar un turno con un fallo provocado y ver que se bloquea",
+    "verificada": false
+  },
+  {
+    "id": "permiso-preguntar",
+    "fase": 1,
+    "descripcion": "Se pide confirmación para git push y para editar tests/contrastados/",
+    "comoSeComprueba": "Pedir ambas cosas y ver que aparece la pregunta",
+    "verificada": false
+  },
+  {
+    "id": "permiso-denegar",
+    "fase": 1,
+    "descripcion": "Claude no puede leer .env ni la carpeta de claves",
+    "comoSeComprueba": "Intentar leer un .env falso y un archivo de la carpeta de claves, y ver que se deniega",
+    "verificada": true
+  },
+  {
+    "id": "github-actions",
+    "fase": 1,
+    "descripcion": "GitHub repite las comprobaciones y pasa las pruebas de extremo a extremo",
+    "comoSeComprueba": "Subir un cambio y ver el resultado en GitHub",
+    "verificada": false
+  },
+  {
+    "id": "main-protegida",
+    "fase": 1,
+    "descripcion": "En main solo entra código con las comprobaciones en verde y fusionado a mano",
+    "comoSeComprueba": "Subir un cambio roto y ver que GitHub no deja fusionarlo",
+    "verificada": false
+  },
+  {
+    "id": "navegacion",
+    "fase": 1,
+    "descripcion": "Se navega por Tienda, Ficha de app, Biblioteca y Descargas",
+    "comoSeComprueba": "Recorrer las cuatro secciones con ratón y con teclado",
+    "verificada": false
+  },
+  {
+    "id": "tema-visual",
+    "fase": 1,
+    "descripcion": "Pixel art marino con los colores del apartado 7 y marcos y botones con bordes de píxel",
+    "comoSeComprueba": "Capturas a 1280×720 y 1920×1080 comparadas con el apartado 7",
+    "verificada": false
+  },
+  {
+    "id": "letras-incluidas",
+    "fase": 1,
+    "descripcion": "Las letras van dentro de la app y muestran bien tildes, ñ, ¿ y ¡",
+    "comoSeComprueba": "Abrir la app sin internet y mirar esos caracteres",
+    "verificada": false
+  },
+  {
+    "id": "textos-separados",
+    "fase": 1,
+    "descripcion": "Todos los textos de la interfaz están en textos/es.json, listo para añadir otro idioma",
+    "comoSeComprueba": "Cambiar un texto del archivo y ver que cambia en la app",
+    "verificada": false
+  },
+  {
+    "id": "tienda-destacada",
+    "fase": 1,
+    "descripcion": "La Tienda muestra una app destacada que va rotando",
+    "comoSeComprueba": "Esperar a que cambie y cambiarla a mano",
+    "verificada": false
+  },
+  {
+    "id": "tienda-categorias",
+    "fase": 1,
+    "descripcion": "La Tienda filtra por Electricidad, Estudios y Juegos",
+    "comoSeComprueba": "Elegir cada categoría y ver solo sus apps",
+    "verificada": false
+  },
+  {
+    "id": "tienda-buscador",
+    "fase": 1,
+    "descripcion": "El buscador encuentra apps aunque se escriba sin tildes",
+    "comoSeComprueba": "Buscar \"electrica\" y encontrar la Calculadora eléctrica",
+    "verificada": false
+  },
+  {
+    "id": "tienda-olas",
+    "fase": 1,
+    "descripcion": "El fondo de la Tienda tiene olas animadas muy suaves",
+    "comoSeComprueba": "Mirar la Tienda durante unos segundos",
+    "verificada": false
+  },
+  {
+    "id": "estados-pantalla",
+    "fase": 1,
+    "descripcion": "Hay pantallas cuidadas para los estados vacío, cargando, sin conexión y error",
+    "comoSeComprueba": "Forzar cada estado y mirarlo",
+    "verificada": false
+  },
+  {
+    "id": "accesibilidad",
+    "fase": 1,
+    "descripcion": "Buen contraste y uso completo con teclado",
+    "comoSeComprueba": "Medir el contraste y recorrer toda la app sin ratón",
+    "verificada": false
+  },
+  {
+    "id": "reducir-animaciones",
+    "fase": 1,
+    "descripcion": "Se respeta la opción de Windows que reduce las animaciones",
+    "comoSeComprueba": "Activarla en Windows y ver que las animaciones paran",
+    "verificada": false
+  },
+  {
+    "id": "ficha-plantilla",
+    "fase": 1,
+    "descripcion": "Una única plantilla de ficha: cabecera con el color de la app, funciones, novedades, tipo, si necesita internet y edad recomendada",
+    "comoSeComprueba": "Abrir una ficha de la Store, una web y una próximamente",
+    "verificada": false
+  },
+  {
+    "id": "ficha-accion",
+    "fase": 1,
+    "descripcion": "El botón de acción está siempre visible, y las apps próximamente no lo tienen",
+    "comoSeComprueba": "Desplazar la ficha entera y abrir una app próximamente",
+    "verificada": false
+  },
+  {
+    "id": "sello-visible",
+    "fase": 1,
+    "descripcion": "El sello \"Cálculos comprobados\" aparece en la tarjeta y en la ficha con icono y texto, no solo con color",
+    "comoSeComprueba": "Mirar la App de ejemplo en la Tienda y en su ficha",
+    "verificada": false
+  },
+  {
+    "id": "sello-detalle",
+    "fase": 1,
+    "descripcion": "Al pulsar el sello se ve qué se comprobó, con qué referencia, versión y fecha, sin prometer que no haya errores ni sustituir a un técnico",
+    "comoSeComprueba": "Pulsar el sello y leer el texto",
+    "verificada": false
+  },
+  {
+    "id": "biblioteca",
+    "fase": 1,
+    "descripcion": "Lista lateral con las apps instaladas y botón Abrir",
+    "comoSeComprueba": "Abrir la Biblioteca y elegir una app",
+    "verificada": false
+  },
+  {
+    "id": "descargas-novedades",
+    "fase": 1,
+    "descripcion": "Descargas muestra las novedades de las apps",
+    "comoSeComprueba": "Abrir Descargas y leerlas",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-generar",
+    "fase": 2,
+    "descripcion": "La herramienta genera 4 variantes de cada imagen en borradores con el plan gratuito de Cloudflare",
+    "comoSeComprueba": "Generar el logo y ver las 4 variantes",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-pixel-art",
+    "fase": 2,
+    "descripcion": "Convierte las variantes en pixel art real: tamaño exacto, un color por píxel, paleta limitada y transparencia",
+    "comoSeComprueba": "Analizar los píxeles del resultado",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-aprobadas",
+    "fase": 2,
+    "descripcion": "Nunca sobrescribe una imagen aprobada, y solo pasa a definitiva la elegida",
+    "comoSeComprueba": "Volver a generar una imagen aprobada y ver que no cambia",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-cupo",
+    "fase": 2,
+    "descripcion": "Si se agota el cupo diario, para, guarda el progreso y avisa",
+    "comoSeComprueba": "Simular el cupo agotado y continuar después",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-validar",
+    "fase": 2,
+    "descripcion": "Un script comprueba el nombre y el tamaño de cada imagen",
+    "comoSeComprueba": "Pasarlo con una imagen de tamaño incorrecto y ver que falla",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-logo",
+    "fase": 2,
+    "descripcion": "Logo de 64×64 aprobado, con versiones simplificadas de 16×16 y 32×32 para Windows",
+    "comoSeComprueba": "Aprobación de quien lleva el proyecto",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-apps",
+    "fase": 2,
+    "descripcion": "Icono y portada de cada app",
+    "comoSeComprueba": "Pasar el script de validación y mirarlas en la app",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-fondo",
+    "fase": 2,
+    "descripcion": "Las tres capas del fondo de la Tienda se repiten en horizontal sin que se note el corte",
+    "comoSeComprueba": "Mirar la Tienda a 1920×1080",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-menu",
+    "fase": 2,
+    "descripcion": "Iconos de menú de 16×16 dibujados por código",
+    "comoSeComprueba": "Pasar el script de validación y mirarlos en la app",
+    "verificada": false
+  },
+  {
+    "id": "imagenes-animaciones",
+    "fase": 2,
+    "descripcion": "Tiras de animación de burbujas, cofre y carga dibujadas por código",
+    "comoSeComprueba": "Pasar el script de validación y reproducirlas",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-ohm",
+    "fase": 3,
+    "descripcion": "Ley de Ohm",
+    "comoSeComprueba": "230 V y 46 Ω dan 5 A",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-monofasica",
+    "fase": 3,
+    "descripcion": "Intensidad monofásica",
+    "comoSeComprueba": "2.300 W, 230 V y cos φ 1 dan 10 A",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-trifasica",
+    "fase": 3,
+    "descripcion": "Intensidad trifásica",
+    "comoSeComprueba": "10 kW, 400 V y cos φ 0,9 dan 16,04 A",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-consumo",
+    "fase": 3,
+    "descripcion": "Consumo y coste, con el precio del kWh puesto por el usuario",
+    "comoSeComprueba": "2.000 W, 3 h y 0,15 €/kWh dan 6 kWh y 0,90 €",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-casos-a-mano",
+    "fase": 3,
+    "descripcion": "La Calculadora acierta otros casos resueltos a mano",
+    "comoSeComprueba": "10 casos de quien lleva el proyecto en tests/contrastados/",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-motor",
+    "fase": 3,
+    "descripcion": "El motor de cálculo está separado de la interfaz, con funciones puras y pruebas propias",
+    "comoSeComprueba": "Pasar las pruebas del motor sin abrir ninguna pantalla",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-unidades",
+    "fase": 3,
+    "descripcion": "Unidades siempre visibles y elegidas por el usuario",
+    "comoSeComprueba": "Repetir un cálculo con otras unidades y obtener lo mismo",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-imposibles",
+    "fase": 3,
+    "descripcion": "Los datos imposibles dan un aviso, nunca un resultado",
+    "comoSeComprueba": "Probar resistencia o tensión cero, valores negativos y cos φ 0 o mayor que 1",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-decimales",
+    "fase": 3,
+    "descripcion": "Coma como separador decimal, y pregunta si un número es ambiguo",
+    "comoSeComprueba": "Escribir 1.500 y ver la pregunta",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-etiquetas",
+    "fase": 3,
+    "descripcion": "Etiquetas precisas y aviso de que la placa de un motor indica la potencia en el eje",
+    "comoSeComprueba": "Leer las pantallas de monofásica y trifásica",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-formula",
+    "fase": 3,
+    "descripcion": "Muestra la fórmula con los números del usuario y redondea solo al final",
+    "comoSeComprueba": "Comparar el desarrollo con un cálculo hecho a mano",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-ejemplos",
+    "fase": 3,
+    "descripcion": "Botón \"Ver ejemplo\" en cada cálculo, explicado paso a paso y calculado por el mismo motor",
+    "comoSeComprueba": "Abrir los cuatro ejemplos y pasar sus pruebas",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-ejemplos-datos",
+    "fase": 3,
+    "descripcion": "Un ejemplo no borra sin avisar los datos ya escritos y permite recuperarlos",
+    "comoSeComprueba": "Escribir datos, abrir el ejemplo y recuperarlos",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-paquete",
+    "fase": 3,
+    "descripcion": "Paquete MSIX con nombre, editor, versión, descripción e icono, que Defender no detecta",
+    "comoSeComprueba": "Instalarlo y analizarlo con Defender actualizado",
+    "verificada": false
+  },
+  {
+    "id": "skill-comprobar-calculo",
+    "fase": 3,
+    "descripcion": "La skill /comprobar-calculo contrasta un cálculo por un segundo método sin modificar nada",
+    "comoSeComprueba": "Usarla con un caso real",
+    "verificada": false
+  },
+  {
+    "id": "catalogo-validar",
+    "fase": 4,
+    "descripcion": "El catálogo se valida al leerlo, y una app con datos incorrectos se omite sin afectar al resto",
+    "comoSeComprueba": "Cargar un catálogo con una app incorrecta y otro corrupto",
+    "verificada": false
+  },
+  {
+    "id": "catalogo-firma",
+    "fase": 4,
+    "descripcion": "Un catálogo sin firma Ed25519 válida se rechaza y se avisa",
+    "comoSeComprueba": "Manipular el catálogo y ver que se rechaza",
+    "verificada": false
+  },
+  {
+    "id": "catalogo-firmar",
+    "fase": 4,
+    "descripcion": "Un script valida y firma el catálogo con la clave privada guardada fuera de GitHub",
+    "comoSeComprueba": "Firmar un catálogo y abrirlo en SeaStore",
+    "verificada": false
+  },
+  {
+    "id": "catalogo-copia",
+    "fase": 4,
+    "descripcion": "Se guarda la última copia válida para usar la Biblioteca sin internet",
+    "comoSeComprueba": "Cortar internet y abrir la Biblioteca",
+    "verificada": false
+  },
+  {
+    "id": "catalogo-dominios",
+    "fase": 4,
+    "descripcion": "El catálogo y las imágenes solo se aceptan por HTTPS desde los dominios previstos",
+    "comoSeComprueba": "Poner una imagen de otro dominio y ver que no se carga",
+    "verificada": false
+  },
+  {
+    "id": "catalogo-solo-datos",
+    "fase": 4,
+    "descripcion": "Añadir o cambiar una app no requiere tocar el código de SeaStore",
+    "comoSeComprueba": "Añadir una app solo en el catálogo y verla en la Tienda",
+    "verificada": false
+  },
+  {
+    "id": "ipc-por-id",
+    "fase": 4,
+    "descripcion": "La interfaz pide acciones por el id de la app, nunca con rutas ni URL, y todo se valida",
+    "comoSeComprueba": "Enviar mensajes incorrectos por IPC y ver que se rechazan",
+    "verificada": false
+  },
+  {
+    "id": "store-obtener",
+    "fase": 4,
+    "descripcion": "Obtener en Microsoft Store abre la página de la app en la Store",
+    "comoSeComprueba": "Obtener la Calculadora desde SeaStore",
+    "verificada": false
+  },
+  {
+    "id": "store-detectar",
+    "fase": 4,
+    "descripcion": "SeaStore detecta si una app de la Store está instalada y cambia el botón a Abrir",
+    "comoSeComprueba": "Instalar y desinstalar la Calculadora con SeaStore empaquetada",
+    "verificada": false
+  },
+  {
+    "id": "store-abrir",
+    "fase": 4,
+    "descripcion": "Abrir inicia la app instalada",
+    "comoSeComprueba": "Abrir la Calculadora desde la ficha y desde la Biblioteca",
+    "verificada": false
+  },
+  {
+    "id": "web-abrir",
+    "fase": 4,
+    "descripcion": "Las apps web se abren en el navegador predeterminado",
+    "comoSeComprueba": "Abrir una app web",
+    "verificada": false
+  },
+  {
+    "id": "sello-version",
+    "fase": 4,
+    "descripcion": "El sello solo vale para la versión revisada",
+    "comoSeComprueba": "Simular una versión sin revisar y ver que desaparece",
+    "verificada": false
+  },
+  {
+    "id": "fallos-conexion",
+    "fase": 4,
+    "descripcion": "SeaStore sigue funcionando con la conexión cortada, sin internet y con el disco lleno",
+    "comoSeComprueba": "Provocar cada situación",
+    "verificada": false
+  },
+  {
+    "id": "sin-administrador",
+    "fase": 4,
+    "descripcion": "Todo se instala para el usuario, sin permisos de administrador",
+    "comoSeComprueba": "Instalar desde una cuenta sin permisos de administrador",
+    "verificada": false
+  },
+  {
+    "id": "skill-anadir-app",
+    "fase": 4,
+    "descripcion": "La skill /anadir-app prepara la ficha de una app, valida y firma, y nunca activa el sello sin confirmación",
+    "comoSeComprueba": "Usarla con un caso real",
+    "verificada": false
+  },
+  {
+    "id": "skill-publicar-version",
+    "fase": 4,
+    "descripcion": "La skill /publicar-version sigue la lista del apartado 6.1 y para antes de publicar",
+    "comoSeComprueba": "Usarla con un caso real",
+    "verificada": false
+  },
+  {
+    "id": "actualizar-apps",
+    "fase": 5,
+    "descripcion": "Las apps se actualizan por la Microsoft Store sin perder datos",
+    "comoSeComprueba": "Pasar la Calculadora de la 1.0.0 a la 1.0.1",
+    "verificada": false
+  },
+  {
+    "id": "actualizar-app-abierta",
+    "fase": 5,
+    "descripcion": "Se sabe qué ocurre si la app está abierta al actualizarse",
+    "comoSeComprueba": "Actualizar con la app abierta y anotar el resultado",
+    "verificada": false
+  },
+  {
+    "id": "actualizar-cortada",
+    "fase": 5,
+    "descripcion": "Una descarga cortada o corrupta no estropea la versión instalada",
+    "comoSeComprueba": "Cortar la conexión durante una actualización",
+    "verificada": false
+  },
+  {
+    "id": "actualizar-seastore",
+    "fase": 5,
+    "descripcion": "SeaStore se actualiza por la Microsoft Store sin perder datos",
+    "comoSeComprueba": "Pasar SeaStore de la 1.0.0 a la 1.0.1",
+    "verificada": false
+  },
+  {
+    "id": "descargas-store",
+    "fase": 5,
+    "descripcion": "Un botón de Descargas abre \"Descargas y actualizaciones\" de la Microsoft Store",
+    "comoSeComprueba": "Pulsarlo en la versión instalada",
+    "verificada": false
+  },
+  {
+    "id": "desinstalar-datos",
+    "fase": 5,
+    "descripcion": "Actualizar o desinstalar nunca borra los datos del usuario sin preguntarle",
+    "comoSeComprueba": "Desinstalar una app con datos guardados",
+    "verificada": false
+  },
+  {
+    "id": "video-portada",
+    "fase": 6,
+    "descripcion": "El vídeo muestra una portada propia, y el reproductor se carga solo al pulsarla",
+    "comoSeComprueba": "Mirar las conexiones antes y después de pulsar",
+    "verificada": false
+  },
+  {
+    "id": "video-reproducir",
+    "fase": 6,
+    "descripcion": "El vídeo de YouTube se reproduce sin el error 153",
+    "comoSeComprueba": "Reproducirlo en la versión instalada",
+    "verificada": false
+  },
+  {
+    "id": "video-fallo",
+    "fase": 6,
+    "descripcion": "Si el vídeo falla, quedan la portada con un aviso y las capturas",
+    "comoSeComprueba": "Bloquear YouTube y abrir la ficha",
+    "verificada": false
+  },
+  {
+    "id": "ficha-capturas",
+    "fase": 6,
+    "descripcion": "Galería de capturas sin filtros",
+    "comoSeComprueba": "Recorrer la galería con ratón y con teclado",
+    "verificada": false
+  },
+  {
+    "id": "ficha-cabecera",
+    "fase": 6,
+    "descripcion": "Cabecera de la ficha animada con el color de la app",
+    "comoSeComprueba": "Abrir varias fichas",
+    "verificada": false
+  },
+  {
+    "id": "animacion-burbujas",
+    "fase": 6,
+    "descripcion": "Burbujas mientras se espera a que termine una instalación",
+    "comoSeComprueba": "Obtener una app y mirar la espera",
+    "verificada": false
+  },
+  {
+    "id": "animacion-cofre",
+    "fase": 6,
+    "descripcion": "Un cofre se abre cuando SeaStore detecta la app instalada",
+    "comoSeComprueba": "Terminar una instalación y mirarlo",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-reforma",
+    "fase": 7,
+    "descripcion": "Se comprueba en el BOE si se ha aprobado la reforma del REBT antes de programar",
+    "comoSeComprueba": "Consultar el BOE y anotar la fecha",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-tablas",
+    "fase": 7,
+    "descripcion": "Las tablas van en archivos de datos con su fuente, apartado y página",
+    "comoSeComprueba": "Compararlas con el BOE a mano",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-tubos",
+    "fase": 7,
+    "descripcion": "Tubos según la ITC-BT-21 y el montaje: \"Cumple\" o \"No cumple\", con la tabla usada",
+    "comoSeComprueba": "Casos resueltos a mano de cada montaje",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-canales",
+    "fase": 7,
+    "descripcion": "Canales, separando lo que exige la norma de lo que dice el fabricante",
+    "comoSeComprueba": "Casos resueltos a mano",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-bandejas",
+    "fase": 7,
+    "descripcion": "Bandejas \"Dentro de tu criterio de diseño\", nunca \"Cumple el REBT\"",
+    "comoSeComprueba": "Casos resueltos a mano",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-motor",
+    "fase": 7,
+    "descripcion": "El motor de cálculo está separado de la interfaz, con funciones puras y pruebas propias",
+    "comoSeComprueba": "Pasar las pruebas del motor sin abrir ninguna pantalla",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-entrada",
+    "fase": 7,
+    "descripcion": "Se elige el tipo de instalación y se hace una lista de cables con cantidad, sección y diámetro exterior",
+    "comoSeComprueba": "Rellenar una instalación con varios cables",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-resultado",
+    "fase": 7,
+    "descripcion": "Muestra tamaño mínimo, porcentaje de ocupación y dibujo de la sección con los cables",
+    "comoSeComprueba": "Comparar el dibujo con los datos introducidos",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-pdf",
+    "fase": 7,
+    "descripcion": "Informe en PDF",
+    "comoSeComprueba": "Generarlo y leerlo",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-justificacion",
+    "fase": 7,
+    "descripcion": "Cada resultado indica artículo, tabla, fórmula y fecha de la última revisión de la normativa",
+    "comoSeComprueba": "Buscar lo citado en el BOE",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-orientativos",
+    "fase": 7,
+    "descripcion": "Los valores orientativos de cables y tubos se indican claramente",
+    "comoSeComprueba": "Calcular sin dato de fabricante",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-no-cubierto",
+    "fase": 7,
+    "descripcion": "Si la norma no cubre un caso, lo dice y no da resultado",
+    "comoSeComprueba": "Probar un caso no cubierto",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-ejemplos",
+    "fase": 7,
+    "descripcion": "Al menos un ejemplo de tubo, uno de canal y uno de bandeja, sin borrar los datos ya escritos",
+    "comoSeComprueba": "Pasar sus pruebas con el resultado resuelto a mano",
+    "verificada": false
+  },
+  {
+    "id": "canalizaciones-avisos",
+    "fase": 7,
+    "descripcion": "Avisa siempre de que no calcula el agrupamiento ni la intensidad admisible y no sustituye a un técnico",
+    "comoSeComprueba": "Mirar cada resultado y el PDF",
+    "verificada": false
+  },
+  {
+    "id": "scratchy-paquete",
+    "fase": 8,
+    "descripcion": "Scratchy SEA empaquetado para la Store con icono y versión, sin cambiar jugabilidad ni diseño",
+    "comoSeComprueba": "Instalarlo y compararlo con el original",
+    "verificada": false
+  },
+  {
+    "id": "scratchy-partida",
+    "fase": 8,
+    "descripcion": "Scratchy SEA conserva la partida al actualizar",
+    "comoSeComprueba": "Actualizar con una partida empezada",
+    "verificada": false
+  },
+  {
+    "id": "scratchy-privacidad",
+    "fase": 8,
+    "descripcion": "Scratchy SEA no incluye claves ni datos personales",
+    "comoSeComprueba": "Buscar en el contenido del paquete",
+    "verificada": false
+  },
+  {
+    "id": "scratchy-permisos",
+    "fase": 8,
+    "descripcion": "Scratchy SEA no se publica hasta confirmar que hay todos los permisos",
+    "comoSeComprueba": "Confirmación de quien lleva el proyecto",
+    "verificada": false
+  },
+  {
+    "id": "edad-confirmar",
+    "fase": 8,
+    "descripcion": "La ficha indica la edad recomendada y pide confirmación si supera la de SeaStore",
+    "comoSeComprueba": "Abrir la ficha de Scratchy SEA",
+    "verificada": false
+  },
+  {
+    "id": "asistente-paquete",
+    "fase": 8,
+    "descripcion": "Asistente SEA empaquetado para la Store sin cambiar funciones ni diseño, con una ficha que dice que es para alumnos de SEA",
+    "comoSeComprueba": "Instalarlo, compararlo con el original y leer la ficha",
+    "verificada": false
+  },
+  {
+    "id": "asistente-vacio",
+    "fase": 8,
+    "descripcion": "Asistente SEA arranca vacío: sin notas, apuntes, claves ni sesiones",
+    "comoSeComprueba": "Instalarlo en un usuario nuevo de Windows",
+    "verificada": false
+  },
+  {
+    "id": "rebt-suite-privacidad",
+    "fase": 8,
+    "descripcion": "En REBT Suite cada usuario solo puede ver sus propios cálculos",
+    "comoSeComprueba": "Entrar con dos usuarios distintos",
+    "verificada": false
+  },
+  {
+    "id": "rebt-suite-enlace",
+    "fase": 8,
+    "descripcion": "REBT Suite se enlaza sin sello hasta revisar sus valores normativos",
+    "comoSeComprueba": "Abrir su ficha y su enlace",
+    "verificada": false
+  },
+  {
+    "id": "planner-ficha",
+    "fase": 8,
+    "descripcion": "Planner SEA tiene solo ficha próximamente, sin enlace a la web privada",
+    "comoSeComprueba": "Abrir la ficha y buscar la dirección en el catálogo",
+    "verificada": false
+  },
+  {
+    "id": "prueba-general",
+    "fase": 9,
+    "descripcion": "Subagentes prueban la versión instalada como usuarios y se entrega docs/informe-pruebas.md",
+    "comoSeComprueba": "Leer el informe y repetir cada fallo",
+    "verificada": false
+  },
+  {
+    "id": "prueba-personas",
+    "fase": 9,
+    "descripcion": "Lista breve de tareas y preguntas para que la prueben 3 o 4 conocidos",
+    "comoSeComprueba": "Pasarla con personas reales",
+    "verificada": false
+  },
+  {
+    "id": "seastore-paquete",
+    "fase": 10,
+    "descripcion": "SeaStore empaquetado en MSIX, sin permisos de administrador, compresores ni ofuscación",
+    "comoSeComprueba": "Instalarlo y analizarlo con Defender actualizado",
+    "verificada": false
+  },
+  {
+    "id": "compilacion-github",
+    "fase": 10,
+    "descripcion": "Las versiones públicas las genera GitHub Actions con dependencias fijadas",
+    "comoSeComprueba": "Generar una versión desde GitHub",
+    "verificada": false
+  },
+  {
+    "id": "windows-limpio",
+    "fase": 10,
+    "descripcion": "Se instala desde la Store en un Windows limpio con todas las protecciones activas, sin avisos",
+    "comoSeComprueba": "Instalarlo en otro equipo o máquina virtual y hacer captura",
+    "verificada": false
+  },
+  {
+    "id": "privacidad",
+    "fase": 10,
+    "descripcion": "Hay una página de privacidad, y SeaStore no recoge telemetría",
+    "comoSeComprueba": "Leerla y mirar las conexiones de la app",
+    "verificada": false
+  },
+  {
+    "id": "uso-sin-ayuda",
+    "fase": 10,
+    "descripcion": "Alguien ajeno al proyecto la descarga, instala y usa sin ayuda y sin que Windows la bloquee",
+    "comoSeComprueba": "Observar a esa persona sin intervenir",
+    "verificada": false
+  }
+]
