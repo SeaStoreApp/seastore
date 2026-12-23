@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0 y 1 terminadas. La parte 2 está hecha en la rama `parte-2-protecciones`, a falta del visto bueno.
+**Fase 1:** partes 0, 1 y 2 terminadas. Sigue la parte 3.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -12,7 +12,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 |---|---|---|
 | 0 | Especificación y carpeta | Terminada |
 | 1 | Una ventana que se abre | Terminada |
-| 2 | Protecciones automáticas | Hecha, falta el visto bueno |
+| 2 | Protecciones automáticas | Terminada |
 | 3 | Estilo y menú | Pendiente |
 | 4 | Tienda | Pendiente |
 | 5 | Ficha de app y sello | Pendiente |
