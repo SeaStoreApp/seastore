@@ -8,36 +8,6 @@
   image-rendering: pixelated;
 }
 
-/* La escena llega hasta el canto interior del marco, que ocupa cinco de sus seis píxeles. */
-.marco::before {
-  content: '';
-  position: absolute;
-  inset: calc(var(--pixel) * -1);
-  z-index: -1;
-  background:
-    var(--motivo) right calc(var(--pixel-escena) * var(--margen-motivo, 6)) bottom / calc(var(--pixel-escena) * 250) no-repeat,
-    var(--paisaje) left bottom / calc(var(--pixel-escena) * 480) repeat-x,
-    var(--cielo);
-}
-
-.tienda {
-  --motivo: url('./imagenes/escena-tienda.png');
-  --paisaje: url('./imagenes/escena-tienda-fondo.png');
-  --cielo: var(--fondo);
-}
-
-.biblioteca {
-  --motivo: url('./imagenes/escena-biblioteca.png');
-  --paisaje: url('./imagenes/escena-biblioteca-fondo.png');
-  --cielo: var(--agua-3);
-}
-
-.descargas {
-  --motivo: url('./imagenes/escena-descargas.png');
-  --paisaje: url('./imagenes/escena-descargas-fondo.png');
-  --cielo: var(--agua-1);
-}
-
 .mensaje {
   display: flex;
   flex-direction: column;
@@ -49,12 +19,7 @@
   padding-left: 6%;
 }
 
-/* En ventanas pequeñas el motivo se sale un poco por la derecha para dejar sitio al mensaje. */
 @container (width < 880px) {
-  .marco::before {
-    --margen-motivo: -56;
-  }
-
   .mensaje {
     width: 48%;
   }

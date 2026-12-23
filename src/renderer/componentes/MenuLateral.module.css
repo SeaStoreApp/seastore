@@ -4,7 +4,6 @@
   --boya: calc(var(--pixel) * 23);
   --fila: calc(var(--pixel) * 40);
   --primera-fila: calc(var(--pixel) * 34);
-  --superficie: calc(var(--pixel) * 12);
   display: grid;
   grid-template-rows: calc(var(--pixel) * 42) minmax(0, 1fr);
   width: calc(var(--pixel) * 120);
@@ -31,11 +30,6 @@
 
 .mar {
   position: relative;
-  overflow: hidden;
-  background:
-    url('./imagenes/menu-superficie.png') left top / 100% no-repeat,
-    url('./imagenes/menu-fondo.png') left bottom / 100% no-repeat,
-    linear-gradient(var(--panel), var(--panel)) 0 calc(var(--pixel) * 28) no-repeat;
 }
 
 .lista {
@@ -101,19 +95,12 @@
   --dibujo: url('./imagenes/menu-descargas.png');
 }
 
-/* Campana de buceo: cuelga de la boya y baja hasta la sección elegida. El cable y la luz van por
-   detrás de los botones y la campana por delante: son dos piezas que se mueven a la vez. */
-.cable {
-  position: absolute;
-  inset: var(--superficie) 0 0;
-  overflow: hidden;
-}
-
+/* Campana de buceo: cuelga de la boya y baja hasta la sección elegida. La luz va por detrás de los
+   botones y la campana por delante. La mueve la animación, a la vez que la cuerda, con `--bajada`. */
 .campana,
 .luz {
   position: absolute;
-  transform: translateY(calc(var(--fila) * var(--profundidad)));
-  transition: transform var(--duracion-inmersion) cubic-bezier(0.5, 0, 0.2, 1);
+  transform: translateY(calc(var(--pixel) * var(--bajada, 0)));
   pointer-events: none;
 }
 
@@ -126,19 +113,9 @@
 }
 
 .luz {
-  top: calc(var(--primera-fila) - var(--superficie) + var(--pixel) * 6);
+  top: calc(var(--primera-fila) + var(--pixel) * 6);
   left: calc(var(--pixel) * 38);
   width: calc(var(--pixel) * 78);
   height: calc(var(--pixel) * 28);
   background: url('./imagenes/campana-luz.png') 0 0 / 100%;
-}
-
-.luz::before {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  left: calc(var(--pixel) * -16);
-  width: calc(var(--pixel) * 2);
-  height: 100vh;
-  background: linear-gradient(to right, var(--texto-suave) 50%, var(--agua-5) 50%);
 }

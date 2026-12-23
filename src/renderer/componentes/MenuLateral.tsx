@@ -1,4 +1,5 @@
-import type { CSSProperties, KeyboardEvent } from 'react'
+import type { KeyboardEvent } from 'react'
+import { FondoMenu } from '../animacion'
 import { textos } from '../textos'
 import estilos from './MenuLateral.module.css'
 
@@ -13,18 +14,15 @@ interface Props {
 }
 
 export function MenuLateral({ activa, alElegir }: Props) {
-  const profundidad = { '--profundidad': SECCIONES.indexOf(activa) } as CSSProperties
-
   return (
     <div className={estilos.columna}>
       <header className={estilos.marca}>
         <span className={estilos.logo} />
         <h1 className={estilos.nombre}>SeaStore</h1>
       </header>
-      <nav className={estilos.mar} style={profundidad} aria-label={textos.menu.nombre}>
-        <span className={estilos.cable}>
-          <span className={estilos.luz} />
-        </span>
+      <nav className={estilos.mar} aria-label={textos.menu.nombre}>
+        <FondoMenu seccion={SECCIONES.indexOf(activa)} />
+        <span className={estilos.luz} />
         <ul className={estilos.lista} onKeyDown={moverConFlechas}>
           {SECCIONES.map((seccion) => (
             <li key={seccion}>

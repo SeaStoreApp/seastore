@@ -4,26 +4,51 @@ import { resolve } from 'node:path'
 import * as escenas from './escenas.mjs'
 import * as menu from './menu.mjs'
 
-const carpeta = resolve(import.meta.dirname, '../../src/renderer/componentes/imagenes')
+const interfaz = resolve(import.meta.dirname, '../../src/renderer')
 
-const imagenes = {
+/** Imágenes quietas, que coloca el CSS. */
+const componentes = {
   'logo-32': menu.logo32,
   'menu-tienda': menu.menuTienda,
   'menu-biblioteca': menu.menuBiblioteca,
   'menu-descargas': menu.menuDescargas,
-  'menu-superficie': menu.menuSuperficie,
-  'menu-fondo': menu.menuFondo,
   campana: menu.campana,
   'campana-luz': menu.campanaLuz,
   estacion: menu.estacion,
-  marco: menu.marco,
-  'escena-tienda-fondo': escenas.tiendaFondo,
-  'escena-tienda': escenas.tienda,
-  'escena-biblioteca-fondo': escenas.bibliotecaFondo,
-  'escena-biblioteca': escenas.biblioteca,
-  'escena-descargas-fondo': escenas.descargasFondo,
-  'escena-descargas': escenas.descargas
+  marco: menu.marco
 }
 
-for (const [nombre, dibujar] of Object.entries(imagenes)) writeFileSync(resolve(carpeta, `${nombre}.png`), dibujar().png())
-console.log(`${Object.keys(imagenes).length} imágenes en src/renderer/componentes/imagenes/`)
+/** Capas y hojas de fotogramas, que pinta la animación. */
+const animacion = {
+  boya: menu.boya,
+  'menu-fondo': menu.menuFondo,
+  'menu-algas': menu.menuAlgas,
+  'menu-suelo': menu.menuSuelo,
+  'tienda-fondo': escenas.tiendaFondo,
+  'tienda-reflejos': escenas.tiendaReflejos,
+  'tienda-motivo': escenas.tienda,
+  estrella: escenas.estrella,
+  'biblioteca-fondo': escenas.bibliotecaFondo,
+  'biblioteca-lomas': escenas.bibliotecaLomas,
+  'biblioteca-algas': escenas.bibliotecaAlgas,
+  'biblioteca-suelo': escenas.bibliotecaSuelo,
+  'biblioteca-motivo': escenas.biblioteca,
+  peces: escenas.peces,
+  burbujas: escenas.burbujas,
+  'pulpo-brazos': escenas.pulpoBrazos,
+  'pulpo-cabeza': escenas.pulpoCabeza,
+  'pulpo-ojos': escenas.pulpoOjos,
+  'descargas-fondo': escenas.descargasFondo,
+  'descargas-lomas': escenas.descargasLomas,
+  'descargas-algas': escenas.descargasAlgas,
+  'descargas-suelo': escenas.descargasSuelo,
+  'descargas-motivo': escenas.descargas
+}
+
+for (const [modulo, imagenes] of Object.entries({ componentes, animacion })) {
+  const carpeta = resolve(interfaz, modulo, 'imagenes')
+  for (const [nombre, dibujar] of Object.entries(imagenes)) writeFileSync(resolve(carpeta, `${nombre}.png`), dibujar().png())
+  console.log(`${Object.keys(imagenes).length} imágenes en src/renderer/${modulo}/imagenes/`)
+}
+
+writeFileSync(resolve(interfaz, 'animacion/imagenes/plano.json'), JSON.stringify(escenas.plano()) + '\n')

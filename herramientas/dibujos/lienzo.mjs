@@ -19,6 +19,7 @@ export class Lienzo {
   }
 
   color(x, y) {
+    if (x < 0 || y < 0 || x >= this.ancho || y >= this.alto) return undefined
     return this.pixeles[y * this.ancho + x]
   }
 
@@ -70,6 +71,26 @@ export class Lienzo {
         if (letra in colores) this.punto(x + i, y + j, colores[letra])
       })
     )
+  }
+
+  pegar(otro, x, y) {
+    otro.pixeles.forEach((color, i) => {
+      if (color !== undefined) this.punto(x + (i % otro.ancho), y + Math.floor(i / otro.ancho), color)
+    })
+  }
+
+  recorte(x, y, ancho, alto) {
+    const l = new Lienzo(ancho, alto)
+    for (let j = 0; j < alto; j++) for (let i = 0; i < ancho; i++) l.punto(i, j, this.color(x + i, y + j))
+    return l
+  }
+
+  /** Une dibujos del mismo tamaño en una hoja: una fila por lista y una columna por fotograma. */
+  static hoja(filas) {
+    const { ancho, alto } = filas[0][0]
+    const l = new Lienzo(ancho * Math.max(...filas.map((fila) => fila.length)), alto * filas.length)
+    filas.forEach((fila, j) => fila.forEach((dibujo, i) => l.pegar(dibujo, i * ancho, j * alto)))
+    return l
   }
 
   png() {

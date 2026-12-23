@@ -86,71 +86,106 @@ export function logo32() {
   return l
 }
 
-/** Superficie del mar, justo debajo del nombre. La boya sujeta el cable de la campana. */
-export function menuSuperficie() {
-  const l = new Lienzo(120, 28)
-  const altura = (x) => Math.round(11 + 2.2 * Math.sin((x / 120) * Math.PI * 6) + 1.2 * Math.sin((x / 120) * Math.PI * 14 + 1))
+/** Boya en siete inclinaciones, de tumbada a la izquierda a tumbada a la derecha. La recta es la del centro. */
+const CASCO = [
+  '....cccc....',
+  '...cCCCcc...',
+  '..cCCCCccd..',
+  '..cCCCCccd..',
+  '.cCCCCCcccd.',
+  '.cCCCCCCccd.',
+  '.cCCCCCccdd.',
+  '..dccccddd..',
+  '...dddddd...'
+]
+// Cuánto se va hacia un lado cada fila de arriba (mástil, mástil, cuello) y cuánto cae la banda blanca.
+const TUMBADA = [
+  { filas: [0, 0, 0], caida: 0 },
+  { filas: [1, 0, 0], caida: 0.17 },
+  { filas: [2, 1, 0], caida: 0.34 },
+  { filas: [3, 2, 1], caida: 0.52 }
+]
+export function boya() {
+  const fotogramas = [-3, -2, -1, 0, 1, 2, 3].map((lado) => {
+    const l = new Lienzo(20, 19)
+    const { filas, caida } = TUMBADA[Math.abs(lado)]
+    const signo = Math.sign(lado)
+    // La luz viene siempre de la izquierda: lo que se inclina es el mástil, el cuello y la banda.
+    l.sprite(4, 6, CASCO, { c: C.coral2, C: C.coral3, d: C.coral1 })
+    if (filas[2]) {
+      l.rect(8, 6, 4, 1, undefined)
+      l.rect(8 + signo, 6, 4, 1, C.coral2)
+    }
+    for (let x = 5; x < 15; x++) {
+      const y = Math.round(9 + (x - 9.5) * caida * signo)
+      for (const j of [y, y + 1]) if (l.color(x, j) !== undefined) l.punto(x, j, C.blanco)
+    }
+    for (const j of [0, 1]) l.rect(9 + filas[j] * signo, 4 + j, 2, 1, C.blanco)
+    return l
+  })
+  return Lienzo.hoja([fotogramas])
+}
+
+const ALTO_FONDO = 190
+const loma = (l, base, amplitud, fase, color) => {
   for (let x = 0; x < 120; x++) {
-    const y = altura(x)
-    l.rect(x, y, 1, 28 - y, C.panel)
-    l.rect(x, y, 1, 1, C.blanco)
-    l.rect(x, y + 1, 1, 2, C.verde2)
-    l.rect(x, y + 3, 1, 1, C.verde1)
+    const y = Math.round(l.alto - base - amplitud * Math.sin((x / 120) * Math.PI * 2 + fase) - 2 * Math.sin(x / 7 + fase))
+    l.rect(x, y, 1, l.alto - y, color)
   }
-  l.trama(0, 14, 120, 12, C.agua3, (x, y) => (y < altura(x) + 4 ? 0 : 1 - (y - 14) / 11))
-  // Boya, en la vertical de la campana.
-  l.sprite(17, 2, [
-    '.....bb.....',
-    '.....bb.....',
-    '....cccc....',
-    '...cCCCcc...',
-    '..cCCCCccd..',
-    '..bbbbbbbb..',
-    '.bbbbbbbbbb.',
-    '.cCCCCCCccd.',
-    '.cCCCCCccdd.',
-    '..dccccddd..',
-    '...dddddd...'
-  ], { b: C.blanco, c: C.coral2, C: C.coral3, d: C.coral1 })
-  return l
 }
 
 /** Parte baja de la columna de agua: se oscurece con la profundidad y acaba en el fondo marino. */
 export function menuFondo() {
-  const alto = 190
-  const l = new Lienzo(120, alto)
-  const r = azar(7)
-  l.trama(0, 0, 120, alto, C.agua1, (_x, y) => y / 90)
-  l.trama(0, 70, 120, alto - 70, C.fondo, (_x, y) => (y - 70) / 90)
-  // Rocas del fondo, de más lejana a más cercana.
-  const loma = (base, amplitud, fase, color) => {
-    for (let x = 0; x < 120; x++) {
-      const y = Math.round(alto - base - amplitud * Math.sin((x / 120) * Math.PI * 2 + fase) - 2 * Math.sin(x / 7 + fase))
-      l.rect(x, y, 1, alto - y, color)
-    }
-  }
-  loma(36, 9, 2.4, C.agua1)
-  loma(24, 7, 0.6, C.panel)
-  // Algas.
-  for (const [x, h, tono] of [[14, 46, 0], [21, 34, 1], [28, 24, 0], [101, 40, 1], [108, 58, 0], [114, 30, 1]]) alga(l, x, alto - 10, h, tono, r)
-  // El ancla va antes que la arena de delante: así queda medio enterrada.
-  ancla(l, 58, alto - 37)
-  loma(13, 3, 4, C.agua3)
-  l.trama(0, alto - 18, 120, 18, C.panel, (_x, y) => (y - (alto - 14)) / 12)
-  l.sprite(82, alto - 17, ['...c...', '..ccc..', 'cccCccc', '.cCccd.', '.ccdcc.', '.c...d.'], { c: C.coral2, C: C.coral3, d: C.coral1 })
+  const l = new Lienzo(120, ALTO_FONDO, C.panel)
+  l.trama(0, 0, 120, ALTO_FONDO, C.agua1, (_x, y) => y / 90)
+  l.trama(0, 70, 120, ALTO_FONDO - 70, C.fondo, (_x, y) => (y - 70) / 90)
+  loma(l, 36, 9, 2.4, C.agua1)
+  loma(l, 24, 7, 0.6, C.panel)
   return l
 }
 
+/** Las algas del menú, en cada postura del vaivén. */
+export function menuAlgas() {
+  const r = azar(7)
+  const plano = [[14, 46, 0], [21, 34, 1], [28, 24, 0], [101, 40, 1], [108, 58, 0], [114, 30, 1]].map(([x, h, tono]) => [x, h, tono, r() * 6])
+  return hojaDeAlgas(120, plano, 10)
+}
+
+/** Lo que va delante de las algas: ancla medio enterrada, arena y estrella de mar. */
+export function menuSuelo() {
+  const l = new Lienzo(120, 40)
+  ancla(l, 58, 3)
+  loma(l, 13, 3, 4, C.agua3)
+  const arena = new Lienzo(120, ALTO_FONDO)
+  arena.trama(0, ALTO_FONDO - 18, 120, 18, C.panel, (_x, y) => (y - (ALTO_FONDO - 14)) / 12)
+  l.pegar(arena.recorte(0, ALTO_FONDO - 40, 120, 40), 0, 0)
+  l.sprite(82, 23, ['...c...', '..ccc..', 'cccCccc', '.cCccd.', '.ccdcc.', '.c...d.'], { c: C.coral2, C: C.coral3, d: C.coral1 })
+  return l
+}
+
+export const ALTO_ALGAS = 76
+export const POSTURAS_ALGA = 12
+
+/** Franja con todas las algas de una escena, apoyada abajo. Cada fila de la hoja es una postura. */
+export function hojaDeAlgas(ancho, plano, suelo) {
+  return Lienzo.hoja(
+    Array.from({ length: POSTURAS_ALGA }, (_, postura) => {
+      const l = new Lienzo(ancho, ALTO_ALGAS)
+      for (const [x, alto, tono, fase] of plano) alga(l, x, ALTO_ALGAS - suelo, alto, tono, fase, (postura / POSTURAS_ALGA) * Math.PI * 2)
+      return [l]
+    })
+  )
+}
+
 /** Cinta de alga que ondula: ancha abajo, fina en la punta y con el canto iluminado. */
-export function alga(l, x, base, alto, tono, r) {
+function alga(l, x, base, alto, tono, fase, vaiven) {
   const [oscuro, claro] = tono ? [C.verde0, C.verde1] : [C.agua3, C.verde0]
-  const fase = r() * 6
   for (let i = 0; i < alto; i++) {
-    const vaiven = Math.sin(i / 6 + fase)
+    const curva = Math.sin(i / 6 + fase - vaiven)
     const ancho = Math.max(1, Math.round((1 - i / alto) * 2 + 1.6 + Math.sin(i / 3 + fase) * 0.7))
-    const x0 = x + Math.round(vaiven * Math.min(3, i / 6))
+    const x0 = x + Math.round(curva * Math.min(3, i / 6))
     l.rect(x0, base - i, ancho, 1, oscuro)
-    l.punto(vaiven > 0 ? x0 : x0 + ancho - 1, base - i, claro)
+    l.punto(curva > 0 ? x0 : x0 + ancho - 1, base - i, claro)
   }
 }
 

@@ -13,6 +13,7 @@ const modulos = [
   { type: 'principal', pattern: 'src/main' },
   { type: 'preload', pattern: 'src/preload' },
   { type: 'funcion', pattern: 'src/renderer/funciones/*' },
+  { type: 'animacion', pattern: 'src/renderer/animacion' },
   { type: 'componentes', pattern: 'src/renderer/componentes' },
   { type: 'tema', pattern: 'src/renderer/tema' },
   { type: 'textos', pattern: 'src/renderer/textos' },
@@ -27,7 +28,7 @@ const permitido = {
   preload: ['compartido'],
   interfaz: ['funcion', 'componentes', 'tema', 'textos', 'compartido'],
   funcion: ['componentes', 'tema', 'textos', 'compartido'],
-  componentes: ['tema', 'textos', 'compartido']
+  componentes: ['animacion', 'tema', 'textos', 'compartido']
 }
 
 const ATRIBUTOS_VISIBLES =

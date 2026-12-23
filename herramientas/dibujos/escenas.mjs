@@ -1,8 +1,9 @@
-// Escenas de las pantallas vacías. Cada una son dos imágenes apoyadas abajo: un fondo de 480 de ancho
-// que se repite en horizontal y, encima, el motivo. La fila de arriba de cada fondo es de un solo
-// color, el que sigue por encima cuando la ventana es más alta que el dibujo.
+// Escenas de las pantallas vacías, por capas apoyadas abajo. Los fondos miden 480 de ancho y se repiten
+// en horizontal; encima va el motivo. La fila de arriba de cada fondo es de un solo color, el que sigue
+// por encima cuando la ventana es más alta que el dibujo. Lo que se mueve sale aparte, en hojas de
+// fotogramas, y `plano` dice dónde va cada cosa: src/renderer/animacion/ lo usa para animarlo.
 import { azar, Lienzo } from './lienzo.mjs'
-import { alga } from './menu.mjs'
+import { ALTO_ALGAS, hojaDeAlgas } from './menu.mjs'
 import { C } from './paleta.mjs'
 
 const ANCHO = 480
@@ -24,60 +25,89 @@ const vuelta = (x, veces, fase = 0) => Math.sin((x / ANCHO) * Math.PI * 2 * vece
 
 // --- Tienda: un puesto flotante en la superficie, de noche ---------------------------------------
 
-export function tiendaFondo() {
-  const alto = 270
-  const mar = 184
-  const l = new Lienzo(ANCHO, alto, C.fondo)
+const MAR = 184
+
+const planoTienda = () => {
   const r = azar(11)
-  l.trama(0, 60, ANCHO, mar - 60, C.agua1, (_x, y) => (y - 60) / 80)
-  l.trama(0, 128, ANCHO, mar - 128, C.panel, (_x, y) => (y - 128) / 62)
+  const alto = 270
+  const puntos = []
   for (let i = 0; i < 110; i++) {
     const [x, y, tono] = [r() * ANCHO, 4 + r() * 130, r() < 0.3 ? C.agua6 : C.agua4]
-    if (!bajoElTexto(x, alto - y)) l.punto(x, y, tono)
+    if (!bajoElTexto(x, alto - y)) puntos.push([x, y, tono])
   }
-  for (const [x, y] of [[34, 22], [118, 12], [196, 28], [252, 52], [318, 20], [391, 74], [452, 40]]) {
-    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) l.punto(x + a, y + b, C.agua4)
-    l.punto(x, y, C.blanco)
+  // Líneas de olas más largas y separadas cuanto más cerca: [x, y, largo, brillo, x de la cresta, largo de la cresta]
+  const olas = []
+  for (let y = MAR + 3, paso = 3; y < alto; y += paso, paso = 3 + Math.floor((y - MAR) / 14)) {
+    const largo = 4 + (y - MAR) / 5
+    for (let x = r() * 30; x < ANCHO - largo - 4; x += largo + 12 + r() * (40 + (y - MAR) / 2)) {
+      const brillo = r() < 0.18 ? 2 : r() < 0.5 ? 1 : 0
+      olas.push([Math.round(x), y - MAR, Math.ceil(largo), brillo, Math.round(x + largo - 1), y > MAR + 20 ? Math.ceil(largo * 0.4) : 0])
+    }
   }
+  const estrellas = [[34, 22], [118, 12], [196, 28], [252, 52], [318, 20], [391, 74], [452, 40]]
+  return { puntos, olas, estrellas }
+}
+
+export function tiendaFondo() {
+  const alto = 270
+  const l = new Lienzo(ANCHO, alto, C.fondo)
+  l.trama(0, 60, ANCHO, MAR - 60, C.agua1, (_x, y) => (y - 60) / 80)
+  l.trama(0, 128, ANCHO, MAR - 128, C.panel, (_x, y) => (y - 128) / 62)
+  for (const [x, y, tono] of planoTienda().puntos) l.punto(x, y, tono)
   // Islas lejanas
   for (let x = 0; x < ANCHO; x++) {
     const h = Math.round(9 * vuelta(x, 2, 0.6) + 4 * vuelta(x, 5, 1) + 2 * vuelta(x, 13))
-    if (h > 0) l.rect(x, mar - h, 1, h, C.agua3)
+    if (h > 0) l.rect(x, MAR - h, 1, h, C.agua3)
   }
-  // Mar: líneas de olas más largas y separadas cuanto más cerca
-  l.rect(0, mar, ANCHO, alto - mar, C.panel)
-  l.rect(0, mar, ANCHO, 1, C.agua4)
-  l.trama(0, mar + 40, ANCHO, alto - mar - 40, C.agua1, (_x, y) => (y - mar - 40) / 60)
-  for (let y = mar + 3, paso = 3; y < alto; y += paso, paso = 3 + Math.floor((y - mar) / 14)) {
-    const largo = 4 + (y - mar) / 5
-    for (let x = r() * 30; x < ANCHO - largo - 4; x += largo + 12 + r() * (40 + (y - mar) / 2)) {
-      const tono = r() < 0.18 ? C.agua5 : r() < 0.5 ? C.agua4 : C.agua3
-      l.rect(x, y, largo, 1, tono)
-      if (y > mar + 20) l.rect(x + largo - 1, y - 1, largo * 0.4, 1, tono)
-    }
-  }
+  l.rect(0, MAR, ANCHO, alto - MAR, C.panel)
+  l.rect(0, MAR, ANCHO, 1, C.agua4)
+  l.trama(0, MAR + 40, ANCHO, alto - MAR - 40, C.agua1, (_x, y) => (y - MAR - 40) / 60)
   return l
 }
 
-export function tienda() {
-  const l = new Lienzo(250, 230)
-  const mar = 144 // el horizonte del fondo, contado desde arriba de este dibujo
-  const r = azar(5)
+/** Estrella que titila: con destellos y sin ellos. */
+export const estrella = () => {
+  const llena = new Lienzo(3, 3)
+  llena.sprite(0, 0, ['.a.', 'aba', '.a.'], { a: C.agua4, b: C.blanco })
+  const media = new Lienzo(3, 3)
+  media.sprite(0, 0, ['...', '.b.', '...'], { b: C.agua6 })
+  return Lienzo.hoja([[llena, media]])
+}
 
-  // Luna y su reflejo
-  l.elipse(208, 34, 16, 16, C.agua6)
-  l.elipse(206, 33, 14, 14, C.blanco)
-  for (const [x, y, a, b] of [[200, 28, 3, 2], [210, 38, 4, 3], [212, 25, 2, 1], [201, 41, 1, 1]]) l.elipse(x, y, a, b, C.agua6)
+/** Reflejos de la luna y del puesto, en varias versiones entre las que el agua va saltando. */
+const REFLEJOS = { y: 144, alto: 70, versiones: 4 }
+const reflejar = (l, r) => {
+  const mar = REFLEJOS.y
   for (let y = mar + 2; y < 206; y += 2) {
     const ancho = 3 + (y - mar) * 0.32
     for (let i = 0; i < 3; i++) l.rect(208 + (r() - 0.5) * ancho * 2 - 3, y, 2 + r() * ancho * 0.6, 1, r() < 0.5 ? C.agua6 : C.agua5)
   }
-
-  // Reflejo del puesto en el agua
   for (let y = 176; y < 212; y += 2)
     for (let x = 34; x < 190; x += 6)
       if (r() < 0.75 - (y - 176) / 60) l.rect(x + r() * 4, y, 4 + r() * 5, 1, r() < 0.45 ? C.verde0 : C.noche)
   for (let y = 176; y < 208; y += 2) if (r() < 0.8) l.rect(48 + (r() - 0.5) * 8, y, 3 + r() * 7, 1, y < 190 ? C.coral2 : C.coral1)
+}
+
+export function tiendaReflejos() {
+  return Lienzo.hoja(
+    Array.from({ length: REFLEJOS.versiones }, (_, i) => {
+      const l = new Lienzo(250, 230)
+      reflejar(l, azar(5 + i))
+      return [l.recorte(0, REFLEJOS.y, 250, REFLEJOS.alto)]
+    })
+  )
+}
+
+export function tienda() {
+  const l = new Lienzo(250, 230)
+  // Los reflejos van en su propia hoja. Aquí solo hacen avanzar el azar, para que la espuma no cambie.
+  const r = azar(5)
+  reflejar(new Lienzo(1, 1), r)
+
+  // Luna
+  l.elipse(208, 34, 16, 16, C.agua6)
+  l.elipse(206, 33, 14, 14, C.blanco)
+  for (const [x, y, a, b] of [[200, 28, 3, 2], [210, 38, 4, 3], [212, 25, 2, 1], [201, 41, 1, 1]]) l.elipse(x, y, a, b, C.agua6)
 
   // Balsa: barriles y troncos
   for (const x of [32, 168]) {
@@ -190,28 +220,42 @@ function gaviota(l, x, y) {
 
 // --- Biblioteca: una estantería hundida, a media agua --------------------------------------------
 
-export function bibliotecaFondo() {
-  const alto = 540
-  const l = new Lienzo(ANCHO, alto, C.agua3)
+const ALTO_FONDO = 540
+
+const planoBiblioteca = () => {
   const r = azar(23)
-  l.trama(0, 200, ANCHO, alto - 200, C.panel, (_x, y) => (y - 200) / 150)
-  l.trama(0, 370, ANCHO, alto - 370, C.agua1, (_x, y) => (y - 370) / 130)
-  // Rayos de luz que entran en diagonal
-  for (const [x0, ancho] of [[30, 26], [92, 12], [190, 34], [262, 14], [345, 22], [420, 30]])
-    for (let y = 1; y < alto; y++)
-      for (let i = 0; i < ancho + y / 14; i++) {
-        const x = Math.round(x0 + i - y * 0.42 + ANCHO) % ANCHO
-        l.trama(x, y, 1, 1, C.agua3, () => 0.7 - Math.max(0, y - 160) / 560)
-        l.trama(x, y, 1, 1, C.agua4, () => 0.6 - y / 560)
-      }
-  banco(l, 96, 262, r)
-  banco(l, 208, 366, r)
-  // Lomas y arena
+  const banco = (x, y) => Array.from({ length: 9 }, () => [Math.round(x + r() * 80), Math.round(y + r() * 26)])
+  const bancos = [banco(96, 262), banco(208, 366)]
+  const algas = []
+  for (let x = 12; x < ANCHO; x += 14 + r() * 40) {
+    const [alto, tono] = [Math.round(18 + r() * 42), r() < 0.5 ? 1 : 0]
+    algas.push([Math.round(x), alto, tono, r() * 6])
+  }
+  // Rayos de luz que entran en diagonal: [x, ancho]
+  const rayos = [[30, 26], [92, 12], [190, 34], [262, 14], [345, 22], [420, 30]]
+  return { bancos, algas, rayos }
+}
+
+export function bibliotecaFondo() {
+  const l = new Lienzo(ANCHO, ALTO_FONDO, C.agua3)
+  l.trama(0, 200, ANCHO, ALTO_FONDO - 200, C.panel, (_x, y) => (y - 200) / 150)
+  l.trama(0, 370, ANCHO, ALTO_FONDO - 370, C.agua1, (_x, y) => (y - 370) / 130)
+  return l
+}
+
+export function bibliotecaLomas() {
+  const l = new Lienzo(ANCHO, 80)
   lomas(l, 58, [[12, 2, 1], [5, 5, 0]], C.agua1)
   lomas(l, 38, [[8, 3, 2.5], [4, 7, 1]], C.fondo)
-  for (let x = 12; x < ANCHO; x += 14 + r() * 40) alga(l, Math.round(x), alto - 14, Math.round(18 + r() * 42), r() < 0.5 ? 1 : 0, r)
+  return l
+}
+
+export const bibliotecaAlgas = () => hojaDeAlgas(ANCHO, planoBiblioteca().algas, 14)
+
+export function bibliotecaSuelo() {
+  const l = new Lienzo(ANCHO, 28)
   lomas(l, 18, [[3, 2, 0.4], [1.5, 9, 0]], C.agua3)
-  l.trama(0, alto - 16, ANCHO, 16, C.panel, (_x, y) => (y - (alto - 14)) / 14)
+  l.trama(0, l.alto - 16, ANCHO, 16, C.panel, (_x, y) => (y - (l.alto - 14)) / 14)
   return l
 }
 
@@ -222,12 +266,43 @@ function lomas(l, base, ondas, color) {
   }
 }
 
-function banco(l, x, y, r) {
-  for (let i = 0; i < 9; i++) pez(l, Math.round(x + r() * 80), Math.round(y + r() * 26), C.agua5, C.agua4)
+/** Peces de tres colores (uno por fila) mirando a la izquierda: tres de nado y dos de giro, y luego a la derecha. */
+export function peces() {
+  const nado = [
+    ['...aa...a', '.aaaaa.aa', 'aaaaaaaa.', '.bbbbb.bb', '...bb...b'],
+    ['...aa....', '.aaaaa.aa', 'aaaaaaaa.', '.bbbbb.b.', '...bb....'],
+    ['...aa....', '.aaaaa...', 'aaaaaaaaa', '.bbbbb...', '...bb....']
+  ]
+  const giro = [
+    ['...aa....', '..aaaa.a.', '.aaaaaa..', '..bbbb.b.', '...bb....'],
+    ['....a....', '...aaa...', '...aaa...', '...bbb...', '....b....']
+  ]
+  const espejo = (filas) => filas.map((fila) => [...fila].reverse().join(''))
+  const filas = [[C.agua5, C.agua4], [C.verde2, C.verde1], [C.agua6, C.agua5]].map(([a, b]) =>
+    [...nado, ...giro, ...[...nado, ...giro].map(espejo)].map((dibujo) => {
+      const l = new Lienzo(9, 5)
+      l.sprite(0, 0, dibujo, { a, b })
+      return l
+    })
+  )
+  return Lienzo.hoja(filas)
 }
 
-function pez(l, x, y, claro, oscuro) {
-  l.sprite(x, y, ['...aa...a', '.aaaaa.aa', 'aaaaaaaa.', '.bbbbb.bb', '...bb...b'], { a: claro, b: oscuro })
+/** Burbuja que crece al subir y se deshace. */
+export function burbujas() {
+  const dibujos = [
+    ['....', '.b..', '....', '....'],
+    ['....', '.bb.', '.bg.', '....'],
+    ['.bb.', 'b..g', 'g..g', '.gg.'],
+    ['b..b', '....', '....', 'g..g']
+  ]
+  return Lienzo.hoja([
+    dibujos.map((filas) => {
+      const l = new Lienzo(4, 4)
+      l.sprite(0, 0, filas, { b: C.blanco, g: C.agua6 })
+      return l
+    })
+  ])
 }
 
 export function biblioteca() {
@@ -272,13 +347,6 @@ export function biblioteca() {
   l.rect(x0 + 18, y0 + 118, 34, 1, C.agua5)
   l.sprite(x0 + 26, y0 + 110, CARACOLA, { b: C.coral3, c: C.coral1, d: C.coral2 })
 
-  pulpo(l, 128, y0 - 4)
-
-  // Un par de peces que han salido de entre las baldas
-  pez(l, 24, 150, C.verde2, C.verde1)
-  pez(l, 38, 163, C.verde2, C.verde1)
-  pez(l, 206, 196, C.agua6, C.agua5)
-  for (const [x, y] of [[176, 70], [181, 58], [177, 44], [184, 34]]) l.sprite(x, y, ['.bb.', 'b..g', 'g..g', '.gg.'], { b: C.blanco, g: C.agua6 })
   // Arena que cubre la base
   for (let x = 40; x < 216; x++) {
     const h = Math.round(20 + 3 * Math.sin((x - 40) / 28))
@@ -296,58 +364,140 @@ function libro(l, x, y, ancho, alto, tono, luz) {
   l.rect(x + 2, y + alto - 5, ancho - 3, 1, luz)
 }
 
-function pulpo(l, cx, base) {
-  const tentaculo = (puntos, grueso) => {
-    l.trazo(puntos, (t) => grueso * (1 - t * 0.72), C.coral1)
-    l.trazo(puntos.map(([x, y]) => [x - 0.5, y - 1]), (t) => grueso * (1 - t * 0.72) - 1.3, C.coral2)
-  }
-  // Brazos de detrás, cabeza y brazos que cuelgan por delante de la estantería
-  tentaculo([[cx - 14, base - 8], [cx - 34, base - 4], [cx - 48, base - 10], [cx - 47, base - 19], [cx - 40, base - 17]], 4.6)
-  tentaculo([[cx + 14, base - 8], [cx + 32, base - 3], [cx + 48, base - 3], [cx + 58, base + 6], [cx + 57, base + 20], [cx + 50, base + 22]], 4.6)
-  l.elipse(cx, base - 26, 19, 18, C.coral1)
-  l.elipse(cx - 1, base - 27, 17.5, 16.5, C.coral2)
-  l.elipse(cx, base - 9, 15, 8, C.coral2)
+// El pulpo va por piezas para que cada una se mueva por su cuenta. Todas ocupan el mismo recuadro.
+const PULPO = { x: 128, base: 88, recuadro: [72, 36, 124, 84], posturas: 8 }
+
+// Cada brazo, en reposo y al final de su gesto. Los puntos se cuentan desde el centro del cuerpo.
+const BRAZOS = [
+  { grueso: 4.6, reposo: [[-14, -8], [-34, -4], [-48, -10], [-47, -19], [-40, -17]], gesto: [[-14, -8], [-33, -5], [-46, -14], [-51, -27], [-46, -36]] },
+  { grueso: 4.6, reposo: [[14, -8], [32, -3], [48, -3], [58, 6], [57, 20], [50, 22]], gesto: [[14, -8], [32, -4], [48, -6], [60, 1], [63, 14], [62, 23]] },
+  { grueso: 4.8, reposo: [[-9, -6], [-18, 3], [-20, 16], [-27, 21], [-32, 15]], gesto: [[-9, -6], [-16, 4], [-15, 17], [-19, 27], [-27, 29]] },
+  { grueso: 4.8, reposo: [[7, -6], [12, 6], [9, 20], [15, 29], [22, 25]], gesto: [[7, -6], [14, 5], [15, 18], [23, 23], [28, 15]] },
+  { grueso: 4.4, reposo: [[-1, -5], [-3, 7], [1, 15], [-3, 20]], gesto: [[-1, -5], [1, 7], [-3, 15], [4, 21]] }
+]
+
+const recuadroPulpo = (dibujar) => {
+  const l = new Lienzo(250, 260)
+  dibujar(l, PULPO.x, PULPO.base)
+  return l.recorte(...PULPO.recuadro)
+}
+
+const sombraPulpo = (l, cx, base) =>
   l.trama(cx - 20, base - 46, 42, 46, C.coral1, (x, y) => (l.color(x, y) === C.coral2 ? (x - cx - 4) / 18 : 0))
-  l.elipse(cx - 8, base - 37, 4, 2.5, C.coral3)
-  for (const [x, y, s] of [[cx + 7, base - 36, 1.6], [cx + 12, base - 29, 1], [cx + 2, base - 40, 1]]) l.elipse(x, y, s, s, C.coral1)
-  // Ojos: miran hacia el texto
-  for (const x of [cx - 9, cx + 5]) {
-    l.elipse(x, base - 18, 4, 4.4, C.blanco)
-    l.rect(x - 3, base - 20, 3, 5, C.noche)
-    l.punto(x - 3, base - 20, C.blanco)
-  }
-  l.rect(cx - 4, base - 10, 4, 1, C.coral0)
-  tentaculo([[cx - 9, base - 6], [cx - 18, base + 3], [cx - 20, base + 16], [cx - 27, base + 21], [cx - 32, base + 15]], 4.8)
-  tentaculo([[cx + 7, base - 6], [cx + 12, base + 6], [cx + 9, base + 20], [cx + 15, base + 29], [cx + 22, base + 25]], 4.8)
-  tentaculo([[cx - 1, base - 5], [cx - 3, base + 7], [cx + 1, base + 15], [cx - 3, base + 20]], 4.4)
+
+/** Una fila por brazo y una columna por postura, del reposo al gesto. */
+export const pulpoBrazos = () =>
+  Lienzo.hoja(
+    BRAZOS.map(({ grueso, reposo, gesto }, brazo) =>
+      Array.from({ length: PULPO.posturas }, (_, i) =>
+        recuadroPulpo((l, cx, base) => {
+          const u = i / (PULPO.posturas - 1)
+          const puntos = reposo.map(([x, y], j) => [cx + x + (gesto[j][0] - x) * u, base + y + (gesto[j][1] - y) * u])
+          l.trazo(puntos, (t) => grueso * (1 - t * 0.72), C.coral1)
+          l.trazo(puntos.map(([x, y]) => [x - 0.5, y - 1]), (t) => grueso * (1 - t * 0.72) - 1.3, C.coral2)
+          if (brazo < 2) sombraPulpo(l, cx, base)
+        })
+      )
+    )
+  )
+
+/** Cabeza sin ojos, en reposo y cogiendo aire. */
+export const pulpoCabeza = () =>
+  Lienzo.hoja([
+    [0, 1].map((aire) =>
+      recuadroPulpo((l, cx, base) => {
+        l.elipse(cx, base - 26 - aire, 19, 18, C.coral1)
+        l.elipse(cx - 1, base - 27 - aire, 17.5, 16.5, C.coral2)
+        l.elipse(cx, base - 9, 15, 8, C.coral2)
+        sombraPulpo(l, cx, base)
+        l.elipse(cx - 8, base - 37 - aire, 4, 2.5, C.coral3)
+        for (const [x, y, s] of [[7, 36, 1.6], [12, 29, 1], [2, 40, 1]]) l.elipse(cx + x, base - y - aire, s, s, C.coral1)
+        l.rect(cx - 4, base - 10, 4, 1, C.coral0)
+      })
+    )
+  ])
+
+/** Ojos: seis miradas, medio cerrados y cerrados. La primera mirada es hacia el texto. */
+const MIRADAS = [[-3, -2], [-1, -2], [1, -2], [-1, -4], [-3, 0], [1, 0]]
+export const pulpoOjos = () => {
+  const ojos = (dibujar) =>
+    recuadroPulpo((l, cx, base) => {
+      for (const x of [cx - 9, cx + 5]) dibujar(l, x, base - 18)
+    })
+  const abiertos = MIRADAS.map(([dx, dy]) =>
+    ojos((l, x, y) => {
+      l.elipse(x, y, 4, 4.4, C.blanco)
+      l.rect(x + dx, y + dy, 3, 5, C.noche)
+      l.punto(x + dx, y + dy, C.blanco)
+      // La pupila no se sale del ojo
+      const ojo = new Lienzo(250, 260)
+      ojo.elipse(x, y, 4, 4.4, C.blanco)
+      for (let j = y - 7; j < y + 8; j++) for (let i = x - 7; i < x + 8; i++) if (ojo.color(i, j) === undefined) l.punto(i, j, undefined)
+    })
+  )
+  const medio = ojos((l, x, y) => {
+    l.elipse(x, y, 4, 4.4, C.blanco)
+    l.rect(x - 2, y, 3, 4, C.noche)
+    for (let j = y - 5; j < y; j++) for (let i = x - 5; i < x + 6; i++) if (l.color(i, j) !== undefined) l.punto(i, j, C.coral2)
+    l.rect(x - 4, y, 9, 1, C.coral1)
+  })
+  const cerrado = ojos((l, x, y) => {
+    l.elipse(x, y, 4, 4.4, C.coral2)
+    l.rect(x - 4, y + 1, 9, 1, C.coral1)
+    l.rect(x - 3, y + 2, 7, 1, C.coral0)
+  })
+  return Lienzo.hoja([[...abiertos, medio, cerrado]])
 }
 
 // --- Descargas: una grúa sin carga, en el fondo --------------------------------------------------
 
-export function descargasFondo() {
-  const alto = 540
-  const l = new Lienzo(ANCHO, alto, C.agua1)
+const planoDescargas = () => {
   const r = azar(41)
-  l.trama(0, 180, ANCHO, alto - 180, C.fondo, (_x, y) => (y - 180) / 190)
-  // Plancton
+  const alto = ALTO_FONDO
+  const plancton = []
   for (let i = 0; i < 120; i++) {
-    const [x, y, tono] = [r() * ANCHO, 120 + r() * 380, r() < 0.25 ? C.verde1 : C.agua3]
-    if (!bajoElTexto(x, alto - y)) l.punto(x, y, tono)
+    const [x, y, brillo] = [r() * ANCHO, 120 + r() * 380, r() < 0.25 ? 1 : 0]
+    if (!bajoElTexto(x, alto - y)) plancton.push([Math.round(x), Math.round(y), brillo])
   }
-  lomas(l, 92, [[16, 2, 4], [7, 5, 1], [2, 17, 0]], C.agua1)
-  lomas(l, 60, [[12, 3, 1.2], [5, 7, 2], [2, 23, 0]], C.panel)
-  for (let x = 6; x < ANCHO; x += 30 + r() * 60) roca(l, Math.round(x), alto - 24, 7 + r() * 12, r)
-  for (let x = 20; x < ANCHO; x += 34 + r() * 60) alga(l, Math.round(x), alto - 16, Math.round(14 + r() * 26), r() < 0.4 ? 1 : 0, r)
-  lomas(l, 24, [[3, 2, 2], [1.5, 11, 0]], C.agua3)
-  l.trama(0, alto - 22, ANCHO, 22, C.panel, (_x, y) => (y - (alto - 20)) / 18)
-  for (let i = 0; i < 60; i++) l.rect(r() * ANCHO, alto - 18 + r() * 17, 2 + r() * 4, 1, C.agua4)
+  const rocas = []
+  for (let x = 6; x < ANCHO; x += 30 + r() * 60) rocas.push([Math.round(x), 7 + r() * 12, r() < 0.6])
+  const algas = []
+  for (let x = 20; x < ANCHO; x += 34 + r() * 60) {
+    const [largo, tono] = [Math.round(14 + r() * 26), r() < 0.4 ? 1 : 0]
+    algas.push([Math.round(x), largo, tono, r() * 6])
+  }
+  const vetas = Array.from({ length: 60 }, () => [r() * ANCHO, r() * 17, 2 + r() * 4])
+  return { plancton, rocas, algas, vetas }
+}
+
+export function descargasFondo() {
+  const l = new Lienzo(ANCHO, ALTO_FONDO, C.agua1)
+  l.trama(0, 180, ANCHO, ALTO_FONDO - 180, C.fondo, (_x, y) => (y - 180) / 190)
   return l
 }
 
-function roca(l, x, base, radio, r) {
+export function descargasLomas() {
+  const l = new Lienzo(ANCHO, 124)
+  lomas(l, 92, [[16, 2, 4], [7, 5, 1], [2, 17, 0]], C.agua1)
+  lomas(l, 60, [[12, 3, 1.2], [5, 7, 2], [2, 23, 0]], C.panel)
+  for (const [x, radio, doble] of planoDescargas().rocas) roca(l, x, l.alto - 24, radio, doble)
+  return l
+}
+
+export const descargasAlgas = () => hojaDeAlgas(ANCHO, planoDescargas().algas, 16)
+
+export function descargasSuelo() {
+  const l = new Lienzo(ANCHO, 32)
+  lomas(l, 24, [[3, 2, 2], [1.5, 11, 0]], C.agua3)
+  l.trama(0, l.alto - 22, ANCHO, 22, C.panel, (_x, y) => (y - (l.alto - 20)) / 18)
+  for (const [x, y, largo] of planoDescargas().vetas) l.rect(x, l.alto - 18 + y, largo, 1, C.agua4)
+  return l
+}
+
+function roca(l, x, base, radio, doble) {
   l.elipse(x, base, radio * 1.3, radio, C.agua3)
   l.elipse(x - radio * 0.3, base - radio * 0.2, radio * 0.8, radio * 0.65, C.agua4)
-  if (r() < 0.6) l.elipse(x + radio * 1.3, base + 2, radio * 0.6, radio * 0.5, C.agua3)
+  if (doble) l.elipse(x + radio * 1.3, base + 2, radio * 0.6, radio * 0.5, C.agua3)
 }
 
 export function descargas() {
@@ -436,4 +586,18 @@ function cangrejo(l, x, y) {
     '..d..d..............d..d..',
     '.....d..............d.....'
   ], { c: C.coral2, C: C.coral3, d: C.coral1, w: C.blanco, n: C.noche })
+}
+
+// --- Dónde va cada cosa que se mueve -------------------------------------------------------------
+
+export const plano = () => {
+  const [tienda, biblioteca, descargas] = [planoTienda(), planoBiblioteca(), planoDescargas()]
+  const columnas = (algas) => algas.map(([x]) => x)
+  return {
+    altoAlgas: ALTO_ALGAS,
+    pulpo: PULPO.recuadro.slice(0, 2),
+    tienda: { olas: tienda.olas, estrellas: tienda.estrellas },
+    biblioteca: { bancos: biblioteca.bancos, algas: columnas(biblioteca.algas), rayos: biblioteca.rayos },
+    descargas: { plancton: descargas.plancton, algas: columnas(descargas.algas) }
+  }
 }
