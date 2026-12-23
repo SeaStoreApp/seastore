@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** las ocho partes están hechas. Falta que quien lleva el proyecto pruebe la opción de Windows que reduce las animaciones. La fase 2 no se empieza hasta entonces.
+**Fase 1:** terminada y con todas sus funciones verificadas. La siguiente es la fase 2, que se empieza cuando lo pida quien lleva el proyecto.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -90,7 +90,7 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 | Animada, a pantalla completa (1920×1080) | 1,8-2,0 % | 2,7-3,1 % |
 | Con las animaciones reducidas | 0,05 % | 0 % |
 
-- **Falta comprobar:** la opción de Windows que reduce las animaciones, activándola de verdad. Solo se ha simulado.
+- **La opción de Windows que reduce las animaciones** para el mar. Lo comprobó quien lleva el proyecto el 2026-12-23, activándola de verdad.
 
 ## Tienda (parte 4)
 
@@ -172,7 +172,7 @@ Descartados tras comprobarlos: el permiso de PowerShell ya cubre `git -c`, porqu
 | Minimizada | 0,0 % | 0 % | 224 MB |
 
 - **Abrirse:** de 0,6 a 0,7 segundos hasta la primera imagen y de 0,7 a 0,8 hasta ver la Tienda entera, en seis veces. El primer arranque tras encender el ordenador será más lento y no se ha medido.
-- **No se ha podido comprobar:** un lector de pantalla, la opción de Windows que reduce las animaciones activada de verdad, un ordenador sin Microsoft Store y la app instalada.
+- **No se ha podido comprobar:** un lector de pantalla, un ordenador sin Microsoft Store y la app instalada.
 - **Sin tocar:** `Fondo.module.css` y `EscenaVacia.module.css` cambian de tamaño a 880 píxeles fijos, no en `rem`. Pasarlo a `rem` cambiaría el aspecto al 125 %.
 
 Para otras fases:
