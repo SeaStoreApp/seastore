@@ -1,4 +1,5 @@
 import { AJUSTES } from './ajustes'
+import { umbral } from './calculo'
 import { ANCHO_FONDO, color, fondo } from './imagenes'
 import type { Medidas, Pieza } from './motor'
 
@@ -8,7 +9,6 @@ const ICONO = 64
 /** En `tienda-fondo` el horizonte está a esta altura: se baja hasta la que toca aquí. */
 const HORIZONTE_DEL_FONDO = 86
 const HALO = 88
-const TRAMA = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 /** Siempre el mismo número, entre 0 y 1, para los mismos datos: al abrir, el dibujo sale siempre igual. */
 function azar(a: number, b: number, c = 0): number {
@@ -24,6 +24,7 @@ export class Horizonte implements Pieza {
   private tiempo = 0
   /** Cada fila del reflejo cambia por su cuenta: aquí, cuántas veces lo ha hecho. */
   private readonly filas = Array.from({ length: MAR / 2 }, () => 0)
+  private readonly tonosOla = [color('agua-3'), color('agua-4')]
   private readonly halo: OffscreenCanvas
   private velo?: OffscreenCanvas
 
@@ -61,7 +62,7 @@ export class Horizonte implements Pieza {
       for (let i = 0; i < 5; i++) {
         const largo = Math.round(8 + azar(y, i) * 22)
         const x0 = Math.floor(azar(y, i, 1) * ANCHO_FONDO + avance) % ANCHO_FONDO
-        ctx.fillStyle = color(i % 2 === 0 ? 'agua-3' : 'agua-4')
+        ctx.fillStyle = this.tonosOla[i % 2]!
         for (let x = x0 - ANCHO_FONDO; x < ancho; x += ANCHO_FONDO) ctx.fillRect(x, orilla + y, largo, 1)
       }
     }
@@ -98,6 +99,6 @@ function tramar(ancho: number, alto: number, tono: string, opacidad: number, den
   ctx.fillStyle = tono
   ctx.globalAlpha = opacidad
   for (let y = 0; y < alto; y++)
-    for (let x = 0; x < ancho; x++) if (densidad(x, y) > (TRAMA[(y & 3) * 4 + (x & 3)]! + 0.5) / 16) ctx.fillRect(x, y, 1, 1)
+    for (let x = 0; x < ancho; x++) if (densidad(x, y) > umbral(x, y)) ctx.fillRect(x, y, 1, 1)
   return lienzo
 }

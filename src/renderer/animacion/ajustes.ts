@@ -6,8 +6,9 @@
 export const AJUSTES = {
   /** Dibujos por segundo. Más es más fluido y gasta más; menos, más pausado. */
   fotogramas: 15,
-  /** Lo que tarda el mar en pasar de quieto a su movimiento normal al abrir la app. */
+  /** Lo que tardan el mar del menú y el de cada pantalla en pasar de quietos a su movimiento normal. */
   arranque: 3,
+  arranqueEscena: 4,
 
   olas: {
     /** Velocidad general de las olas del menú: 1 es la normal, 2 el doble. */

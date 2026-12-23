@@ -1,4 +1,4 @@
-import { Boton, DibujoEstado, EscenaVacia } from '../../componentes'
+import { Boton, EscenaVacia } from '../../componentes'
 import { textos } from '../../textos'
 
 const { vacia, cargando, error, sinResultados } = textos.biblioteca
@@ -17,14 +17,14 @@ export function Cargando() {
       escena="biblioteca"
       titulo={cargando.titulo}
       texto={cargando.texto}
-      dibujo={<DibujoEstado nombre="cargando" />}
+      dibujo="cargando"
     />
   )
 }
 
 export function FalloCarga({ reintentar }: { reintentar: () => void }) {
   return (
-    <EscenaVacia escena="biblioteca" titulo={error.titulo} texto={error.texto} dibujo={<DibujoEstado nombre="error" />}>
+    <EscenaVacia escena="biblioteca" titulo={error.titulo} texto={error.texto} dibujo="error">
       <Boton alPulsar={reintentar}>{error.accion}</Boton>
     </EscenaVacia>
   )
@@ -36,7 +36,7 @@ export function SinResultados({ verTodas }: { verTodas: () => void }) {
       escena="biblioteca"
       titulo={sinResultados.titulo}
       texto={sinResultados.texto}
-      dibujo={<DibujoEstado nombre="sinResultados" />}
+      dibujo="sinResultados"
     >
       <Boton alPulsar={verTodas}>{sinResultados.accion}</Boton>
     </EscenaVacia>

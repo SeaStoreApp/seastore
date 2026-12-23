@@ -45,7 +45,7 @@ class Tienda implements Pieza {
     const [lejos, cerca] = AJUSTES.tienda.olas
     this.olas.forEach(({ y, tira }, i) => {
       const velocidad = lejos! + (cerca! - lejos!) * (y / 86)
-      const avance = Math.floor(this.tiempo * velocidad + 3 * Math.min(1, this.tiempo / 4) * ruido(this.tiempo * 0.15, 20 + i))
+      const avance = Math.floor(this.tiempo * velocidad + 3 * Math.min(1, this.tiempo / AJUSTES.arranqueEscena) * ruido(this.tiempo * 0.15, 20 + i))
       const x0 = ((avance % ANCHO_FONDO) + ANCHO_FONDO) % ANCHO_FONDO
       for (let x = x0 === 0 ? 0 : x0 - ANCHO_FONDO; x < ancho; x += ANCHO_FONDO) ctx.drawImage(tira, x, arriba + 184 + y - 1)
     })
@@ -57,7 +57,7 @@ class Tienda implements Pieza {
 
     // La luna se queda en el cielo; el puesto flota.
     const motivo = imagen('tienda-motivo')
-    const sube = this.balanceo(Math.min(1, this.tiempo / 4) * AJUSTES.tienda.balanceo * 1.2 * Math.sin(this.tiempo * 0.9 + ruido(this.tiempo * 0.2, 9)))
+    const sube = this.balanceo(Math.min(1, this.tiempo / AJUSTES.arranqueEscena) * AJUSTES.tienda.balanceo * 1.2 * Math.sin(this.tiempo * 0.9 + ruido(this.tiempo * 0.2, 9)))
     ctx.drawImage(motivo, 190, 0, 60, 52, x + 190, y, 60, 52)
     ctx.drawImage(motivo, 0, 0, 190, 52, x, y + sube, 190, 52)
     ctx.drawImage(motivo, 0, 52, 250, 178, x, y + 52 + sube, 250, 178)
@@ -172,7 +172,7 @@ class Descargas implements Pieza {
   }
 
   private pintarPlancton(ctx: CanvasRenderingContext2D, ancho: number, alto: number): void {
-    const viveza = Math.min(1, this.tiempo / 4)
+    const viveza = Math.min(1, this.tiempo / AJUSTES.arranqueEscena)
     for (const { x, y, brillo, semilla } of this.motas) {
       const vaga = (escala: number, desde: number) => viveza * 5 * ruido(this.tiempo * escala, semilla + desde)
       const px = Math.round(x + this.tiempo * AJUSTES.plancton[brillo]! + vaga(0.12, 0))
@@ -186,7 +186,7 @@ class Descargas implements Pieza {
 
 /** Las algas no llevan un compás fijo: la corriente las acelera y las frena. */
 function vaivenAlgas(tiempo: number, semilla: number): number {
-  return postura(tiempo * AJUSTES.algas + 0.2 * Math.min(1, tiempo / 4) * ruido(tiempo * 0.25, semilla))
+  return postura(tiempo * AJUSTES.algas + 0.2 * Math.min(1, tiempo / AJUSTES.arranqueEscena) * ruido(tiempo * 0.25, semilla))
 }
 
 export const escenas = {

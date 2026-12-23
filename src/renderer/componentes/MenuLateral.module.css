@@ -71,28 +71,8 @@
   background: none;
 }
 
-/* El dibujo hace de plantilla y el color lo pone el texto. */
-.icono {
-  width: calc(var(--pixel) * 16);
-  aspect-ratio: 1;
-  background: currentColor;
-  mask: var(--dibujo) 0 0 / 100%;
-}
-
-.opcion:hover .icono {
-  background: var(--acento);
-}
-
-.tienda {
-  --dibujo: url('./imagenes/menu-tienda.png');
-}
-
-.biblioteca {
-  --dibujo: url('./imagenes/menu-biblioteca.png');
-}
-
-.descargas {
-  --dibujo: url('./imagenes/menu-descargas.png');
+.opcion:hover .parada {
+  color: var(--acento);
 }
 
 /* Campana de buceo: cuelga de la boya y baja hasta la sección elegida. La luz va por detrás de los

@@ -42,7 +42,7 @@ const sinTextosSueltos = [
   `JSXAttribute[name.name=${ATRIBUTOS_VISIBLES}] TemplateElement[value.raw=/\\p{L}/u]`
 ].map((selector) => ({ selector, message: 'Los textos van solo en src/renderer/textos/.' }))
 
-const COLOR = '/#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\\b|\\b(rgb|hsl)a?\\(/i'
+const COLOR = /#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b|\b(rgb|hsl)a?\(/i
 const sinColoresSueltos = [`Literal[value=${COLOR}]`, `TemplateElement[value.raw=${COLOR}]`].map((selector) => ({
   selector,
   message: 'Los colores van solo en src/renderer/tema/.'
@@ -78,7 +78,7 @@ const soloTema = {
       'Declaration > Raw'(nodo) {
         const valor = nodo.value.replace(/url\([^)]*\)|--[\w-]+/g, '')
         const palabras = valor.match(/[a-z]+/gi) ?? []
-        if (new RegExp(COLOR.slice(1, -2), 'i').test(valor) || palabras.some((p) => lexer.match('<named-color>', p).matched))
+        if (COLOR.test(valor) || palabras.some((p) => lexer.match('<named-color>', p).matched))
           avisar(nodo, 'Los colores')
         const unidades = [...valor.matchAll(/(?<![\w#])[\d.]+([a-z]+)/gi)].map(([, unidad]) => unidad)
         if (unidades.some((unidad) => !UNIDADES_LIBRES.includes(unidad))) avisar(nodo, 'Las medidas')

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { EstadoInstaladas } from '../../../compartido'
-import { Boton, DibujoEstado, EscenaVacia, Pagina, Panel, SobreElMar } from '../../componentes'
+import { Boton, EscenaVacia, Pagina, Panel, SobreElMar } from '../../componentes'
 import { fechaLarga, textos } from '../../textos'
 import { AbrirStore } from './AbrirStore'
 import estilos from './Descargas.module.css'
@@ -41,12 +41,12 @@ function contenido({ instaladas, reintentar, irABiblioteca }: Props): ReactNode 
           escena="descargas"
           titulo={cargando.titulo}
           texto={cargando.texto}
-          dibujo={<DibujoEstado nombre="cargando" />}
+          dibujo="cargando"
         />
       )
     case 'error':
       return (
-        <EscenaVacia escena="descargas" titulo={error.titulo} texto={error.texto} dibujo={<DibujoEstado nombre="error" />}>
+        <EscenaVacia escena="descargas" titulo={error.titulo} texto={error.texto} dibujo="error">
           <Boton tipo="secundario" alPulsar={reintentar}>
             {error.accion}
           </Boton>

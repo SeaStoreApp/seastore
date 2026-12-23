@@ -34,7 +34,7 @@ class Pez {
     const v = this.girando > 0 ? velocidad * 0.2 : velocidad * (1 + 0.35 * ruido(tiempo * 0.5, this.semilla))
     this.x += this.sentido * v * dt
     this.cola += (1.5 + v * 0.35) * dt
-    this.subida = 2.4 * (ruido(tiempo * 0.23, this.semilla + 1) - ruido(0, this.semilla + 1)) * Math.min(1, tiempo / 4)
+    this.subida = 2.4 * (ruido(tiempo * 0.23, this.semilla + 1) - ruido(0, this.semilla + 1)) * Math.min(1, tiempo / AJUSTES.arranqueEscena)
   }
 
   pintar(ctx: CanvasRenderingContext2D, x0: number, y0: number): void {

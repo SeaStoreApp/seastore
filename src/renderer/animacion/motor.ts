@@ -7,6 +7,8 @@ export interface Medidas {
   alto: number
   /** Distancia del motivo al borde derecho. La fija el CSS. */
   margen: number
+  /** Filas que asoman por encima del hueco. También las fija el CSS. */
+  sobra: number
 }
 
 /** Un dibujo que se mueve. Recién creado tiene que verse como la imagen quieta. */
@@ -74,7 +76,7 @@ export function montar(lienzo: HTMLCanvasElement, crear: () => Pieza): () => voi
   const ctx = lienzo.getContext('2d')
   if (hueco === null || ctx === null) return () => undefined
 
-  const medidas: Medidas = { ancho: 0, alto: 0, margen: 0 }
+  const medidas: Medidas = { ancho: 0, alto: 0, margen: 0, sobra: 0 }
   let listas = false
   const montada: Montada = {
     pieza: crear(),
@@ -90,10 +92,10 @@ export function montar(lienzo: HTMLCanvasElement, crear: () => Pieza): () => voi
   const medir = () => {
     const estilo = getComputedStyle(lienzo)
     const lado = parseFloat(estilo.getPropertyValue('--lado-pixel'))
-    const sobra = parseFloat(estilo.getPropertyValue('--sobra-arriba')) || 0
+    medidas.sobra = parseFloat(estilo.getPropertyValue('--sobra-arriba')) || 0
     // El 0,01 evita una fila de más cuando la división no sale redonda.
     medidas.ancho = Math.ceil(hueco.clientWidth / lado - 0.01)
-    medidas.alto = Math.ceil(hueco.clientHeight / lado - 0.01) + sobra
+    medidas.alto = Math.ceil(hueco.clientHeight / lado - 0.01) + medidas.sobra
     medidas.margen = parseFloat(estilo.getPropertyValue('--margen-motivo')) || 0
     lienzo.width = medidas.ancho
     lienzo.height = medidas.alto

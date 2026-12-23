@@ -28,13 +28,9 @@ export function App() {
   }
 
   // El botón pulsado desaparece con su sección: el foco pasa al contenido para no perder el sitio.
-  const irDesdeContenido = (destino: Seccion) => () => {
+  const desdeContenido = (accion: () => void) => () => {
     contenido.current?.focus()
-    elegir(destino)
-  }
-  const reintentar = (pedir: () => void) => () => {
-    contenido.current?.focus()
-    pedir()
+    accion()
   }
   const abrirFicha = (app: DatosDeApp) => {
     desdeDonde.current = document.activeElement
@@ -57,16 +53,16 @@ export function App() {
         <Activity mode={seccion === 'tienda' && ficha === undefined ? 'visible' : 'hidden'}>
           <Tienda
             catalogo={catalogo}
-            reintentar={reintentar(pedirCatalogo)}
-            irABiblioteca={irDesdeContenido('biblioteca')}
+            reintentar={desdeContenido(pedirCatalogo)}
+            irABiblioteca={desdeContenido(() => elegir('biblioteca'))}
             abrirFicha={abrirFicha}
           />
         </Activity>
         <Activity mode={seccion === 'biblioteca' && ficha === undefined ? 'visible' : 'hidden'}>
           <Biblioteca
             instaladas={instaladas}
-            reintentar={reintentar(pedirInstaladas)}
-            irATienda={irDesdeContenido('tienda')}
+            reintentar={desdeContenido(pedirInstaladas)}
+            irATienda={desdeContenido(() => elegir('tienda'))}
             abrirFicha={abrirFicha}
           />
         </Activity>
@@ -76,8 +72,8 @@ export function App() {
         {seccion === 'descargas' && (
           <Descargas
             instaladas={instaladas}
-            reintentar={reintentar(pedirInstaladas)}
-            irABiblioteca={irDesdeContenido('biblioteca')}
+            reintentar={desdeContenido(pedirInstaladas)}
+            irABiblioteca={desdeContenido(() => elegir('biblioteca'))}
           />
         )}
       </main>

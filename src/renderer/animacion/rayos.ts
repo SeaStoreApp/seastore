@@ -1,10 +1,9 @@
 import { AJUSTES } from './ajustes'
-import { ruido } from './calculo'
+import { ruido, umbral } from './calculo'
 import { ANCHO_FONDO, color, plano, TEXTO } from './imagenes'
 
 const ALTO = 540
 const INCLINACION = 0.42
-const TRAMA = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 /** Color del tema tal como lo guarda un lienzo: un número con azul, verde y rojo en ese orden. */
 function comoNumero(nombre: string): number {
@@ -61,10 +60,10 @@ export class Rayos {
         const claro = 0.6 + luz - y / 560
         for (let i = 0; i < ancho + y / 14; i++) {
           const x = (Math.round(x0 + i - y * INCLINACION) + ANCHO_FONDO) % ANCHO_FONDO
-          const umbral = (TRAMA[(y & 3) * 4 + (x & 3)]! + 0.5) / 16
+          const minimo = umbral(x, y)
           const punto = y * ANCHO_FONDO + x
-          if (claro > umbral) this.puntos[punto] = this.tonos[1]
-          else if (oscuro > umbral && this.puntos[punto] === 0) this.puntos[punto] = this.tonos[0]
+          if (claro > minimo) this.puntos[punto] = this.tonos[1]
+          else if (oscuro > minimo && this.puntos[punto] === 0) this.puntos[punto] = this.tonos[0]
         }
       }
     this.ctx.putImageData(this.datos, 0, 0)

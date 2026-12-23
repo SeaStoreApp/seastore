@@ -26,6 +26,11 @@ export function redondeo(): (valor: number) => number {
   }
 }
 
+const TRAMA = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+
+/** Tramado del dibujo: a partir de qué densidad, de 0 a 1, se enciende cada píxel. */
+export const umbral = (x: number, y: number) => (TRAMA[(y & 3) * 4 + (x & 3)]! + 0.5) / 16
+
 /** Algo con peso que sigue a un objetivo: llega tarde, se pasa un poco y se va calmando. */
 export class Muelle {
   velocidad = 0

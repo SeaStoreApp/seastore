@@ -8,8 +8,16 @@
   mask: var(--dibujo) 0 0 / 100%;
 }
 
+.biblioteca {
+  --dibujo: url('./imagenes/menu-biblioteca.png');
+}
+
 .buscar {
   --dibujo: url('./imagenes/menu-buscar.png');
+}
+
+.descargas {
+  --dibujo: url('./imagenes/menu-descargas.png');
 }
 
 .electricidad {
@@ -38,6 +46,10 @@
 
 .store {
   --dibujo: url('./imagenes/menu-store.png');
+}
+
+.tienda {
+  --dibujo: url('./imagenes/menu-tienda.png');
 }
 
 .web {
