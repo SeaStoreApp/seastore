@@ -1,0 +1,89 @@
+.tarjeta {
+  composes: borde from './Borde.module.css';
+  --borde: var(--agua-4);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--pixel) * 8);
+  align-items: center;
+  padding: calc(var(--pixel) * 6);
+  background: var(--panel);
+  box-shadow:
+    var(--marco),
+    inset 0 var(--pixel) var(--agua-3);
+}
+
+.icono {
+  width: calc(var(--pixel) * 64);
+  aspect-ratio: 1;
+  background: var(--fondo);
+  image-rendering: pixelated;
+}
+
+.texto {
+  display: grid;
+  gap: calc(var(--pixel) * 3);
+}
+
+.nombre {
+  color: var(--texto);
+  font: var(--letra-boton);
+  text-align: left;
+}
+
+/* El botón es el nombre, pero responde en toda la tarjeta. */
+.nombre::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.nombre:focus-visible {
+  outline: none;
+}
+
+.resumen {
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.tarjeta:hover,
+.tarjeta:has(.nombre:focus-visible) {
+  --borde: var(--color-app);
+  background: var(--agua-3);
+}
+
+.tarjeta:has(.nombre:focus-visible) {
+  outline: var(--pixel) solid var(--texto);
+  outline-offset: calc(var(--pixel) * 4);
+}
+
+.tarjeta:active {
+  background: var(--agua-1);
+}
+
+/* Las que aún no han salido a flote: apagadas y con una cinta que lo dice. */
+.proxima {
+  --borde: var(--agua-3);
+  background: var(--agua-1);
+}
+
+.proxima .icono {
+  mix-blend-mode: luminosity;
+  opacity: 0.6;
+}
+
+.proxima .resumen {
+  color: var(--texto-suave);
+}
+
+.cinta {
+  position: absolute;
+  top: calc(var(--pixel) * -10);
+  right: calc(var(--pixel) * 6);
+  padding: var(--pixel) calc(var(--pixel) * 5) calc(var(--pixel) * 2);
+  background: var(--aviso);
+  color: var(--fondo);
+  font: var(--letra-boton);
+  pointer-events: none;
+}

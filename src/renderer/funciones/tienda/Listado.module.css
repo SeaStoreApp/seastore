@@ -1,0 +1,39 @@
+.cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-2);
+}
+
+.titulo {
+  font: var(--letra-titulo);
+}
+
+.cuantas {
+  color: var(--texto-suave);
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--pixel) * 220)), 1fr));
+  gap: var(--espacio-3) var(--espacio-2);
+  list-style: none;
+}
+
+/* Todas las de una fila miden lo mismo. */
+.hueco {
+  display: grid;
+}
+
+.aviso {
+  position: fixed;
+  right: var(--espacio-4);
+  bottom: var(--espacio-3);
+  padding: var(--espacio-1) var(--espacio-2);
+  border: var(--pixel) solid var(--aviso);
+  background: var(--fondo);
+}
+
+.aviso:empty {
+  display: none;
+}

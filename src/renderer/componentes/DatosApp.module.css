@@ -1,0 +1,14 @@
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espacio-2);
+  list-style: none;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 3);
+  color: var(--texto-suave);
+  font: var(--letra-dato);
+}

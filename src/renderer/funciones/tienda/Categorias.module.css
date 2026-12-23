@@ -1,0 +1,42 @@
+/* Como las opciones del menú: sin caja, y la elegida lleva algo más que otro color, una ola debajo. */
+.categorias {
+  display: flex;
+  gap: var(--espacio-3);
+}
+
+.categoria {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 3);
+  height: calc(var(--pixel) * 24);
+  color: var(--texto-suave);
+  font: var(--letra-boton);
+}
+
+.categoria:hover,
+.categoria[aria-pressed='true'] {
+  color: var(--texto);
+}
+
+.categoria:hover > span {
+  color: var(--acento);
+}
+
+.categoria[aria-pressed='true']::after {
+  position: absolute;
+  inset: auto 0 calc(var(--pixel) * -2);
+  height: calc(var(--pixel) * 3);
+  background: var(--acento);
+  content: '';
+  image-rendering: pixelated;
+  mask: url('./imagenes/onda.png') 0 0 / calc(var(--pixel) * 12) repeat-x;
+}
+
+/* Sin sitio para todo en una línea, las categorías bajan a la suya. */
+@container (width < 59.5rem) {
+  .categorias {
+    order: 1;
+    width: 100%;
+  }
+}

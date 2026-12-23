@@ -1,0 +1,33 @@
+/* El dibujo hace de plantilla y el color lo pone el texto. */
+.icono {
+  flex: none;
+  width: calc(var(--pixel) * 16);
+  aspect-ratio: 1;
+  background: currentColor;
+  image-rendering: pixelated;
+  mask: var(--dibujo) 0 0 / 100%;
+}
+
+.buscar {
+  --dibujo: url('./imagenes/menu-buscar.png');
+}
+
+.electricidad {
+  --dibujo: url('./imagenes/menu-electricidad.png');
+}
+
+.estudios {
+  --dibujo: url('./imagenes/menu-estudios.png');
+}
+
+.juegos {
+  --dibujo: url('./imagenes/menu-juegos.png');
+}
+
+.store {
+  --dibujo: url('./imagenes/menu-store.png');
+}
+
+.web {
+  --dibujo: url('./imagenes/menu-web.png');
+}

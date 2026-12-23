@@ -1,0 +1,16 @@
+/* Llega hasta los bordes de la ventana: se salta los márgenes que pone Pagina. */
+.hueco {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  overflow: hidden;
+  margin: calc(var(--espacio-1) * -1) calc(var(--espacio-4) * -1) calc(var(--espacio-4) * -1);
+}
+
+.contenido {
+  height: 100%;
+  /* A la derecha se descuenta la barra de desplazamiento, para que todo acabe a la altura del título. */
+  padding: var(--espacio-1) calc(var(--espacio-4) - var(--ancho-desplazar)) var(--espacio-5) var(--espacio-4);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}

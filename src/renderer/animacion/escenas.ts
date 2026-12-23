@@ -11,8 +11,10 @@ import { Rayos } from './rayos'
 const ANCHO_MOTIVO = 250
 const motivoX = ({ ancho, margen }: Medidas) => ancho - margen - ANCHO_MOTIVO
 
-/** El mar de noche con el puesto: olas, reflejos y estrellas. */
+/** El mar de noche: olas y estrellas y, si la Tienda está vacía, el puesto con la luna y sus reflejos. */
 class Tienda implements Pieza {
+  constructor(private readonly conPuesto: boolean) {}
+
   private tiempo = 0
   private readonly olas = filasDeOlas()
   private readonly reflejos = Array.from({ length: 35 }, () => 0)
@@ -48,6 +50,7 @@ class Tienda implements Pieza {
       for (let x = x0 === 0 ? 0 : x0 - ANCHO_FONDO; x < ancho; x += ANCHO_FONDO) ctx.drawImage(tira, x, arriba + 184 + y - 1)
     })
 
+    if (!this.conPuesto) return
     const [x, y] = [motivoX(medidas), alto - 230]
     const reflejos = imagen('tienda-reflejos')
     this.reflejos.forEach((version, i) => ctx.drawImage(reflejos, 0, version * 70 + i * 2, 250, 2, x, y + 144 + i * 2, 250, 2))
@@ -180,4 +183,9 @@ function vaivenAlgas(tiempo: number, semilla: number): number {
   return postura(tiempo * AJUSTES.algas + 0.2 * Math.min(1, tiempo / 4) * ruido(tiempo * 0.25, semilla))
 }
 
-export const escenas = { tienda: () => new Tienda(), biblioteca: () => new Biblioteca(), descargas: () => new Descargas() }
+export const escenas = {
+  tienda: () => new Tienda(true),
+  mar: () => new Tienda(false),
+  biblioteca: () => new Biblioteca(),
+  descargas: () => new Descargas()
+}

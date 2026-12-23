@@ -1,9 +1,17 @@
 .pagina {
+  container-type: inline-size;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   gap: var(--espacio-2);
   height: 100%;
   padding: var(--alto-barra) var(--espacio-4) var(--espacio-4);
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-4);
 }
 
 .titulo {

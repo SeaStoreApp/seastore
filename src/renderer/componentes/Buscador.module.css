@@ -1,0 +1,52 @@
+.buscador {
+  composes: borde from './Borde.module.css';
+  --borde: var(--agua-4);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 3);
+  width: calc(var(--pixel) * 112);
+  padding: calc(var(--pixel) * 2) calc(var(--pixel) * 5);
+  background: var(--panel);
+  box-shadow: var(--marco);
+  color: var(--texto-suave);
+}
+
+.buscador:hover {
+  --borde: var(--agua-5);
+}
+
+.buscador:focus-within {
+  --borde: var(--acento);
+  color: var(--texto);
+}
+
+.campo {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font: var(--letra-texto);
+}
+
+/* El foco se ve en la caja entera. */
+.campo:focus-visible {
+  outline: none;
+}
+
+.campo::placeholder {
+  color: var(--texto-suave);
+}
+
+.campo::-webkit-search-cancel-button {
+  width: calc(var(--pixel) * 8);
+  height: calc(var(--pixel) * 8);
+  appearance: none;
+  background: var(--texto-suave);
+  image-rendering: pixelated;
+  mask: url('./imagenes/borrar.png') 0 0 / 100%;
+}
+
+.campo::-webkit-search-cancel-button:hover {
+  background: var(--texto);
+}

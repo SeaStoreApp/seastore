@@ -6,15 +6,18 @@ interface Props {
   escena: 'tienda' | 'biblioteca' | 'descargas'
   titulo: string
   texto: string
+  /** Dibujo pequeño encima del título, cuando la escena no basta para contar qué pasa. */
+  dibujo?: ReactNode
   children?: ReactNode
 }
 
 /** Pantalla sin contenido: qué pasa, qué se puede hacer y una escena de fondo. */
-export function EscenaVacia({ escena, titulo, texto, children }: Props) {
+export function EscenaVacia({ escena, titulo, texto, dibujo, children }: Props) {
   return (
     <section className={estilos.marco}>
       <FondoEscena escena={escena} />
-      <div className={estilos.mensaje}>
+      <div className={estilos.mensaje} role="status">
+        {dibujo}
         <h3 className={estilos.titulo}>{titulo}</h3>
         <p className={estilos.texto}>{texto}</p>
         {children}

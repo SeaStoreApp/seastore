@@ -1,0 +1,204 @@
+.destacadas {
+  container-type: inline-size;
+  margin-bottom: var(--espacio-3);
+}
+
+/* Donde empieza el texto, a la derecha de la flecha. Los puntos van debajo, en la misma línea. */
+.dentro {
+  --sangria: calc(var(--pixel) * 46);
+}
+
+/* Las apps van una encima de otra y ocupan hasta el canto interior del marco. */
+.apps {
+  position: relative;
+  height: max(calc(var(--pixel) * 140), round(down, 40vh, var(--pixel)));
+}
+
+.app {
+  position: absolute;
+  inset: calc(var(--pixel) * -1);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--agua-1);
+  visibility: hidden;
+}
+
+.actual,
+.anterior {
+  visibility: visible;
+}
+
+.actual {
+  z-index: 1;
+}
+
+/* La nueva cuaja sobre la anterior píxel a píxel, sin fundidos. */
+.actual.releva {
+  animation: cuajar var(--duracion-relevo) step-end;
+  image-rendering: pixelated;
+  mask-size: calc(var(--pixel) * 4);
+}
+
+@keyframes cuajar {
+  0% {
+    mask-image: url('./imagenes/trama-1.png');
+  }
+  25% {
+    mask-image: url('./imagenes/trama-2.png');
+  }
+  50% {
+    mask-image: url('./imagenes/trama-3.png');
+  }
+  75% {
+    mask-image: url('./imagenes/trama-4.png');
+  }
+}
+
+/* La portada se amplía como las escenas. Si no cabe entera se recorta por arriba y por abajo, y si sobra
+   sitio a la izquierda, su borde se deshace en el panel. */
+.portada {
+  --margen: 0;
+  position: absolute;
+  top: calc(50% - var(--pixel-escena) * 135);
+  right: calc(var(--pixel-escena) * var(--margen));
+  width: calc(var(--pixel-escena) * 480);
+  height: calc(var(--pixel-escena) * 270);
+  image-rendering: pixelated;
+  mask:
+    url('./imagenes/fundido.png') 0 0 / calc(var(--pixel-escena) * 64) repeat-y,
+    linear-gradient(currentColor, currentColor) 100% 0 / calc(var(--pixel-escena) * 416) 100% no-repeat;
+}
+
+.texto {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--pixel) * 5);
+  width: calc(var(--pixel) * 200);
+  margin: 0 0 calc(var(--pixel) * 10) var(--sangria);
+}
+
+.nombre {
+  font: var(--letra-titulo);
+}
+
+.resumen {
+  text-wrap: balance;
+}
+
+.izquierda,
+.derecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.izquierda {
+  left: calc(var(--pixel) * 4);
+}
+
+.derecha {
+  right: calc(var(--pixel) * 4);
+}
+
+.flecha {
+  display: block;
+  width: calc(var(--pixel) * 8);
+  height: calc(var(--pixel) * 9);
+  background: currentColor;
+  image-rendering: pixelated;
+  mask: url('./imagenes/flecha.png') 0 0 / 100%;
+}
+
+.derecha .flecha {
+  transform: scaleX(-1);
+}
+
+.puntos {
+  position: absolute;
+  bottom: calc(var(--pixel) * 3);
+  left: calc(var(--sangria) - var(--pixel) * 4);
+  z-index: 2;
+  display: flex;
+}
+
+.punto {
+  display: grid;
+  place-items: center;
+  width: calc(var(--pixel) * 13);
+  height: calc(var(--pixel) * 13);
+}
+
+.punto::before {
+  width: calc(var(--pixel) * 5);
+  height: calc(var(--pixel) * 5);
+  border: var(--pixel) solid var(--agua-5);
+  content: '';
+}
+
+.punto:hover::before {
+  border-color: var(--texto);
+}
+
+.punto[aria-current='true']::before {
+  border-color: var(--acento);
+  background: var(--acento);
+}
+
+.punto:focus-visible {
+  outline-offset: calc(var(--pixel) * -1);
+}
+
+/* Con más sitio, el nombre crece y el texto se separa de la flecha. */
+@container (width >= 80rem) {
+  .nombre {
+    font: var(--letra-pagina);
+  }
+
+  .texto {
+    width: calc(var(--pixel) * 230);
+  }
+
+  .dentro {
+    --sangria: calc(var(--pixel) * 64);
+  }
+}
+
+/* En ventanas pequeñas la portada se sale un poco por la derecha para dejar sitio al texto, y las flechas
+   bajan a la línea de los puntos. */
+@container (width < 58rem) {
+  .dentro {
+    --sangria: calc(var(--pixel) * 14);
+  }
+
+  .apps {
+    min-height: calc(var(--pixel) * 150);
+  }
+
+  .portada {
+    --margen: -62;
+  }
+
+  .texto {
+    width: calc(var(--pixel) * 148);
+    margin-bottom: calc(var(--pixel) * 32);
+  }
+
+  .controles {
+    position: absolute;
+    bottom: calc(var(--pixel) * 3);
+    left: var(--sangria);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+  }
+
+  .izquierda,
+  .puntos,
+  .derecha {
+    position: static;
+    transform: none;
+  }
+}

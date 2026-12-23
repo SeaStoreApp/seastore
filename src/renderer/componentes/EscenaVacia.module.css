@@ -1,11 +1,6 @@
 .marco {
-  --lado: calc(var(--pixel) * 6);
+  composes: marco from './Marco.module.css';
   container-type: inline-size;
-  position: relative;
-  isolation: isolate;
-  border: var(--lado) solid var(--agua-4);
-  border-image: url('./imagenes/marco.png') 6 / var(--lado) stretch;
-  image-rendering: pixelated;
 }
 
 .mensaje {

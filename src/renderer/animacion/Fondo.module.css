@@ -17,7 +17,8 @@
   overflow: hidden;
 }
 
-.tienda {
+.tienda,
+.mar {
   background: var(--fondo);
 }
 
@@ -27,6 +28,11 @@
 
 .descargas {
   background: var(--agua-1);
+}
+
+/* Detrás de las tarjetas, el mar se atenúa para no competir con ellas. */
+.mar .lienzo {
+  opacity: 0.55;
 }
 
 /* En ventanas pequeñas el motivo se sale un poco por la derecha para dejar sitio al mensaje. */

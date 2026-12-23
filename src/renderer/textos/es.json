@@ -5,12 +5,55 @@
     "biblioteca": "Biblioteca",
     "descargas": "Descargas"
   },
+  "categorias": {
+    "electricidad": "Electricidad",
+    "estudios": "Estudios",
+    "juegos": "Juegos"
+  },
+  "tipos": {
+    "store": "Microsoft Store",
+    "web": "Web"
+  },
+  "proximamente": "Próximamente",
   "tienda": {
     "titulo": "Tienda",
     "vacia": {
       "titulo": "Todavía no hay apps",
-      "texto": "Aquí aparecerán las apps de SeaStore. Todas son gratuitas."
-    }
+      "texto": "Aquí aparecerán las apps de SeaStore. Todas son gratuitas.",
+      "accion": "Volver a mirar"
+    },
+    "cargando": {
+      "titulo": "Cargando la Tienda",
+      "texto": "Estamos trayendo las apps. Suele tardar un momento."
+    },
+    "sinConexion": {
+      "titulo": "No hay conexión",
+      "texto": "Para ver la Tienda hace falta internet. Revisa el wifi o el cable y vuelve a intentarlo.",
+      "accion": "Reintentar",
+      "otra": "Ir a la Biblioteca"
+    },
+    "error": {
+      "titulo": "La Tienda no se ha podido abrir",
+      "texto": "El fallo es de SeaStore, no de tu ordenador. Vuelve a intentarlo. Si sigue igual, cierra SeaStore y ábrela otra vez.",
+      "accion": "Reintentar"
+    },
+    "sinResultados": {
+      "titulo": "La red ha salido vacía",
+      "texto": "Ninguna app coincide con lo que buscas. Prueba con otra palabra o mira todas.",
+      "accion": "Ver todas las apps"
+    },
+    "filtros": "Categorías",
+    "todas": "Todas",
+    "buscar": "Buscar apps",
+    "destacadas": "Apps destacadas",
+    "anterior": "App anterior",
+    "siguiente": "App siguiente",
+    "ver": "Ver la app",
+    "listado": "Todas las apps",
+    "resultados": "Resultados",
+    "unaApp": "1 app",
+    "variasApps": "{n} apps",
+    "sinFicha": "La ficha de {nombre} todavía no está hecha."
   },
   "biblioteca": {
     "titulo": "Biblioteca",
