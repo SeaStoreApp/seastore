@@ -197,7 +197,7 @@ Para otras fases:
 ## Imágenes (fase 2)
 
 - **Dónde está cada cosa:** los definitivos, en `herramientas/dibujos/apps/<app>/`; los bocetos, en `bocetos.mjs`; la lista de todos, en `lista.mjs`.
-- **Aprobadas:** están en `herramientas/dibujos/aprobadas.json`. `npm run dibujos` no las sobrescribe, y `npm run comprobar` falla si su dibujo cambia. Para cambiar una a propósito, se quita de la lista hasta que se apruebe la nueva.
+- **Aprobadas:** están en `herramientas/dibujos/aprobadas.json`. `npm run dibujos` no las sobrescribe ni las vuelve a crear si faltan: avisa y termina con error. Además, `npm run comprobar` falla si su dibujo cambia. Para cambiar una a propósito, se quita de la lista hasta que se apruebe la nueva.
 - **Comprobado** cambiando la boya y el tamaño de un icono: las dos cosas saltan.
 - **La prueba dura para una portada es la ventana más pequeña (960×600):** el texto llega hasta la columna 257 y los puntos de debajo, hasta la 209.
 - **`anim-burbujas` (fases 4 y 6):** en bucle, unos 120 ms por fotograma, con el texto «Esperando a la Microsoft Store». SeaStore no sabe cuánto falta ni si se ha cancelado: la espera debe tener final.
@@ -206,6 +206,8 @@ Para otras fases:
 - **Portadas de Planner SEA y Scratchy SEA:** no salen todavía en la app, porque la Tienda solo destaca apps publicadas. Se probaron en ese hueco cambiando la imagen solo para la captura. Al publicarlas hay que volver a mirarlas con su texto.
 - **Cierre:** al cambiar cada uno de los 12 dibujos, solo salta el suyo. Tras simplificar el código, las 77 imágenes salen idénticas.
 - **Sin usar:** en `bocetos.mjs`, los bocetos de Scratchy SEA, Asistente SEA, REBT Suite y Planner SEA. Borrarlos necesita permiso.
+- **Pasan de la columna 440, aprobadas así:** la cola de la ballena de Canalizaciones y el borde del ojo de buey de la Calculadora. En la ventana más pequeña se cortan, pero se siguen entendiendo.
+- **`menu-ajustes.png`** no se ha dibujado: está reservado en SPEC hasta que haya una sección de Ajustes.
 - **Siguen provisionales:** las capturas de la Calculadora y de Canalizaciones, hasta que existan, y todo lo de la App de ejemplo, que se quita antes de publicar.
 
 ## Icono de Windows

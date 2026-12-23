@@ -28,12 +28,12 @@ export function iguales(a, b) {
   return texto(a) === texto(b)
 }
 
-/** Escribe el archivo si ha cambiado, salvo que esté aprobado. */
+/** Escribe el archivo si ha cambiado, salvo que esté aprobado. Uno aprobado que falte tampoco se vuelve a crear: podría no ser el mismo. */
 export function guardar(ruta, contenido, aprobada) {
   if (existsSync(ruta)) {
     if (iguales(readFileSync(ruta), contenido)) return 'igual'
     if (aprobada) return 'protegida'
-  }
+  } else if (aprobada) return 'falta'
   mkdirSync(dirname(ruta), { recursive: true })
   writeFileSync(ruta, contenido)
   return 'guardada'

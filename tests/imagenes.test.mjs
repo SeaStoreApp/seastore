@@ -1,6 +1,6 @@
 // Es .mjs porque prueba el código de los dibujos, que no lleva tipos.
 import { Buffer } from 'node:buffer'
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { deflateSync, inflateSync } from 'node:zlib'
@@ -10,7 +10,7 @@ import { guardar, iguales } from '../herramientas/dibujos/guardar.mjs'
 import { leerPng, Lienzo } from '../herramientas/dibujos/lienzo.mjs'
 import { ARCHIVOS } from '../herramientas/dibujos/lista.mjs'
 
-const APPS = 'src/renderer/public/apps'
+const CARPETAS = ['src/renderer/componentes/imagenes', 'src/renderer/animacion/imagenes', 'src/renderer/funciones/tienda/imagenes', 'src/renderer/public/apps']
 
 // Medidas del apartado 7 de docs/SPEC.md. El ancho de las animaciones es el de todos sus fotogramas.
 const MEDIDAS = [
@@ -18,6 +18,7 @@ const MEDIDAS = [
   [/^portada\.png$/, 480, 270],
   [/^captura-\d+\.png$/, 1280, 720],
   [/^logo-32\.png$/, 32, 32],
+  [/^tienda-fondo\.png$/, 480, 270],
   [/^menu-(?!fondo|algas|suelo)\w+\.png$/, 16, 16],
   [/^anim-carga\.png$/, 32 * 8, 32],
   [/^anim-(burbujas|cofre)\.png$/, 32 * 6, 32]
@@ -39,9 +40,15 @@ it.each(pngs)('%s tiene su tamaño y es pixel art', (ruta) => {
   if (nombre === 'portada.png') expect(colores.has(0)).toBe(false)
 })
 
-it('en la carpeta de las apps no sobra ninguna imagen ni hay nombres equivocados', () => {
-  const hay = readdirSync(APPS, { recursive: true }).map((ruta) => ruta.replaceAll('\\', '/')).filter((ruta) => ruta.includes('.'))
-  const dibujadas = pngs.filter((ruta) => ruta.startsWith(APPS)).map((ruta) => ruta.slice(APPS.length + 1))
+it('el icono de Windows lleva todos sus tamaños', () => {
+  const ico = readFileSync('recursos/icono.ico')
+  const lados = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + 16 * i] || 256) // el 0 significa 256
+  expect(lados).toEqual([16, 24, 32, 48, 256])
+})
+
+it.each(CARPETAS)('en %s no sobra ninguna imagen ni hay nombres equivocados', (carpeta) => {
+  const hay = readdirSync(carpeta, { recursive: true }).map((ruta) => `${carpeta}/${ruta.replaceAll('\\', '/')}`).filter((ruta) => ruta.includes('.'))
+  const dibujadas = Object.keys(ARCHIVOS).filter((ruta) => ruta.startsWith(`${carpeta}/`))
   expect(hay.sort()).toEqual(dibujadas.sort())
 })
 
@@ -68,12 +75,14 @@ it('cambiar la compresión o los saltos de línea no cuenta como otro dibujo, y 
   expect(iguales(icono, cambiado)).toBe(false)
 })
 
-it('una imagen aprobada no se sobrescribe, y las demás sí', () => {
+it('una imagen aprobada no se sobrescribe ni se vuelve a crear, y las demás sí', () => {
   const carpeta = mkdtempSync(join(tmpdir(), 'dibujos-'))
   try {
     const ruta = join(carpeta, 'nueva', 'prueba.png')
     const [una, otra] = ['#000000', '#ffffff'].map((color) => new Lienzo(2, 2, color).png())
-    expect(guardar(ruta, una, true)).toBe('guardada')
+    expect(guardar(ruta, una, true)).toBe('falta')
+    expect(existsSync(ruta)).toBe(false)
+    expect(guardar(ruta, una, false)).toBe('guardada')
     expect(guardar(ruta, una, true)).toBe('igual')
     expect(guardar(ruta, otra, true)).toBe('protegida')
     expect(readFileSync(ruta).equals(una)).toBe(true)
