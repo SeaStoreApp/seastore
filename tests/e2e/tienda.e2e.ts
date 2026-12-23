@@ -8,6 +8,8 @@ test.beforeAll(async ({}, info) => {
   app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
   app.on('window', (ventana) => ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text())))
   pagina = await app.firstWindow()
+  // El ratón de verdad pasa de largo: si cruzara la ventana, la app destacada volvería a girar a mitad de una prueba.
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setIgnoreMouseEvents(true))
   // Reloj de mentira: las esperas de la app destacada se adelantan en vez de esperarlas.
   await pagina.clock.install()
 })
