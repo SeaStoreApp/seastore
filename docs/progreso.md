@@ -87,6 +87,7 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Datos:** son inventados y están en `src/main/catalogo/datos.ts`. Llegan a la interfaz por el IPC, así que en la fase 4 solo cambia su origen. Los resúmenes de las apps son un borrador por revisar.
 - **Ver cada estado:** `npm run estado vacio`, `cargando`, `sin-conexion` o `error`. No funciona en la app empaquetada.
 - **Destacada:** cambia cada 9 segundos (`ESPERA`, en `Destacadas.tsx`). Con las animaciones reducidas no cambia sola.
+- **Transición de la destacada, a prueba** en la rama `parte-4-transicion`: ola, burbujas y sencilla, con un selector en la franja de arriba. Al elegir una se borran las otras dos (`transiciones/`, sus imágenes y sus dibujos en `transiciones.mjs`), el selector, sus textos y sus pruebas.
 - **Provisional:** al abrir una app sale el aviso «La ficha de… todavía no está hecha». Se quita en la parte 5, en `Listado.tsx`.
 - **Imágenes de las apps:** son bocetos rotulados que dibuja `npm run dibujos`, en `src/renderer/public/apps/`. Tienen el nombre y el tamaño finales. Quien las sustituya en la fase 2 tiene que quitarlas antes de `generar.mjs`, o las pisaría.
 - **Portadas:** la Tienda las recorta por arriba y por abajo. Lo importante tiene que caber en las 140 filas centrales y a la derecha.
