@@ -53,5 +53,9 @@
   "recursos/icono.ico",
   "src/renderer/animacion/imagenes/plano.json",
   "src/renderer/public/apps/calculadora-electrica/icono.png",
-  "src/renderer/public/apps/calculadora-electrica/portada.png"
+  "src/renderer/public/apps/calculadora-electrica/portada.png",
+  "src/renderer/public/apps/canalizaciones/icono.png",
+  "src/renderer/public/apps/canalizaciones/portada.png",
+  "src/renderer/public/apps/rebt-suite/icono.png",
+  "src/renderer/public/apps/rebt-suite/portada.png"
 ]
