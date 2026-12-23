@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
 
+/** Las burbujas suben en 23 fotogramas, a 30 por segundo: menos de un segundo en total. */
+const FOTOGRAMAS = 23
+const DURA_FOTOGRAMA = 1000 / 30
+
 interface Paso {
   actual: number
-  /** La que se ve todavía donde el efecto no ha llegado. */
+  /** La que se ve todavía por encima de las burbujas. */
   anterior?: number
   /** Cero cuando no hay ningún cambio en marcha. */
   fotograma: number
 }
 
-/** Qué app destacada toca y en qué fotograma va el cambio. El efecto son `fotogramas`, de `dura` ms. */
-export function usarRelevo(total: number, { fotogramas, dura }: { fotogramas: number; dura: number }) {
+/** Qué app destacada toca y cuánto han subido las burbujas: `avance` va de 0, que es sin efecto, a 1. */
+export function usarRelevo(total: number) {
   const [paso, setPaso] = useState<Paso>({ actual: 0, fotograma: 0 })
   const enMarcha = paso.fotograma > 0
 
@@ -27,13 +31,13 @@ export function usarRelevo(total: number, { fotogramas, dura }: { fotogramas: nu
     if (!enMarcha) return
     const inicio = performance.now()
     let aviso = requestAnimationFrame(function avanzar(ahora) {
-      const fotograma = 1 + Math.max(0, Math.floor((ahora - inicio) / dura))
-      if (fotograma > fotogramas) return setPaso(({ actual }) => ({ actual, fotograma: 0 }))
+      const fotograma = 1 + Math.max(0, Math.floor((ahora - inicio) / DURA_FOTOGRAMA))
+      if (fotograma > FOTOGRAMAS) return setPaso(({ actual }) => ({ actual, fotograma: 0 }))
       setPaso((antes) => (antes.fotograma === fotograma ? antes : { ...antes, fotograma }))
       aviso = requestAnimationFrame(avanzar)
     })
     return () => cancelAnimationFrame(aviso)
-  }, [enMarcha, fotogramas, dura])
+  }, [enMarcha])
 
-  return { ...paso, enMarcha, irA }
+  return { actual: paso.actual, anterior: paso.anterior, avance: paso.fotograma / (FOTOGRAMAS + 1), irA }
 }

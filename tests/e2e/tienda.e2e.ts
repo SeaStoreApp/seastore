@@ -96,29 +96,23 @@ test('con las animaciones reducidas en Windows no cambia sola, pero sí a mano',
   await pagina.emulateMedia({ reducedMotion: null })
 })
 
-for (const nombre of ['A. Ola', 'B. Burbujas', 'C. Sencilla']) {
-  test(`transición ${nombre}: dura menos de un segundo, atiende a varias pulsaciones y el marco no se mueve`, async () => {
-    const enMarcha = () => destacadas().locator('article').evaluateAll((apps) => apps.filter((app) => app.checkVisibility({ visibilityProperty: true })).length)
-    const marco = () => destacadas().boundingBox()
-    const quieto = await marco()
+test('las burbujas tardan menos de un segundo, atienden a varias pulsaciones y no mueven el marco', async () => {
+  const aLaVista = () => destacadas().locator('article').evaluateAll((apps) => apps.filter((app) => app.checkVisibility({ visibilityProperty: true })).length)
+  const marco = () => destacadas().boundingBox()
+  const quieto = await marco()
 
-    await pagina.getByRole('group', { name: 'Transición de prueba' }).getByRole('button', { name: nombre }).click()
-    await expect(destacada()).toHaveText('Canalizaciones')
-    expect(await enMarcha()).toBe(2)
+  // Cinco pulsaciones seguidas sin esperar a que acabe: ni se pierde ninguna ni vuelve a empezar.
+  for (const app of ['Canalizaciones', 'Asistente SEA', 'REBT Suite', 'Calculadora eléctrica', 'Canalizaciones']) {
+    await boton('App siguiente').click()
+    await expect(destacada()).toHaveText(app)
     expect(await marco()).toEqual(quieto)
-
-    // Cuatro pulsaciones seguidas sin esperar a que acabe: ni se pierde ninguna ni vuelve a empezar.
-    for (const app of ['Asistente SEA', 'REBT Suite', 'Calculadora eléctrica', 'Canalizaciones']) {
-      await boton('App siguiente').click()
-      await expect(destacada()).toHaveText(app)
-      expect(await marco()).toEqual(quieto)
-    }
-    await pagina.clock.runFor(1000)
-    expect(await enMarcha()).toBe(1)
-    await expect(destacada()).toHaveText('Canalizaciones')
-    expect(await marco()).toEqual(quieto)
-  })
-}
+    if (app === 'Asistente SEA') expect(await aLaVista()).toBe(2)
+  }
+  await pagina.clock.runFor(1000)
+  expect(await aLaVista()).toBe(1)
+  await expect(destacada()).toHaveText('Canalizaciones')
+  expect(await marco()).toEqual(quieto)
+})
 
 test('con las animaciones reducidas cambia sin efecto', async () => {
   await pagina.emulateMedia({ reducedMotion: 'reduce' })

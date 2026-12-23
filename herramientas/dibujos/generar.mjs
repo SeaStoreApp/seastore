@@ -2,11 +2,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import * as apps from './apps.mjs'
+import * as burbujas from './burbujas.mjs'
 import * as escenas from './escenas.mjs'
 import { ico } from './icono.mjs'
 import * as menu from './menu.mjs'
 import * as tienda from './tienda.mjs'
-import * as transiciones from './transiciones.mjs'
 
 const interfaz = resolve(import.meta.dirname, '../../src/renderer')
 
@@ -65,10 +65,9 @@ const funcionTienda = {
   'estado-sin-conexion': tienda.estadoSinConexion,
   'estado-error': tienda.estadoError,
   'estado-sin-resultados': tienda.estadoSinResultados,
-  'transicion-ola': transiciones.transicionOla,
-  'transicion-burbujas': transiciones.transicionBurbujas,
-  'transicion-burbujas-arriba': transiciones.transicionBurbujasArriba,
-  'transicion-burbujas-abajo': transiciones.transicionBurbujasAbajo
+  'transicion-burbujas': burbujas.transicionBurbujas,
+  'transicion-burbujas-arriba': burbujas.transicionBurbujasArriba,
+  'transicion-burbujas-abajo': burbujas.transicionBurbujasAbajo
 }
 
 /** Iconos y portadas de las apps, en la ruta que les da el catálogo. */

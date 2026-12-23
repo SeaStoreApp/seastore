@@ -6,7 +6,6 @@
 /* Donde empieza el texto, a la derecha de la flecha. Los puntos van debajo, en la misma línea. */
 .dentro {
   --sangria: calc(var(--pixel) * 46);
-  --ancho-texto: calc(var(--pixel) * 200);
 }
 
 /* Las apps van una encima de otra y ocupan hasta el canto interior del marco. */
@@ -22,7 +21,6 @@
   align-items: center;
   overflow: hidden;
   background: var(--agua-1);
-  isolation: isolate;
   visibility: hidden;
 }
 
@@ -35,13 +33,40 @@
   z-index: 1;
 }
 
-/* Lo que pasa por delante al cambiar de app. Las flechas y los puntos quedan encima. */
-.capa {
+/* Las burbujas que pasan por delante al cambiar de app. Las flechas y los puntos quedan encima. */
+.burbujas {
   position: absolute;
   inset: calc(var(--pixel) * -1);
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
+}
+
+/* La masa es más alta que la ventanilla: la tapa entera un instante. */
+.burbujas::before,
+.nueva {
+  --alto: round(up, 100% + var(--pixel-escena) * 108, var(--pixel-escena));
+  --y: round(down, 100% - (100% + var(--alto)) * var(--avance), var(--pixel-escena));
+}
+
+/* Sus dos bordes se montan sobre ella. */
+.burbujas::before {
+  position: absolute;
+  top: var(--y);
+  width: 100%;
+  height: var(--alto);
+  padding: calc(var(--pixel-escena) * 44) 0 calc(var(--pixel-escena) * 48);
+  background:
+    url('./imagenes/transicion-burbujas-arriba.png') 0 0 / calc(var(--pixel-escena) * 256) repeat-x border-box,
+    url('./imagenes/transicion-burbujas-abajo.png') 0 100% / calc(var(--pixel-escena) * 256) repeat-x border-box,
+    url('./imagenes/transicion-burbujas.png') 0 0 / calc(var(--pixel-escena) * 256) content-box;
+  image-rendering: pixelated;
+  content: '';
+}
+
+/* La app nueva empieza en una línea que siempre queda detrás de la masa: los dos textos nunca se mezclan. */
+.nueva {
+  clip-path: inset(calc(var(--y) + var(--alto) / 2) 0 0 0);
 }
 
 /* La portada se amplía como las escenas. Si no cabe entera se recorta por arriba y por abajo, y si sobra
@@ -61,11 +86,10 @@
 
 .texto {
   position: relative;
-  z-index: 2;
   display: grid;
   justify-items: start;
   gap: calc(var(--pixel) * 5);
-  width: var(--ancho-texto);
+  width: calc(var(--pixel) * 200);
   margin: 0 0 calc(var(--pixel) * 10) var(--sangria);
 }
 
@@ -147,9 +171,12 @@
     font: var(--letra-pagina);
   }
 
+  .texto {
+    width: calc(var(--pixel) * 230);
+  }
+
   .dentro {
     --sangria: calc(var(--pixel) * 64);
-    --ancho-texto: calc(var(--pixel) * 230);
   }
 }
 
@@ -158,7 +185,6 @@
 @container (width < 58rem) {
   .dentro {
     --sangria: calc(var(--pixel) * 14);
-    --ancho-texto: calc(var(--pixel) * 148);
   }
 
   .apps {
@@ -170,6 +196,7 @@
   }
 
   .texto {
+    width: calc(var(--pixel) * 148);
     margin-bottom: calc(var(--pixel) * 32);
   }
 

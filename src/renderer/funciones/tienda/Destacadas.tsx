@@ -3,7 +3,6 @@ import type { App } from '../../../compartido'
 import { Boton, DatosApp, Marco } from '../../componentes'
 import { textos } from '../../textos'
 import estilos from './Destacadas.module.css'
-import { EFECTOS, Selector, type Efecto } from './transiciones'
 import { usarRelevo } from './usarRelevo'
 
 /** Tiempo que se queda cada app antes de dar paso a la siguiente. */
@@ -18,9 +17,7 @@ interface Props {
 export function Destacadas({ apps, alAbrir }: Props) {
   const publicadas = apps.filter(({ estado }) => estado === 'publicada')
   const total = publicadas.length
-  const [efecto, setEfecto] = useState<Efecto>('ola')
-  const { capa, nueva, vieja } = EFECTOS[efecto]
-  const { actual, anterior = actual, fotograma, enMarcha, irA } = usarRelevo(total, EFECTOS[efecto])
+  const { actual, anterior = actual, avance, irA } = usarRelevo(total)
   const [raton, setRaton] = useState(false)
   const [teclado, setTeclado] = useState(false)
   const parada = raton || teclado
@@ -43,12 +40,6 @@ export function Destacadas({ apps, alAbrir }: Props) {
   // Un clic también deja el foco puesto, pero no la para: solo cuenta quien se mueve con el teclado.
   const alEnfocar = ({ target }: FocusEvent) => setTeclado(target.matches(':focus-visible'))
 
-  // Al elegir una transición se enseña en el momento.
-  const probar = (elegido: Efecto) => {
-    setEfecto(elegido)
-    irA(actual + 1)
-  }
-
   return (
     <section
       className={estilos.destacadas}
@@ -61,15 +52,15 @@ export function Destacadas({ apps, alAbrir }: Props) {
     >
       <Marco>
         <div className={estilos.dentro}>
-          <div className={estilos.apps} aria-live={parada ? 'polite' : 'off'} style={{ '--fotograma': fotograma } as CSSProperties}>
+          <div className={estilos.apps} aria-live={parada ? 'polite' : 'off'} style={{ '--avance': avance } as CSSProperties}>
             {publicadas.map((app, i) => (
               <article
                 key={app.id}
                 className={`${estilos.app} ${
                   i === actual
-                    ? `${estilos.actual} ${anterior === actual ? '' : nueva}`
+                    ? `${estilos.actual} ${anterior === actual ? '' : estilos.nueva}`
                     : i === anterior
-                      ? `${estilos.anterior} ${vieja}`
+                      ? estilos.anterior
                       : ''
                 }`}
                 inert={i !== actual}
@@ -83,9 +74,8 @@ export function Destacadas({ apps, alAbrir }: Props) {
                 </div>
               </article>
             ))}
-            {enMarcha && capa && <div className={`${estilos.capa} ${capa}`} />}
+            {avance > 0 && <div className={estilos.burbujas} />}
           </div>
-          {total > 1 && <Selector elegido={efecto} alElegir={probar} />}
           {total > 1 && (
             <div className={estilos.controles}>
               <div className={estilos.izquierda}>
