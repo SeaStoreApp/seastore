@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import * as apps from './apps.mjs'
 import * as escenas from './escenas.mjs'
+import { ico } from './icono.mjs'
 import * as menu from './menu.mjs'
 import * as tienda from './tienda.mjs'
 import * as transiciones from './transiciones.mjs'
@@ -93,5 +94,8 @@ for (const [carpeta, imagenes] of Object.entries(carpetas)) {
   }
   console.log(`${Object.keys(imagenes).length} imágenes en src/renderer/${carpeta}/`)
 }
+
+writeFileSync(resolve(import.meta.dirname, '../../recursos/icono.ico'), ico())
+console.log('El icono de Windows en recursos/icono.ico')
 
 writeFileSync(resolve(interfaz, 'animacion/imagenes/plano.json'), JSON.stringify(escenas.plano()) + '\n')

@@ -94,6 +94,27 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Cortes por tamaño:** los `@container` nuevos van en `rem`, que son ocho píxeles del dibujo. En píxeles fijos se descolocaban con Windows al 125 %.
 - **Falta comprobar:** la app con un lector de pantalla, y el consumo del fondo con las tarjetas delante.
 
+## Icono de Windows
+
+Está dibujado a mano en `herramientas/dibujos/icono.mjs`, a 16, 24, 32 y 48. El de 256 es el de 32 ampliado ocho veces. Aprobado el 2026-12-23. `npm run dibujos` los junta en `recursos/icono.ico`, que es el que carga la ventana.
+
+Windows lo usa en la ventana, la barra de tareas y Alt+Tab, también con `npm run dev`. Al preparar el paquete habrá que incluir la carpeta `recursos/` y poner el mismo archivo como icono del programa. Si en la fase 2 cambia el logo, hay que redibujarlo.
+
+Lo que pedirá la Microsoft Store al preparar el paquete (MSIX), según Microsoft a 2026-12-23. Los tamaños están en píxeles:
+
+| Imagen | Tamaños | ¿Hace falta? |
+|---|---|---|
+| Icono de la app, `AppList.targetsize-N` | 16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96 y 256 | Sí, y cada uno en tres archivos: normal, `_altform-unplated` (tema oscuro) y `_altform-lightunplated` (tema claro), aunque el dibujo sea el mismo. Sin ellos, Windows lo encoge y le pone una placa detrás |
+| `Square44x44Logo` | 44, 88 y 176 (escalas 100, 200 y 400 %). También 55 y 66 (125 y 150 %) | Los tres primeros, como mínimo |
+| `StoreLogo` | 50, 63, 75, 100 y 200 | Sí |
+| `Square150x150Logo` | 150, 188, 225, 300 y 600 | Al menos el de 150. Se recomiendan también 300 y 600 |
+| Icono de la ficha en la Store | 300 | Muy recomendado. Si falta, usa el del paquete. PNG |
+
+- El arte de caja y el póster son solo para juegos. Habrá que mirarlo en la fase 8, con Scratchy SEA.
+- **Cómo sacarlos del mismo dibujo:** ampliar solo por números enteros (por ejemplo, 48, 72, 96 y 256 salen de 16, 24, 32 o 48) y, en los tamaños que no son múltiplos, centrar el dibujo que mejor quepa sobre el fondo azul marino. Nunca con suavizado.
+
+Fuentes: [iconos de apps de Windows](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction), [imágenes de la ficha de la Store](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/screenshots-and-images).
+
 ## Pendiente de decidir
 
 - **Antes de la fase 3:** dónde guarda cada app sus datos. Al desinstalar una app de la Store, Windows puede borrar los que guarda en su carpeta privada, y la especificación pide no borrarlos sin preguntar.
