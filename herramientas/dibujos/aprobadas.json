@@ -51,5 +51,7 @@
   "src/renderer/funciones/tienda/imagenes/transicion-burbujas-arriba.png",
   "src/renderer/funciones/tienda/imagenes/transicion-burbujas-abajo.png",
   "recursos/icono.ico",
-  "src/renderer/animacion/imagenes/plano.json"
+  "src/renderer/animacion/imagenes/plano.json",
+  "src/renderer/public/apps/calculadora-electrica/icono.png",
+  "src/renderer/public/apps/calculadora-electrica/portada.png"
 ]
