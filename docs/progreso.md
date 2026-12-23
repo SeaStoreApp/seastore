@@ -132,6 +132,7 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Repositorio:** [SeaStoreApp/seastore](https://github.com/SeaStoreApp/seastore), público. Solo se suben `main` y la rama de cada tarea.
 - **Comprobaciones:** `.github/workflows/comprobar.yml` pasa en un Windows limpio lo mismo que `npm run e2e`. Tarda unos dos minutos.
 - **Para cambiar `main`:** rama, propuesta (pull request), «Comprobaciones» en verde y unirla a mano. Ya no se puede subir nada directamente, tampoco siendo administrador.
+- **Al unir desde la web,** GitHub firma con el nombre y el correo del perfil, no con los del proyecto. El perfil tiene que llevar solo el nombre público y el correo oculto.
 - **La regla** se llama «Proteger main» y está en Settings → Rules → Rulesets. Pide que la rama esté al día con `main`, así que a veces hay que pulsar «Update branch» antes de unir.
 - **Probado** con un cambio roto a propósito: el botón de unir quedó desactivado. Se cerró sin unir y se borró su rama.
 - **El Windows de GitHub** trae las animaciones apagadas, una pantalla de 1024 de ancho y ninguna Microsoft Store. Las pruebas no deben dar por hecho lo contrario.
