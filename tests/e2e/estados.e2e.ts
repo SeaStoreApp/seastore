@@ -1,11 +1,11 @@
-import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { abrirApp } from './abrir'
 
 let app: ElectronApplication
 let pagina: Page
 
 test.beforeAll(async ({}, info) => {
-  app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
-  pagina = await app.firstWindow()
+  ;({ app, pagina } = await abrirApp(info))
   await pagina.waitForLoadState()
 })
 
@@ -14,12 +14,7 @@ test.afterAll(async () => {
 })
 
 /** Lo mismo que `npm run estado`, sin volver a abrir la app. */
-async function forzar(estado: string): Promise<void> {
-  await app.evaluate(({ app }, valor) => {
-    void app
-    process.env['SEASTORE_ESTADO'] = valor
-  }, estado)
-}
+const forzar = (estado: string) => app.evaluate((_electron, valor) => void (process.env['SEASTORE_ESTADO'] = valor), estado)
 
 async function abrirEn(estado: string): Promise<void> {
   await forzar(estado)

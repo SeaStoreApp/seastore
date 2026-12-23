@@ -1,16 +1,12 @@
-import { _electron, expect, test, type ElectronApplication, type Locator, type Page } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Locator, type Page } from '@playwright/test'
+import { abrirApp } from './abrir'
 
 let app: ElectronApplication
 let pagina: Page
-const fallos: string[] = []
+let fallos: string[]
 
 test.beforeAll(async ({}, info) => {
-  app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
-  app.on('window', (ventana) => {
-    ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text()))
-    ventana.on('pageerror', (error) => fallos.push(String(error)))
-  })
-  pagina = await app.firstWindow()
+  ;({ app, pagina, fallos } = await abrirApp(info))
   // En las pruebas no se abre la Microsoft Store de verdad: solo se apunta qué se le ha pedido a Windows.
   await app.evaluate(({ app, BrowserWindow, shell }) => {
     BrowserWindow.getAllWindows()[0]!.setIgnoreMouseEvents(true)

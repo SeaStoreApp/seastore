@@ -77,7 +77,8 @@ it.each(CAMPANAS)('la cuerda llega entera de la boya a la campana (fila %d)', (c
     const { arriba, columnas } = cuerda
     expect([arriba, columnas[0]]).toEqual([12 + altura, 22 + lado])
     expect([arriba + columnas.length - 1, columnas.at(-1)]).toEqual([campana, 22])
-    for (let i = 1; i < columnas.length; i++) expect(Math.abs(columnas[i]! - columnas[i - 1]!)).toBeLessThanOrEqual(1)
+    // Un solo `expect` por fotograma: uno por píxel son cientos de miles y la prueba roza su tiempo máximo.
+    expect(Math.max(...columnas.slice(1).map((x, i) => Math.abs(x - columnas[i]!)))).toBeLessThanOrEqual(1)
     const recta = (i: number) => 22 + lado * (1 - i / (columnas.length - 1))
     const comba = Math.max(...columnas.map((x, i) => Math.abs(x - recta(i))))
     combada ||= comba >= 3

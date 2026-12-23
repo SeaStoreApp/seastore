@@ -1,14 +1,13 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { abrirApp } from './abrir'
 
 let app: ElectronApplication
 let pagina: Page
 
 test.beforeAll(async ({}, info) => {
-  // Carpeta de datos propia: las pruebas nunca tocan los datos reales de SeaStore.
-  app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
-  pagina = await app.firstWindow()
+  ;({ app, pagina } = await abrirApp(info))
   await pagina.waitForLoadState()
 })
 

@@ -1,20 +1,13 @@
-import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
+import { abrirApp } from './abrir'
 
 let app: ElectronApplication
 let pagina: Page
-const fallos: string[] = []
+let fallos: string[]
 
 test.beforeAll(async ({}, info) => {
   // Con la Biblioteca y Descargas vacías se ven sus escenas enteras, con el pulpo y la grúa.
-  app = await _electron.launch({
-    args: ['.', `--user-data-dir=${info.outputPath('datos')}`],
-    env: { ...process.env, SEASTORE_ESTADO: 'biblioteca-0' }
-  })
-  app.on('window', (ventana) => {
-    ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text()))
-    ventana.on('pageerror', (error) => fallos.push(String(error)))
-  })
-  pagina = await app.firstWindow()
+  ;({ app, pagina, fallos } = await abrirApp(info, { SEASTORE_ESTADO: 'biblioteca-0' }))
   await pagina.waitForLoadState()
 })
 
