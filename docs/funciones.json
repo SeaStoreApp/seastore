@@ -25,7 +25,7 @@
     "fase": 1,
     "descripcion": "Claude no puede dar un turno por terminado si falla npm run comprobar",
     "comoSeComprueba": "Intentar terminar un turno con un fallo provocado y ver que se bloquea",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "permiso-preguntar",
