@@ -17,7 +17,7 @@ export interface App {
   /** Rutas de sus imágenes: el icono es de 64×64 y la portada, de 480×270. */
   icono: string
   portada: string
-  /** Para quién es, en una frase. Lo necesita la ficha; el apartado 4 todavía no lo recoge. */
+  /** Para quién es, en una frase. */
   paraQuien: string
   descripcion: string
   necesitaInternet: boolean

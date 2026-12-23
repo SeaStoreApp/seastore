@@ -149,6 +149,7 @@ Es un `catalogo.json` publicado en GitHub Pages. Cada app se define solo con dat
       "estado": "publicada",
       "categoria": "electricidad",
       "resumen": "...",
+      "paraQuien": "...",
       "descripcion": "...",
       "color": "#FACC15",
       "icono": "apps/calculadora-electrica/icono.png",
@@ -176,6 +177,7 @@ Es un `catalogo.json` publicado en GitHub Pages. Cada app se define solo con dat
 
 - `tipo`: `store` o `web`. Las `web` llevan `url` en lugar del bloque `store`.
 - `estado`: `publicada` o `proximamente`. Las próximas muestran la ficha sin botón de acción.
+- `paraQuien`: para quién es la app, en una frase. Se ve en la cabecera de su ficha.
 - `calculosComprobados`: opcional, solo para apps de cálculo. Las `web` indican también su `version`, para poder compararla.
 - `store`: identificador de la app en la Microsoft Store, protocolo con el que SeaStore sabe si está instalada y la abre, y versión.
 - Valida el catálogo al leerlo. Si una app tiene datos incorrectos, se omite esa y el resto sigue funcionando.

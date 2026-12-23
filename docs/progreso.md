@@ -39,7 +39,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | La Tienda usa el mar ya aprobado, sin las tres capas de fondo de la especificación | Se pidió no tocar el fondo. Detrás de las tarjetas va sin el puesto y atenuado, para que no compita con ellas |
 | 2026-12-23 | La destacada rota entre todas las apps publicadas | El catálogo de la especificación no tiene ningún campo para elegir destacadas |
 | 2026-12-23 | Buscar mira siempre en todas las categorías | Buscando dentro de una, una app de otra parecería no existir |
-| 2026-12-23 | El catálogo tiene un campo nuevo, `paraQuien` | Se pidió que la ficha diga enseguida para quién es la app. El apartado 4 de la especificación no lo recoge: falta decidir si se añade |
+| 2026-12-23 | El catálogo tiene un campo nuevo, `paraQuien` | Se pidió que la ficha diga enseguida para quién es la app. Añadido al apartado 4 de la especificación con el visto bueno de quien lleva el proyecto |
 | 2026-12-23 | La Tienda se esconde en vez de cerrarse al abrir una ficha | Así conserva la posición, la búsqueda y la categoría. También al volver de la Biblioteca o de Descargas |
 | 2026-12-23 | El botón de la ficha va arriba, en la línea del título, que no se desplaza | Está siempre a la vista y no tapa el contenido |
 | 2026-12-23 | Código público en una organización gratuita de GitHub | El plan gratuito solo permite proteger `main` y usar Pages en repositorios públicos |
