@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0, 1, 2 y 3 terminadas. La 4, la Tienda, está hecha en la rama `parte-4-tienda` y espera el visto bueno.
+**Fase 1:** partes 0, 1, 2, 3 y 4 terminadas. La siguiente es la 5, la ficha de app y el sello.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -14,7 +14,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 1 | Una ventana que se abre | Terminada |
 | 2 | Protecciones automáticas | Terminada |
 | 3 | Estilo y menú | Terminada |
-| 4 | Tienda | Hecha, por aprobar |
+| 4 | Tienda | Terminada |
 | 5 | Ficha de app y sello | Pendiente |
 | 6 | Biblioteca y Descargas | Pendiente |
 | 7 | GitHub | Pendiente |
