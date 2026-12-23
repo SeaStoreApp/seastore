@@ -5,6 +5,7 @@ import * as apps from './apps.mjs'
 import * as escenas from './escenas.mjs'
 import * as menu from './menu.mjs'
 import * as tienda from './tienda.mjs'
+import * as transiciones from './transiciones.mjs'
 
 const interfaz = resolve(import.meta.dirname, '../../src/renderer')
 
@@ -59,11 +60,14 @@ const funcionTienda = {
   flecha: tienda.flecha,
   onda: tienda.onda,
   fundido: tienda.fundido,
-  ...Object.fromEntries(tienda.tramas.map((dibujar, i) => [`trama-${i + 1}`, dibujar])),
   'anim-carga': tienda.animCarga,
   'estado-sin-conexion': tienda.estadoSinConexion,
   'estado-error': tienda.estadoError,
-  'estado-sin-resultados': tienda.estadoSinResultados
+  'estado-sin-resultados': tienda.estadoSinResultados,
+  'transicion-ola': transiciones.transicionOla,
+  'transicion-burbujas': transiciones.transicionBurbujas,
+  'transicion-burbujas-arriba': transiciones.transicionBurbujasArriba,
+  'transicion-burbujas-abajo': transiciones.transicionBurbujasAbajo
 }
 
 /** Iconos y portadas de las apps, en la ruta que les da el catálogo. */

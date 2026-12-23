@@ -136,13 +136,6 @@ export const borrar = () => liso(['##....##', '###..###', '.######.', '..####..'
 /** Ola que subraya la categoría elegida. Se repite a lo ancho. */
 export const onda = () => liso(['..####......', '##....##..##', '........##..'])
 
-/** Tramas de menos a más, para que una app destacada se deshaga sobre la anterior píxel a píxel. */
-export const tramas = [0.2, 0.4, 0.6, 0.8].map((densidad) => () => {
-  const l = new Lienzo(4, 4)
-  l.trama(0, 0, 4, 4, C.blanco, () => densidad)
-  return l
-})
-
 /** Borde izquierdo de la portada: se deshace en el panel. Se repite hacia abajo. */
 export function fundido() {
   const l = new Lienzo(64, 4)
