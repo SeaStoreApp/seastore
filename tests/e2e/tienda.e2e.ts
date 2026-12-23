@@ -47,7 +47,7 @@ test('la app destacada se ve entera y antes que las tarjetas', async () => {
 test('la destacada cambia sola, sin prisa, y vuelve a empezar', async () => {
   await pagina.clock.runFor(7000)
   await expect(destacada()).toHaveText('Calculadora eléctrica')
-  for (const nombre of ['Canalizaciones', 'Asistente SEA', 'REBT Suite', 'Calculadora eléctrica']) {
+  for (const nombre of ['Canalizaciones', 'Asistente SEA', 'REBT Suite', 'App de ejemplo', 'Calculadora eléctrica']) {
     await pagina.clock.runFor(nombre === 'Canalizaciones' ? 2500 : 9000)
     await expect(destacada()).toHaveText(nombre)
   }
@@ -73,12 +73,12 @@ test('se detiene al llegar con el teclado y se cambia con las flechas', async ()
   await expect(destacada()).toHaveText('Canalizaciones')
   await pagina.keyboard.press('ArrowLeft')
   await pagina.keyboard.press('ArrowLeft')
-  await expect(destacada()).toHaveText('REBT Suite')
+  await expect(destacada()).toHaveText('App de ejemplo')
 })
 
 test('se pasa a mano con los botones y los puntos, y luego sigue sola', async () => {
   await boton('App anterior').click()
-  await expect(destacada()).toHaveText('REBT Suite')
+  await expect(destacada()).toHaveText('App de ejemplo')
   await boton('App siguiente').click()
   await expect(destacada()).toHaveText('Calculadora eléctrica')
   await boton('Asistente SEA').click()
@@ -104,7 +104,7 @@ test('las burbujas tardan menos de un segundo, atienden a varias pulsaciones y n
   const quieto = await marco()
 
   // Cinco pulsaciones seguidas sin esperar a que acabe: ni se pierde ninguna ni vuelve a empezar.
-  for (const app of ['Canalizaciones', 'Asistente SEA', 'REBT Suite', 'Calculadora eléctrica', 'Canalizaciones']) {
+  for (const app of ['Canalizaciones', 'Asistente SEA', 'REBT Suite', 'App de ejemplo', 'Calculadora eléctrica']) {
     await boton('App siguiente').click()
     await expect(destacada()).toHaveText(app)
     expect(await marco()).toEqual(quieto)
@@ -112,7 +112,7 @@ test('las burbujas tardan menos de un segundo, atienden a varias pulsaciones y n
   }
   await pagina.clock.runFor(1000)
   expect(await aLaVista()).toBe(1)
-  await expect(destacada()).toHaveText('Canalizaciones')
+  await expect(destacada()).toHaveText('Calculadora eléctrica')
   expect(await marco()).toEqual(quieto)
 })
 
@@ -125,7 +125,7 @@ test('con las animaciones reducidas cambia sin efecto', async () => {
 })
 
 test('cada tarjeta dice qué es, su categoría, si es web o de la Store y si aún no ha salido', async () => {
-  await expect(tarjetas()).toHaveCount(6)
+  await expect(tarjetas()).toHaveCount(7)
   const calculadora = tarjetas().filter({ hasText: 'Calculadora eléctrica' })
   await expect(calculadora).toContainText('Calcula intensidades')
   await expect(calculadora).toContainText('Electricidad')
@@ -139,7 +139,7 @@ test('cada tarjeta dice qué es, su categoría, si es web o de la Store y si aú
 
 test('las categorías filtran y dejan de mostrar la destacada', async () => {
   for (const [nombre, apps] of [
-    ['Electricidad', ['Calculadora eléctrica', 'Canalizaciones', 'REBT Suite']],
+    ['Electricidad', ['Calculadora eléctrica', 'Canalizaciones', 'REBT Suite', 'App de ejemplo']],
     ['Estudios', ['Asistente SEA', 'Planner SEA']],
     ['Juegos', ['Scratchy SEA']]
   ] as const) {
@@ -149,7 +149,7 @@ test('las categorías filtran y dejan de mostrar la destacada', async () => {
     await expect(destacadas()).toHaveCount(0)
   }
   await categoria('Todas').click()
-  await expect(nombres()).toHaveCount(6)
+  await expect(nombres()).toHaveCount(7)
   await expect(destacadas()).toBeVisible()
 })
 
@@ -158,7 +158,7 @@ test('el buscador no necesita tildes, mira en todas las categorías y se vacía 
   await buscador().fill('electrica')
   await expect(nombres()).toHaveText(['Calculadora eléctrica'])
   await buscador().press('Escape')
-  await expect(nombres()).toHaveCount(6)
+  await expect(nombres()).toHaveCount(7)
 })
 
 test('si no hay resultados lo dice, y se vuelve a ver todo con el teclado', async () => {
@@ -167,7 +167,7 @@ test('si no hay resultados lo dice, y se vuelve a ver todo con el teclado', asyn
   await pagina.keyboard.press('Tab')
   await expect(pagina.getByRole('button', { name: 'Ver todas las apps' })).toBeFocused()
   await pagina.keyboard.press('Enter')
-  await expect(nombres()).toHaveCount(6)
+  await expect(nombres()).toHaveCount(7)
   await expect(buscador()).toBeFocused()
 })
 
@@ -179,7 +179,7 @@ test('las tarjetas se recorren con el teclado y el foco se ve', async () => {
     await expect(pagina.getByRole('article').filter({ hasText: nombre })).toHaveCSS('outline-style', 'solid')
   }
   await pagina.keyboard.press('Enter')
-  await expect(pagina.getByText('La ficha de Planner SEA todavía no está hecha.')).toBeVisible()
+  await expect(pagina.getByRole('heading', { level: 2, name: 'Planner SEA' })).toBeVisible()
 })
 
 test('todas las imágenes cargan y nada choca con la CSP', async () => {

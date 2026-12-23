@@ -22,7 +22,11 @@ const SECCIONES = ['Tienda', 'Biblioteca', 'Descargas']
 const ir = (nombre: string) => pagina.getByRole('navigation').getByRole('button', { name: nombre }).click()
 
 /** Lo que muestran ahora mismo los lienzos del menú y de la escena. */
-const dibujos = () => pagina.evaluate(() => [...document.querySelectorAll('canvas')].map((lienzo) => lienzo.toDataURL()))
+const dibujos = () =>
+  pagina.evaluate(() =>
+    // La Tienda sigue ahí, escondida, mientras se está en otra sección: no cuenta.
+    [...document.querySelectorAll('canvas')].filter((lienzo) => lienzo.checkVisibility()).map((lienzo) => lienzo.toDataURL())
+  )
 const esperar = (ms: number) => new Promise((listo) => setTimeout(listo, ms))
 
 /** Cuántos dibujos distintos se ven en cada lienzo en varias miradas seguidas. */
@@ -46,6 +50,31 @@ test('el mar del menú y el fondo de cada sección se mueven', async () => {
   expect(fallos).toEqual([])
 })
 
+test('la cabecera de una ficha se mueve, y la Tienda escondida detrás no gasta', async () => {
+  await ir('Tienda')
+  await pagina.getByRole('heading', { level: 4, name: 'Canalizaciones' }).getByRole('button').click()
+  await esperar(1000)
+  // El menú, el mar de detrás y la cabecera.
+  const vivos = await distintos()
+  expect(vivos).toHaveLength(3)
+  for (const cuantos of vivos) expect(cuantos).toBeGreaterThan(3)
+  const escondido = () => pagina.evaluate(() => [...document.querySelectorAll('canvas')].find((lienzo) => !lienzo.checkVisibility())!.toDataURL())
+  const antes = await escondido()
+  await esperar(500)
+  expect(await escondido()).toBe(antes)
+  await ir('Tienda')
+})
+
+test('con las animaciones reducidas en Windows, la cabecera de una ficha se queda quieta', async () => {
+  await pagina.emulateMedia({ reducedMotion: 'reduce' })
+  await ir('Tienda')
+  await pagina.getByRole('heading', { level: 4, name: 'Canalizaciones' }).getByRole('button').click()
+  await esperar(1000)
+  expect(await distintos()).toEqual([1, 1, 1])
+  await pagina.emulateMedia({ reducedMotion: null })
+  await ir('Tienda')
+})
+
 test('los botones del menú no se mueven y se pueden pulsar', async () => {
   const sitios = () =>
     pagina.evaluate(() =>
@@ -65,7 +94,7 @@ test('los botones del menú no se mueven y se pueden pulsar', async () => {
 
 test('cada píxel del dibujo ocupa un número entero de píxeles de la pantalla', async () => {
   const lados = await pagina.evaluate(() =>
-    [...document.querySelectorAll('canvas')].map((lienzo) => {
+    [...document.querySelectorAll('canvas')].filter((lienzo) => lienzo.checkVisibility()).map((lienzo) => {
       const { width, height } = lienzo.getBoundingClientRect()
       return [(width / lienzo.width) * devicePixelRatio, (height / lienzo.height) * devicePixelRatio, getComputedStyle(lienzo).imageRendering]
     })
