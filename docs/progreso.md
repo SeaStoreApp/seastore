@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0, 1 y 2 terminadas. La parte 3 está hecha en la rama `parte-3-estilo`. El estilo está aprobado y falta el visto bueno a la animación para unirla a `main`.
+**Fase 1:** partes 0, 1, 2 y 3 terminadas. La siguiente es la 4, la Tienda.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -13,7 +13,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 0 | Especificación y carpeta | Terminada |
 | 1 | Una ventana que se abre | Terminada |
 | 2 | Protecciones automáticas | Terminada |
-| 3 | Estilo y menú | Estilo aprobado, a falta de aprobar la animación |
+| 3 | Estilo y menú | Terminada |
 | 4 | Tienda | Pendiente |
 | 5 | Ficha de app y sello | Pendiente |
 | 6 | Biblioteca y Descargas | Pendiente |
