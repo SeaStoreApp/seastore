@@ -1,8 +1,10 @@
 // `npm run dibujos`: vuelve a crear las imágenes provisionales que usa la interfaz.
-import { writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import * as apps from './apps.mjs'
 import * as escenas from './escenas.mjs'
 import * as menu from './menu.mjs'
+import * as tienda from './tienda.mjs'
 
 const interfaz = resolve(import.meta.dirname, '../../src/renderer')
 
@@ -12,6 +14,13 @@ const componentes = {
   'menu-tienda': menu.menuTienda,
   'menu-biblioteca': menu.menuBiblioteca,
   'menu-descargas': menu.menuDescargas,
+  'menu-buscar': tienda.menuBuscar,
+  'menu-electricidad': tienda.menuElectricidad,
+  'menu-estudios': tienda.menuEstudios,
+  'menu-juegos': tienda.menuJuegos,
+  'menu-web': tienda.menuWeb,
+  'menu-store': tienda.menuStore,
+  borrar: tienda.borrar,
   campana: menu.campana,
   'campana-luz': menu.campanaLuz,
   estacion: menu.estacion,
@@ -45,10 +54,40 @@ const animacion = {
   'descargas-motivo': escenas.descargas
 }
 
-for (const [modulo, imagenes] of Object.entries({ componentes, animacion })) {
-  const carpeta = resolve(interfaz, modulo, 'imagenes')
-  for (const [nombre, dibujar] of Object.entries(imagenes)) writeFileSync(resolve(carpeta, `${nombre}.png`), dibujar().png())
-  console.log(`${Object.keys(imagenes).length} imágenes en src/renderer/${modulo}/imagenes/`)
+/** Adornos y estados que solo usa la Tienda. */
+const funcionTienda = {
+  flecha: tienda.flecha,
+  onda: tienda.onda,
+  fundido: tienda.fundido,
+  ...Object.fromEntries(tienda.tramas.map((dibujar, i) => [`trama-${i + 1}`, dibujar])),
+  'anim-carga': tienda.animCarga,
+  'estado-sin-conexion': tienda.estadoSinConexion,
+  'estado-error': tienda.estadoError,
+  'estado-sin-resultados': tienda.estadoSinResultados
+}
+
+/** Iconos y portadas de las apps, en la ruta que les da el catálogo. */
+const catalogo = Object.fromEntries(
+  apps.IDS.flatMap((id) => [
+    [`${id}/icono`, () => apps.icono(id)],
+    [`${id}/portada`, () => apps.portada(id)]
+  ])
+)
+
+const carpetas = {
+  'componentes/imagenes': componentes,
+  'animacion/imagenes': animacion,
+  'funciones/tienda/imagenes': funcionTienda,
+  'public/apps': catalogo
+}
+
+for (const [carpeta, imagenes] of Object.entries(carpetas)) {
+  for (const [nombre, dibujar] of Object.entries(imagenes)) {
+    const archivo = resolve(interfaz, carpeta, `${nombre}.png`)
+    mkdirSync(dirname(archivo), { recursive: true })
+    writeFileSync(archivo, dibujar().png())
+  }
+  console.log(`${Object.keys(imagenes).length} imágenes en src/renderer/${carpeta}/`)
 }
 
 writeFileSync(resolve(interfaz, 'animacion/imagenes/plano.json'), JSON.stringify(escenas.plano()) + '\n')
