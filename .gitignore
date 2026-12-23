@@ -1,0 +1,6 @@
+PROMPT_UNICO_SEASTORE.md
+.env
+.env.*
+node_modules/
+out/
+dist/
