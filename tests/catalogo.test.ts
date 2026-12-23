@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { CATEGORIAS, selloVigente, type App } from '../src/compartido'
 import { leerCatalogo } from '../src/main/catalogo'
@@ -17,15 +17,8 @@ it('hay al menos una app de cada categoría', () => {
   for (const categoria of CATEGORIAS) expect(apps.some((app) => app.categoria === categoria)).toBe(true)
 })
 
-it.each(apps)('las imágenes de $nombre existen con su tamaño final', ({ icono, portada, capturas }) => {
-  // El ancho y el alto de un PNG están en los bytes 16 a 23.
-  const medidas = (ruta: string) => {
-    const png = readFileSync(`src/renderer/public/${ruta}`)
-    return [png.readUInt32BE(16), png.readUInt32BE(20)]
-  }
-  expect(medidas(icono)).toEqual([64, 64])
-  expect(medidas(portada)).toEqual([480, 270])
-  for (const captura of capturas) expect(medidas(captura)).toEqual([1280, 720])
+it.each(apps)('las imágenes de $nombre existen', ({ icono, portada, capturas }) => {
+  for (const ruta of [icono, portada, ...capturas]) expect(existsSync(`src/renderer/public/${ruta}`)).toBe(true)
 })
 
 // Si esta prueba falla, alguien ha puesto el sello a otra app. Solo se cambia cuando quien lleva el proyecto

@@ -23,3 +23,14 @@ export const C = {
   madera2: '#6e4a49',
   madera3: '#9a6c5a'
 }
+
+/** Sombra, tono medio, color del apartado 8 de docs/SPEC.md y luz de cada app. */
+export const TONOS = {
+  'calculadora-electrica': ['#5c4a0c', '#b3900f', '#facc15', '#fdeb9a'],
+  canalizaciones: ['#17502f', '#2c9a55', '#4ade80', '#bbf7d0'],
+  'scratchy-sea': ['#40307a', '#7a5cc9', '#a78bfa', '#ddd6fe'],
+  'asistente-sea': ['#1d4073', '#3b7dd0', '#60a5fa', '#bfdbfe'],
+  'rebt-suite': ['#6b3410', '#c26a26', '#fb923c', '#fed7aa'],
+  'planner-sea': ['#6d2148', '#c04486', '#f472b6', '#fbcfe8'],
+  'app-de-ejemplo': ['#5b4630', '#a9865a', '#e2c08d', '#f7e6c8']
+}

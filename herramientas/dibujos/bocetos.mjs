@@ -1,19 +1,19 @@
-// Iconos (64×64), portadas (480×270) y capturas (1280×720) provisionales de las apps, con el nombre y el tamaño finales. Son
-// bocetos sobre una carta náutica, con su recuadro discontinuo, para que nadie los tome por definitivos.
+// Bocetos de las apps: iconos (64×64), portadas (480×270) y capturas (1280×720) con el nombre y el tamaño finales. Van
+// sobre una carta náutica, con su recuadro discontinuo, para que nadie los tome por definitivos. Los definitivos están
+// en apps/, y lista.mjs los usa en lugar de estos.
 import { Lienzo } from './lienzo.mjs'
-import { C } from './paleta.mjs'
+import { C, TONOS } from './paleta.mjs'
 
-/** Sombra, tono medio, color del apartado 8 de docs/SPEC.md y luz de cada app. */
-const APPS = {
-  'calculadora-electrica': { tonos: ['#5c4a0c', '#b3900f', '#facc15', '#fdeb9a'], dibujar: calculadora },
-  canalizaciones: { tonos: ['#17502f', '#2c9a55', '#4ade80', '#bbf7d0'], dibujar: tubo },
-  'scratchy-sea': { tonos: ['#40307a', '#7a5cc9', '#a78bfa', '#ddd6fe'], dibujar: rasca },
-  'asistente-sea': { tonos: ['#1d4073', '#3b7dd0', '#60a5fa', '#bfdbfe'], dibujar: cuaderno },
-  'rebt-suite': { tonos: ['#6b3410', '#c26a26', '#fb923c', '#fed7aa'], dibujar: cuadroElectrico },
-  'planner-sea': { tonos: ['#6d2148', '#c04486', '#f472b6', '#fbcfe8'], dibujar: tablero },
-  'app-de-ejemplo': { tonos: ['#5b4630', '#a9865a', '#e2c08d', '#f7e6c8'], dibujar: concha }
+const DIBUJOS = {
+  'calculadora-electrica': calculadora,
+  canalizaciones: tubo,
+  'scratchy-sea': rasca,
+  'asistente-sea': cuaderno,
+  'rebt-suite': cuadroElectrico,
+  'planner-sea': tablero,
+  'app-de-ejemplo': concha
 }
-export const IDS = Object.keys(APPS)
+export const IDS = Object.keys(DIBUJOS)
 
 /** Cuántas capturas tiene cada una. Las demás enseñan cómo queda una ficha sin ninguna. */
 export const CAPTURAS = { 'calculadora-electrica': 2, canalizaciones: 3, 'app-de-ejemplo': 3 }
@@ -191,7 +191,7 @@ function recuadro(l, x, y, ancho, alto, trazo, color, esquina) {
 }
 
 export function icono(id) {
-  const { tonos, dibujar } = APPS[id]
+  const [tonos, dibujar] = [TONOS[id], DIBUJOS[id]]
   const l = new Lienzo(64, 64)
   recuadro(l, 0, 0, 64, 64, 3, C.agua5, C.agua6)
   dibujar(plantilla(l, 8, 8, 1), tonos)
@@ -216,7 +216,7 @@ const LETRAS = {
 
 /** El motivo queda a la derecha y en las filas centrales: la Tienda recorta la portada por arriba y por abajo. */
 export function portada(id) {
-  const { tonos, dibujar } = APPS[id]
+  const [tonos, dibujar] = [TONOS[id], DIBUJOS[id]]
   const [ancho, alto] = [480, 270]
   const l = new Lienzo(ancho, alto, C.agua1)
   const [cx, cy] = [348, 137]
@@ -259,7 +259,7 @@ function rotular(l, x, y, fondo) {
  * a un cuarto y se amplía. `cual` elige entre un formulario, una lista y un gráfico.
  */
 export function captura(id, cual) {
-  const { tonos, dibujar } = APPS[id]
+  const [tonos, dibujar] = [TONOS[id], DIBUJOS[id]]
   const [sombra, medio, base] = tonos
   const l = new Lienzo(320, 180, C.fondo)
   const linea = (x, y, ancho, color = C.agua5) => l.rect(x, y, ancho, 3, color)

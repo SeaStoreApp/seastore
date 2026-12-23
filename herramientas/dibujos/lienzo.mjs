@@ -1,6 +1,6 @@
 // Lienzo mínimo para dibujar pixel art por código: cada píxel es de un color o transparente.
 import { Buffer } from 'node:buffer'
-import { crc32, deflateSync } from 'node:zlib'
+import { crc32, deflateSync, inflateSync } from 'node:zlib'
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
@@ -111,6 +111,15 @@ export class Lienzo {
       bloque('IEND', Buffer.alloc(0))
     ])
   }
+}
+
+/** Medidas y píxeles (RGBA) de un PNG hecho con `Lienzo.png()`. */
+export function leerPng(png) {
+  const [ancho, alto] = [png.readUInt32BE(16), png.readUInt32BE(20)]
+  const filas = inflateSync(png.subarray(41, 41 + png.readUInt32BE(33)))
+  const pixeles = []
+  for (let y = 0; y < alto; y++) for (let x = 0; x < ancho; x++) pixeles.push(filas.readUInt32BE(y * (1 + ancho * 4) + 1 + x * 4))
+  return { ancho, alto, pixeles }
 }
 
 function bloque(tipo, datos) {
