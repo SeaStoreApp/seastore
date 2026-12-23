@@ -11,6 +11,7 @@
   },
   "scripts": {
     "dev": "electron-vite dev",
+    "estado": "node herramientas/estado.mjs",
     "build": "npm run comprobar && electron-vite build",
     "comprobar": "node herramientas/comprobar.mjs",
     "tipos": "tsc --noEmit",

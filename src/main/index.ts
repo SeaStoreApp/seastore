@@ -1,5 +1,6 @@
 import { app, BrowserWindow, Menu, nativeTheme, session } from 'electron'
 import { join } from 'node:path'
+import { registrarIpc } from './ipc'
 import { registrarEsquema, servirPaginas } from './paginas'
 import { esPaginaPropia, PAGINA_INICIAL } from './rutas'
 
@@ -29,6 +30,7 @@ async function abrirVentana(): Promise<void> {
   session.defaultSession.setPermissionRequestHandler((_contenido, _permiso, responder) => responder(false))
   session.defaultSession.setPermissionCheckHandler(() => false)
   servirPaginas(join(import.meta.dirname, '../renderer'))
+  registrarIpc((direccion) => esPaginaPropia(direccion, paginaInicial))
   Menu.setApplicationMenu(null)
   nativeTheme.themeSource = 'dark'
 
