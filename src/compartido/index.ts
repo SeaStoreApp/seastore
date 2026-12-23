@@ -47,13 +47,36 @@ export function selloVigente({ version, calculosComprobados }: App): CalculosCom
 
 export type ResultadoCatalogo = { estado: 'listo'; apps: App[] } | { estado: 'sin-conexion' } | { estado: 'error' }
 
-/** Lo mismo, más los momentos en los que todavía no ha llegado. */
-export type EstadoCatalogo = ResultadoCatalogo | { estado: 'abriendo' } | { estado: 'cargando' }
+/** Las apps de la Microsoft Store que ya están en este ordenador. */
+export type ResultadoInstaladas = { estado: 'listo'; apps: App[] } | { estado: 'error' }
+
+/** Los momentos en los que la respuesta todavía no ha llegado. */
+export type Esperando = { estado: 'abriendo' } | { estado: 'cargando' }
+export type EstadoCatalogo = ResultadoCatalogo | Esperando
+export type EstadoInstaladas = ResultadoInstaladas | Esperando
+
+/** Sin tildes, sin mayúsculas y con los espacios justos. */
+const simplificar = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+
+/** Si un texto tiene todas las palabras buscadas, aunque estén a medias, sin tildes o en otro orden. */
+export function contiene(texto: string, busqueda: string): boolean {
+  const donde = simplificar(texto)
+  return simplificar(busqueda)
+    .split(/\s+/)
+    .every((palabra) => donde.includes(palabra))
+}
 
 /** Todo lo que la interfaz puede pedir. El preload lo pone en `window.seastore`. */
 export interface Puente {
   leerCatalogo(): Promise<ResultadoCatalogo>
+  leerInstaladas(): Promise<ResultadoInstaladas>
+  /** Abre «Descargas y actualizaciones» de la Microsoft Store. Dice si se ha podido. */
+  abrirDescargasStore(): Promise<boolean>
 }
 
 /** Nombres de los mensajes entre la interfaz y el proceso principal. */
-export const CANALES = { leerCatalogo: 'catalogo:leer' } as const
+export const CANALES = {
+  leerCatalogo: 'catalogo:leer',
+  leerInstaladas: 'instaladas:leer',
+  abrirDescargasStore: 'store:descargas'
+} as const

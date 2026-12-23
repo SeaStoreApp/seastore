@@ -1,7 +1,11 @@
-// `npm run estado sin-conexion`: abre SeaStore con la Tienda en el estado que se le pida.
+// `npm run estado sin-conexion`: abre SeaStore en el estado que se le pida.
 import { spawn } from 'node:child_process'
 
-const ESTADOS = ['vacio', 'cargando', 'sin-conexion', 'error']
+const TIENDA = ['vacio', 'cargando', 'sin-conexion', 'error']
+// También cambian Descargas, que cuenta las novedades de las mismas apps.
+const BIBLIOTECA = ['biblioteca-0', 'biblioteca-1', 'biblioteca-6', 'biblioteca-40', 'biblioteca-cargando', 'biblioteca-error']
+const MICROSOFT_STORE = ['sin-store']
+const ESTADOS = [...TIENDA, ...BIBLIOTECA, ...MICROSOFT_STORE]
 const [estado] = process.argv.slice(2)
 
 if (ESTADOS.includes(estado)) {

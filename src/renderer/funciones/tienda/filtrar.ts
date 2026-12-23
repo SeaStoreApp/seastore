@@ -1,7 +1,4 @@
-import type { App, Categoria } from '../../../compartido'
-
-/** Sin tildes, sin mayúsculas y con los espacios justos. */
-const simplificar = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+import { contiene, type App, type Categoria } from '../../../compartido'
 
 /**
  * Apps de la categoría elegida que contienen todas las palabras buscadas en su nombre, su resumen o su
@@ -13,10 +10,10 @@ export function filtrar(
   busqueda: string,
   nombres: Record<Categoria, string>
 ): App[] {
-  const palabras = simplificar(busqueda).split(/\s+/)
-  const encontradas = apps.filter((app) => {
-    const texto = simplificar(`${app.nombre} ${app.resumen} ${nombres[app.categoria]}`)
-    return (categoria === 'todas' || app.categoria === categoria) && palabras.every((palabra) => texto.includes(palabra))
-  })
+  const encontradas = apps.filter(
+    (app) =>
+      (categoria === 'todas' || app.categoria === categoria) &&
+      contiene(`${app.nombre} ${app.resumen} ${nombres[app.categoria]}`, busqueda)
+  )
   return encontradas.toSorted((a, b) => Number(a.estado === 'proximamente') - Number(b.estado === 'proximamente'))
 }
