@@ -6,7 +6,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 **Fase 1:** terminada y con todas sus funciones verificadas.
 
-**Fase 2, las imágenes:** en marcha.
+**Fase 2, las imágenes:** terminada. Todas sus funciones están verificadas, salvo `imagenes-cupo`, aparcada con Cloudflare.
 
 | Parte | Contenido | Estado |
 |---|---|---|
@@ -203,6 +203,9 @@ Para otras fases:
 - **`anim-burbujas` (fases 4 y 6):** en bucle, unos 120 ms por fotograma, con el texto «Esperando a la Microsoft Store». SeaStore no sabe cuánto falta ni si se ha cancelado: la espera debe tener final.
 - **`anim-cofre` (fases 4 y 6):** se reproduce una vez, cuando se detecta la app instalada, y se queda en el último fotograma.
 - **Con las animaciones reducidas en Windows:** las burbujas se quedan quietas en el primer fotograma y el cofre, abierto en el último.
+- **Portadas de Planner SEA y Scratchy SEA:** no salen todavía en la app, porque la Tienda solo destaca apps publicadas. Se probaron en ese hueco cambiando la imagen solo para la captura. Al publicarlas hay que volver a mirarlas con su texto.
+- **Cierre:** al cambiar cada uno de los 12 dibujos, solo salta el suyo. Tras simplificar el código, las 77 imágenes salen idénticas.
+- **Sin usar:** en `bocetos.mjs`, los bocetos de Scratchy SEA, Asistente SEA, REBT Suite y Planner SEA. Borrarlos necesita permiso.
 - **Siguen provisionales:** las capturas de la Calculadora y de Canalizaciones, hasta que existan, y todo lo de la App de ejemplo, que se quita antes de publicar.
 
 ## Icono de Windows
