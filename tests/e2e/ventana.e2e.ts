@@ -1,3 +1,5 @@
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test'
 
 let app: ElectronApplication
@@ -24,6 +26,24 @@ test('abre una sola ventana visible con el nombre SeaStore', async () => {
     )
     .toEqual([{ titulo: 'SeaStore', visible: true }])
   expect(pagina.url()).toBe('seastore://app/')
+})
+
+test('la ventana lleva el icono de SeaStore y no el de Electron', async () => {
+  // Windows usa el de 16 en la ventana y el de 32 en la barra de tareas y en Alt+Tab.
+  const ventana = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.getNativeWindowHandle().readUInt32LE())
+  const leer = `
+    Add-Type -AssemblyName System.Drawing
+    $api = Add-Type -PassThru -Name Api -Namespace Win '[DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
+    foreach ($grande in 0, 1) {
+      $icono = [Drawing.Icon]::FromHandle($api::SendMessage([IntPtr]${ventana}, 0x7F, [IntPtr]$grande, [IntPtr]::Zero)).ToBitmap()
+      $lado = $icono.Width
+      $dibujo = (New-Object Drawing.Icon((Resolve-Path 'recursos/icono.ico').Path, $lado, $lado)).ToBitmap()
+      $distintos = 0
+      foreach ($x in 0..($lado - 1)) { foreach ($y in 0..($lado - 1)) { if ($icono.GetPixel($x, $y) -ne $dibujo.GetPixel($x, $y)) { $distintos++ } } }
+      "$($dibujo.Width -eq $lado) $distintos"
+    }`
+  const { stdout } = await promisify(execFile)('powershell', ['-NoProfile', '-Command', leer])
+  expect(stdout.trim().split(/\r?\n/)).toEqual(['True 0', 'True 0'])
 })
 
 test('la página está aislada y no tiene acceso a Node', async () => {
