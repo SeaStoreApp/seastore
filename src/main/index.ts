@@ -34,6 +34,7 @@ async function abrirVentana(): Promise<void> {
 
   const ventana = new BrowserWindow({
     title: 'SeaStore',
+    icon: join(import.meta.dirname, '../../recursos/icono.ico'),
     width: 1280,
     height: 720,
     minWidth: 960,
