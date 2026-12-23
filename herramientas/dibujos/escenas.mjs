@@ -289,6 +289,12 @@ export function peces() {
 }
 
 /** Burbuja que crece al subir y se deshace. */
+/** Pega peces sueltos en otra escena. Cada uno: columna, fila, color (fila de `peces`) y postura (columna de `peces`). */
+export function bancoDePeces(l, sitios) {
+  const hoja = peces()
+  for (const [x, y, tono, postura] of sitios) l.pegar(hoja.recorte(postura * 9, tono * 5, 9, 5), x, y)
+}
+
 export function burbujas() {
   const dibujos = [
     ['....', '.b..', '....', '....'],

@@ -1,11 +1,11 @@
 // Portada de Asistente SEA: un escritorio ante una ventana abierta al mar, al atardecer. El sol, que se pone detrás del
 // portátil, da toda la luz, y una gaviota entra con un aviso en el pico.
 import { azar, Lienzo } from '../../lienzo.mjs'
-import { C, TONOS } from '../../paleta.mjs'
+import { C, ORO, TONOS } from '../../paleta.mjs'
 import { figura, placa, velo } from '../../piezas.mjs'
 
 const [sombra, medio, base, luz] = TONOS['asistente-sea']
-const [, , amarillo, amarilloLuz] = TONOS['calculadora-electrica']
+const [, , amarillo, amarilloLuz] = ORO
 const [ANCHO, ALTO] = [480, 270]
 
 const SOL = [294, 126]
@@ -73,11 +73,11 @@ function ventana(l) {
   const [x, y, ancho, alto] = VENTANA
   // Marco azul: por dentro le da el sol
   for (const [g, color] of [[8, sombra], [7, medio], [2, luz], [1, sombra]]) {
-    l.rect(x - g, y - g, ancho + g * 2, g === 1 ? 1 : 2, color)
-    l.rect(x - g, y - g, g === 1 ? 1 : 2, alto + g * 2, color)
-    l.rect(x + ancho + g - (g === 1 ? 1 : 2), y - g, g === 1 ? 1 : 2, alto + g * 2, color)
+    l.rect(x - g, y - g, ancho + g * 2, 1, color)
+    l.rect(x - g, y - g, 1, alto + g * 2, color)
+    l.rect(x + ancho + g - 1, y - g, 1, alto + g * 2, color)
   }
-  for (const [dx, w] of [[-6, 4], [ancho + 2, 4]]) l.rect(x + dx, y - 6, w, alto + 6, medio)
+  for (const dx of [-6, ancho + 2]) l.rect(x + dx, y - 6, 4, alto + 6, medio)
   l.rect(x - 6, y - 6, ancho + 12, 4, medio)
   // Visillo que mueve la brisa, a la derecha
   for (let j = 0; j < alto - 4; j++) {
@@ -123,7 +123,6 @@ function portatil(l, x, y) {
   placa(l, x, y, 60, 40, C.noche, [2, 1])
   placa(l, x, y, 59, 39, C.agua6, [2, 1])
   placa(l, x + 1, y + 1, 58, 38, C.agua3, [1])
-  l.rect(x + 3, y + 3, 53, 32, C.noche)
   l.rect(x + 3, y + 3, 53, 32, sombra)
   l.rect(x + 3, y + 3, 11, 32, C.panel)
   for (const [j, color] of [[6, base], [13, C.agua5], [20, C.agua5]]) l.rect(x + 6, y + j, 5, 4, color)
@@ -156,8 +155,7 @@ function calendario(l, x, y) {
   }
   for (let j = 0; j < 4; j++)
     for (let i = 0; i < 5; i++) {
-      const hoy = i === 3 && j === 2
-      l.rect(x + 3 + i * 5, y + 14 + j * 6, 4, 4, hoy ? C.coral2 : i === 4 ? luz : j * 5 + i < 13 ? base : luz)
+      l.rect(x + 3 + i * 5, y + 14 + j * 6, 4, 4, i === 4 || j * 5 + i > 12 ? luz : base)
     }
   l.elipse(x + 19.5, y + 27.5, 4.4, 4.4, C.coral1)
   l.elipse(x + 19.5, y + 27.5, 3, 3, C.coral2)
@@ -193,7 +191,7 @@ function taza(l, x, y) {
   }
   l.elipse(x + 20, y + 15, 5, 5, medio)
   l.elipse(x + 20, y + 15, 2.6, 2.6, C.madera2)
-  placa(l, x, y + 6, 20, 20, sombra, [0])
+  l.rect(x, y + 6, 20, 20, sombra)
   l.rect(x, y + 6, 18, 19, base)
   l.rect(x + 1, y + 7, 3, 17, luz)
   l.rect(x + 13, y + 6, 5, 19, medio)
@@ -204,7 +202,7 @@ function taza(l, x, y) {
 function gaviota(l, dx, dy) {
   const en = (puntos) => puntos.map(([x, y]) => [x + dx, y + dy])
   const ala = (puntos, plumas, claro, oscuro) => {
-    figura(l, en(puntos.map(([x, y]) => [x, y])), C.noche)
+    figura(l, en(puntos), C.noche)
     const [cx, cy] = [0, 1].map((k) => puntos.reduce((s, p) => s + p[k], 0) / puntos.length)
     figura(l, en(puntos.map(([x, y]) => [x + Math.sign(cx - x) * 1.2, y + Math.sign(cy - y) * 1.2])), claro)
     for (const [a, b] of plumas) l.linea(a[0] + dx, a[1] + dy, b[0] + dx, b[1] + dy, oscuro)

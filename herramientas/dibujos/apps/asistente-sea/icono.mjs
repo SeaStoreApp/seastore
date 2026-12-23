@@ -29,7 +29,7 @@ export default function icono() {
     for (let f = 0; f < 3; f++) {
       const fy = y + 7 + f * 9
       if (!derecha && i >= 9 && i < (f === 1 ? 16 : 19)) l.rect(x, fy + 2, 1, 2, medio)
-      if (derecha && i >= 0 && i < 19 && (f || i < 0)) l.rect(x, fy + 2, 1, 2, i < (f === 2 ? 11 : 19) ? base : C.blanco)
+      if (derecha && f && i >= 0 && i < (f === 2 ? 11 : 19)) l.rect(x, fy + 2, 1, 2, base)
     }
   }
   for (let f = 0; f < 3; f++) {

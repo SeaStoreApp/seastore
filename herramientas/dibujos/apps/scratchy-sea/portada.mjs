@@ -1,12 +1,12 @@
 // Portada de Scratchy SEA: un cofre se abre en el fondo del mar y su brillo morado lanza monedas y cartas. Un pez curioso
 // se ha llevado una moneda en la cabeza. Las cartas solo llevan conchas, anclas y peces.
-import { peces } from '../../escenas.mjs'
+import { bancoDePeces } from '../../escenas.mjs'
 import { azar, Lienzo } from '../../lienzo.mjs'
-import { C, TONOS } from '../../paleta.mjs'
+import { C, ORO, TONOS } from '../../paleta.mjs'
 import { figura, placa, velo } from '../../piezas.mjs'
 
 const [sombra, medio, base, luz] = TONOS['scratchy-sea']
-const [oroOscuro, oroMedio, oro, oroLuz] = TONOS['calculadora-electrica']
+const [oroOscuro, oroMedio, oro, oroLuz] = ORO
 const [ANCHO, ALTO] = [480, 270]
 
 /** Boca del cofre: de aquí sale la luz. */
@@ -41,8 +41,7 @@ function mar(l) {
     const y = 172 + Math.round(6 * Math.sin(x / 21) + 3 * Math.sin(x / 8))
     l.rect(x, y, 1, ALTO - y, C.fondo)
   }
-  const banco = peces()
-  for (const [x, y, nado] of [[284, 78, 0], [295, 84, 1], [282, 88, 2]]) l.pegar(banco.recorte(nado * 9, 0, 9, 5), x, y)
+  bancoDePeces(l, [[284, 78, 0, 0], [295, 84, 0, 1], [282, 88, 0, 2]])
 }
 
 /** Haces que salen del cofre en abanico. */
@@ -107,8 +106,7 @@ function cofre(l, x, y) {
   for (let j = 0; j < 36; j++) {
     const c = Math.round(9 * (1 - Math.sin((Math.min(1, j / 14) * Math.PI) / 2)))
     l.rect(x - 1 + c, y - 32 + j, ancho + 2 - c * 2, 1, C.noche)
-    l.rect(x + c, y - 32 + j, ancho - c * 2, 1, j < 1 ? oroLuz : oro)
-    if (j > 1) l.rect(x + c, y - 32 + j, ancho - c * 2, 1, C.madera2)
+    l.rect(x + c, y - 32 + j, ancho - c * 2, 1, j < 1 ? oroLuz : j < 2 ? oro : C.madera2)
     if (j > 4) l.rect(x + 5 + c, y - 32 + j, ancho - 10 - c * 2, 1, sombra)
     for (const dx of [14, ancho - 20]) l.rect(x + dx, y - 32 + j, 6, 1, j > 4 ? oroOscuro : j < 2 ? oroLuz : oro)
   }
@@ -159,7 +157,7 @@ const DIBUJOS = {
 /** Carta inclinada: el borde gira y el dibujo se queda recto, para que se lea. */
 function carta(l, cx, cy, giro, dibujo, colores) {
   const [cos, sen] = [Math.cos(giro), Math.sin(giro)]
-  const esquinas = (w, h, dx = 0, dy = 0) => [[-w, -h], [w, -h], [w, h], [-w, h]].map(([u, v]) => [cx + dx + u * cos - v * sen, cy + dy + u * sen + v * cos])
+  const esquinas = (w, h) => [[-w, -h], [w, -h], [w, h], [-w, h]].map(([u, v]) => [cx + u * cos - v * sen, cy + u * sen + v * cos])
   figura(l, esquinas(11.5, 15.5), C.noche)
   figura(l, esquinas(10.5, 14.5), C.blanco)
   figura(l, esquinas(8.8, 12.8), base)

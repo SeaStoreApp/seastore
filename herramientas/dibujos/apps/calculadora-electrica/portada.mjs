@@ -1,6 +1,6 @@
 // Portada de la Calculadora eléctrica: un taller de noche, bajo el mar. La bombilla la enciende una anguila eléctrica
 // desde su pecera, con dos pinzas, y todo lo demás recibe esa luz.
-import { peces } from '../../escenas.mjs'
+import { bancoDePeces } from '../../escenas.mjs'
 import { azar, Lienzo } from '../../lienzo.mjs'
 import { C, TONOS } from '../../paleta.mjs'
 import { placa, velo } from '../../piezas.mjs'
@@ -60,8 +60,7 @@ function ojoDeBuey(l, cx, cy) {
   for (let x = 0; x < 60; x++) mar.rect(x, 50 + Math.round(3 * Math.sin(x / 9 + 1)), 1, 14, C.agua1)
   for (const [x, alto, fase] of [[12, 22, 0], [18, 14, 2], [46, 26, 4], [51, 15, 1]])
     for (let i = 0; i < alto; i++) mar.rect(x + Math.round(2 * Math.sin(i / 5 + fase)), 52 - i, i < alto * 0.6 ? 3 : 2, 1, i % 7 < 5 ? C.verde0 : C.verde1)
-  const banco = peces()
-  for (const [x, y, tono, nado] of [[32, 16, 2, 0], [40, 22, 2, 1], [28, 24, 0, 2], [37, 30, 2, 0]]) mar.pegar(banco.recorte(nado * 9, tono * 5, 9, 5), x, y)
+  bancoDePeces(mar, [[32, 16, 2, 0], [40, 22, 2, 1], [28, 24, 0, 2], [37, 30, 2, 0]])
   for (let y = 0; y < 60; y++) for (let x = 0; x < 60; x++) if (Math.hypot(x - 29.5, y - 29.5) < 28.5) l.punto(cx - 29 + x, cy - 29 + y, mar.color(x, y))
   // Brillo del cristal, luz de la bombilla en el aro y tornillos
   l.trazo([[cx - 23, cy - 8], [cx - 18, cy - 17], [cx - 9, cy - 23]], () => 0.6, C.agua6)

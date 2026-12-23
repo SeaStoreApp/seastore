@@ -1,11 +1,11 @@
 // Portada de Planner SEA: el tablón de un camarote, con las tarjetas unidas por cabos. Tres cangrejos ermitaños mueven
 // una entre todos: uno tira de la polea, otro va montado y el tercero la espera. La luz rosa sale de un farol con una medusa.
 import { azar, Lienzo } from '../../lienzo.mjs'
-import { C, TONOS } from '../../paleta.mjs'
+import { C, ORO, TONOS } from '../../paleta.mjs'
 import { figura, placa, velo } from '../../piezas.mjs'
 
 const [sombra, medio, base, luz] = TONOS['planner-sea']
-const [, , amarillo, amarilloLuz] = TONOS['calculadora-electrica']
+const [, , amarillo, amarilloLuz] = ORO
 const [ANCHO, ALTO] = [480, 270]
 
 /** Farol de la medusa: de aquí sale la luz. */
@@ -60,7 +60,7 @@ function ojoDeBuey(l, cx, cy) {
   l.elipse(cx - 4, cy - 5, 3.4, 3.4, C.blanco)
 }
 
-/** Centro de cada columna y arriba y abajo del corcho. */
+/** Centro de cada columna. */
 const COLUMNAS = [323, 368, 412]
 
 function tablon(l) {

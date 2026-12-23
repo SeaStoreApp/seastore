@@ -1,11 +1,11 @@
 // Portada de REBT Suite: de noche, al pie de un faro. Del cuadro abierto salen tres cables que suben por la torre
 // y encienden la linterna; esa luz naranja y la del cuadro son las de toda la escena.
 import { azar, Lienzo } from '../../lienzo.mjs'
-import { C, TONOS } from '../../paleta.mjs'
+import { C, ORO, TONOS } from '../../paleta.mjs'
 import { placa, velo } from '../../piezas.mjs'
 
 const [sombra, medio, base, luz] = TONOS['rebt-suite']
-const [cascoOscuro, cascoMedio, casco, cascoLuz] = TONOS['calculadora-electrica']
+const [cascoOscuro, cascoMedio, casco, cascoLuz] = ORO
 const [ANCHO, ALTO] = [480, 270]
 const HORIZONTE = 160
 
@@ -102,7 +102,6 @@ function roca(l) {
   const r = azar(8)
   for (let i = 0; i < 26; i++) {
     const [x, y, ancho] = [210 + r() * 250, 208 + r() * 54, 6 + r() * 14]
-    if (!enRoca(Math.round(x), y)) continue
     l.elipse(x, y, ancho / 2, 2.4, C.madera0)
     l.elipse(x - 0.5, y - 1, ancho / 2 - 1, 1.6, y < 228 ? C.madera2 : C.madera1)
   }
@@ -252,12 +251,11 @@ function cuadro(l, x, y) {
     const fy = y + 13 + f * 20
     l.rect(x + 10, fy + 4, ancho - 19, 2, C.agua6)
     for (let i = 0; i < 6; i++) {
-      const grande = f === 0 && i < 2
       const bx = x + 11 + i * 6
       l.rect(bx, fy, 5, 10, C.agua6)
       l.rect(bx, fy, 4, 9, C.blanco)
       l.rect(bx + 1, fy + 3, 2, 4, C.agua3)
-      l.rect(bx + 1, fy + 3, 2, 2, grande ? C.coral2 : base)
+      l.rect(bx + 1, fy + 3, 2, 2, f === 0 && i < 2 ? C.coral2 : base)
       // Cada aparato con su cable, peinado hacia la canaleta de abajo
       l.rect(bx + 1, fy + 10, 2, 4, tonos[(i + f) % 4])
     }

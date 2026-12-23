@@ -1,9 +1,9 @@
 // Icono de Canalizaciones: el corte de un tubo redondo, con cinco cables dentro y su cobre a la vista.
 import { Lienzo } from '../../lienzo.mjs'
-import { C, TONOS } from '../../paleta.mjs'
+import { C, ORO, TONOS } from '../../paleta.mjs'
 
 const [sombra, medio, base, luz] = TONOS.canalizaciones
-const [amarilloOscuro, amarilloMedio, amarillo] = TONOS['calculadora-electrica']
+const [amarilloOscuro, amarilloMedio, amarillo] = ORO
 
 export default function icono() {
   const l = new Lienzo(64, 64)

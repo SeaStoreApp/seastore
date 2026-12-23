@@ -1,9 +1,9 @@
 // Cofre que se abre cuando SeaStore detecta que la app ya está instalada. Se reproduce una vez y se queda en el último fotograma.
 import { Lienzo } from '../lienzo.mjs'
-import { C, TONOS } from '../paleta.mjs'
+import { C, ORO } from '../paleta.mjs'
 import { placa } from '../piezas.mjs'
 
-const [oroOscuro, , oro, oroLuz] = TONOS['calculadora-electrica']
+const [oroOscuro, , oro, oroLuz] = ORO
 const [LADO, IZQUIERDA, ANCHO] = [32, 3, 26]
 
 /**

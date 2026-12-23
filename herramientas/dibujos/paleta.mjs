@@ -24,6 +24,9 @@ export const C = {
   madera3: '#9a6c5a'
 }
 
+/** Monedas, herrajes, cables amarillos... Va aparte de los tonos de las apps para que cambiar una no toque a las demás. */
+export const ORO = ['#5c4a0c', '#b3900f', '#facc15', '#fdeb9a']
+
 /** Sombra, tono medio, color del apartado 8 de docs/SPEC.md y luz de cada app. */
 export const TONOS = {
   'calculadora-electrica': ['#5c4a0c', '#b3900f', '#facc15', '#fdeb9a'],

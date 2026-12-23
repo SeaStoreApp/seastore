@@ -4,6 +4,9 @@ import { crc32, deflateSync, inflateSync } from 'node:zlib'
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
+/** Cuánto tiene que valer una densidad de 0 a 1 para pintar este píxel. Es lo que hace el tramado. */
+export const umbral = (x, y) => (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16
+
 export class Lienzo {
   constructor(ancho, alto, fondo) {
     this.ancho = ancho
@@ -61,7 +64,7 @@ export class Lienzo {
   trama(x, y, ancho, alto, color, densidad) {
     for (let j = y; j < y + alto; j++)
       for (let i = x; i < x + ancho; i++)
-        if (densidad(i, j) > (BAYER[(j & 3) * 4 + (i & 3)] + 0.5) / 16) this.punto(i, j, color)
+        if (densidad(i, j) > umbral(i, j)) this.punto(i, j, color)
   }
 
   /** Dibujo escrito con letras. Lo que no está en `colores` se deja como estaba. */

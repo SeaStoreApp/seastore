@@ -1,12 +1,12 @@
 // Portada de Canalizaciones: un pasillo de cristal bajo el mar. Las bandejas de cables se pierden al fondo, de donde
 // sale la luz verde, y por fuera pasa una ballena.
-import { peces } from '../../escenas.mjs'
-import { azar, Lienzo } from '../../lienzo.mjs'
-import { C, TONOS } from '../../paleta.mjs'
+import { bancoDePeces } from '../../escenas.mjs'
+import { azar, Lienzo, umbral } from '../../lienzo.mjs'
+import { C, ORO, TONOS } from '../../paleta.mjs'
 import { velo } from '../../piezas.mjs'
 
 const [sombra, medio, base, luz] = TONOS.canalizaciones
-const [amarilloOscuro, amarilloMedio, amarillo] = TONOS['calculadora-electrica']
+const [amarilloOscuro, amarilloMedio, amarillo] = ORO
 const [ANCHO, ALTO] = [480, 270]
 
 /** Punto de fuga: aquí está la compuerta del fondo. */
@@ -50,8 +50,7 @@ function mar(l) {
     const [x, alto, fase] = [230 + r() * 250, 10 + r() * 22, r() * 6]
     for (let j = 0; j < alto; j++) l.rect(x + Math.round(1.6 * Math.sin(j / 5 + fase)), 142 - j, j < alto * 0.6 ? 3 : 2, 1, j % 7 < 5 ? C.verde0 : C.verde1)
   }
-  const banco = peces()
-  for (const [x, y, tono, nado] of [[270, 84, 2, 0], [280, 90, 2, 1], [267, 95, 0, 2], [290, 82, 2, 2], [278, 101, 2, 0], [294, 96, 0, 1]]) l.pegar(banco.recorte(nado * 9, tono * 5, 9, 5), x, y)
+  bancoDePeces(l, [[270, 84, 2, 0], [280, 90, 2, 1], [267, 95, 0, 2], [290, 82, 2, 2], [278, 101, 2, 0], [294, 96, 0, 1]])
 }
 
 /** Enorme y tranquila: nada hacia la izquierda y mira de reojo hacia dentro. */
@@ -97,15 +96,12 @@ function pasillo(l) {
       const [dx, dy] = [x - FUGA[0], y - FUGA[1]]
       const lado = Math.abs(dx)
       const pared = dy < 0 ? Math.hypot(dx, dy / TECHO) : lado
-      const color = bandeja(dx, dy, x, y) ?? suelo(dx, dy, pared, x, y) ?? arco(dx, dy, pared) ?? bajoBandeja(dy, pared, x, y)
+      const color = bandeja(dx, dy, x, y) ?? suelo(dx, dy, pared, x, y) ?? arco(pared)
       if (color) l.punto(x, y, color)
     }
 }
 
-const trama = (x, y) => ([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][(y & 3) * 4 + (x & 3)] + 0.5) / 16
-
 function bandeja(dx, dy, x, y) {
-  if (dy <= 0) return
   const s = dy / BANDEJA
   const donde = Math.abs(dx) / s
   if (s > COMPUERTA && donde >= BORDE && donde < 1) {
@@ -124,33 +120,29 @@ function bandeja(dx, dy, x, y) {
   if (canto > COMPUERTA && altura >= BANDEJA && altura < BANDEJA + 0.075) {
     if (altura < BANDEJA + 0.012) return luz
     if (canto > 60 && Math.abs(altura - BANDEJA - 0.045) < 0.012 && ((400 / canto) * 7) % 1 < 0.5) return C.noche
-    return trama(x, y) < 1.2 - canto / 150 ? medio : sombra
+    return umbral(x, y) < 1.2 - canto / 150 ? medio : sombra
   }
 }
 
 function suelo(dx, dy, pared, x, y) {
   const s = dy / SUELO
-  if (dy <= 0 || s < pared || s < COMPUERTA) return
+  if (s < pared || s < COMPUERTA) return
   const donde = Math.abs(dx) / s
   if (donde > 0.5) return C.noche
   if (donde > 0.46) return donde > 0.485 ? medio : base
   // Placas de la pasarela con el reflejo de la compuerta en el centro
   if ((400 / s) % 0.5 < 0.018 || donde < 0.006) return C.agua1
-  if (trama(x, y) < 1.25 - donde * 3.4 - s / 260) return s < 75 ? medio : sombra
-  return trama(x, y) < s / 330 ? C.agua1 : C.panel
+  if (umbral(x, y) < 1.25 - donde * 3.4 - s / 260) return s < 75 ? medio : sombra
+  return umbral(x, y) < s / 330 ? C.agua1 : C.panel
 }
 
-function arco(dx, dy, pared) {
+function arco(pared) {
   for (const s of ARCOS) {
     const parte = (pared / s - 1) / 0.055
     if (parte < 0 || parte > 1) continue
     if (s < 60) return parte < 0.5 ? medio : C.agua1
     return parte < 0.2 ? luz : parte < 0.4 ? medio : parte < 0.85 ? C.panel : C.fondo
   }
-}
-
-function bajoBandeja(dy, pared, x, y) {
-  if (dy / pared > BANDEJA) return trama(x, y) < 0.35 ? C.agua1 : C.fondo
 }
 
 function compuerta(l) {
@@ -180,7 +172,7 @@ function penumbra(l) {
     ...Object.fromEntries([C.blanco, C.agua6, C.agua5].map((color) => [color, C.agua3]))
   }
   for (let y = 0; y < ALTO; y++)
-    for (let x = 0; x < 284; x++) if (trama(x, y) < (284 - x) / 24) l.punto(x, y, apagado[l.color(x, y)] ?? l.color(x, y))
+    for (let x = 0; x < 284; x++) if (umbral(x, y) < (284 - x) / 24) l.punto(x, y, apagado[l.color(x, y)] ?? l.color(x, y))
 }
 
 /** De la bobina sale el cable que falta por tender. */

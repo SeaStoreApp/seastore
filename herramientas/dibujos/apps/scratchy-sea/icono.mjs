@@ -1,9 +1,9 @@
 // Icono de Scratchy SEA: un rasca inclinado, a medio rascar, y la moneda con la que se rasca asomando por un lado.
 import { Lienzo } from '../../lienzo.mjs'
-import { C, TONOS } from '../../paleta.mjs'
+import { C, ORO, TONOS } from '../../paleta.mjs'
 
 const [sombra, medio, base, luz] = TONOS['scratchy-sea']
-const [oroOscuro, oroMedio, oro, oroLuz] = TONOS['calculadora-electrica']
+const [oroOscuro, oroMedio, oro, oroLuz] = ORO
 
 const CONCHA = [
   '......ccc......',
@@ -32,11 +32,8 @@ export default function icono() {
       for (let x = 0; x < 64; x++) {
         const [i, j] = [x - cx - dx, y - cy - dy]
         const [u, v] = [i * cos + j * sen, -i * sen + j * cos]
-        const diente = Math.abs((((u + 40) % 6) + 6) % 6 - 3) * 0.7
-        if (Math.abs(u) < 19.5 && Math.abs(v) < 27.5 - diente) {
-          const c = color(u, v)
-          if (c) l.punto(x, y, c)
-        }
+        const diente = Math.abs(((u + 40) % 6) - 3) * 0.7
+        if (Math.abs(u) < 19.5 && Math.abs(v) < 27.5 - diente) l.punto(x, y, color(u, v))
       }
   }
   papel(2, 1.6, () => sombra)
@@ -52,7 +49,7 @@ export default function icono() {
     if (Math.abs(u) < 15.5 && v < 17) {
       if (Math.abs(u) > 14.2 || v < -11.7 || v > 15.7) return sombra
       // La capa se retira en diagonal, con las marcas de cada pasada de la moneda
-      const pasada = Math.abs((((u - v + 60) % 7) + 7) % 7 - 3.5)
+      const pasada = Math.abs(((u - v + 60) % 7) - 3.5)
       const borde = u + v * 1.1 - 9 + pasada * 1.3
       if (borde < 0) return luz
       if (borde < 1.6) return C.agua5
