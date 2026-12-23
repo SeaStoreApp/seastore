@@ -130,7 +130,7 @@
     "fase": 1,
     "descripcion": "Se respeta la opción de Windows que reduce las animaciones",
     "comoSeComprueba": "Activarla en Windows y ver que las animaciones paran",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "ficha-plantilla",
