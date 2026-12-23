@@ -45,17 +45,19 @@ for (const [estado, titulo, accion] of [
   })
 }
 
+const enLaBiblioteca = (nombre: string) => pagina.getByRole('tab', { name: nombre })
+
 test('cargando: se avisa si tarda, y las demás secciones siguen a mano', async () => {
   await abrirEn('cargando')
   await expect(mensaje('Cargando la Tienda')).toBeVisible()
   await pagina.getByRole('navigation').getByRole('button', { name: 'Biblioteca' }).click()
-  await expect(mensaje('Tu biblioteca está vacía')).toBeVisible()
+  await expect(enLaBiblioteca('Calculadora eléctrica')).toBeVisible()
 })
 
-test('sin conexión: se puede ir a la Biblioteca', async () => {
+test('sin conexión: se puede ir a la Biblioteca, y las apps instaladas siguen ahí', async () => {
   await abrirEn('sin-conexion')
   await pagina.getByRole('button', { name: 'Ir a la Biblioteca' }).click()
-  await expect(mensaje('Tu biblioteca está vacía')).toBeVisible()
+  await expect(enLaBiblioteca('Calculadora eléctrica')).toBeVisible()
 })
 
 test('si el catálogo llega enseguida, la pantalla de carga no parpadea', async () => {

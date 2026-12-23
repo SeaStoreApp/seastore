@@ -50,6 +50,8 @@ test('se recorre solo con el teclado, con tabulador y con flechas', async () => 
 })
 
 test('los botones de las pantallas vacías llevan a otra sección sin perder el foco', async () => {
+  await app.evaluate(() => void (process.env['SEASTORE_ESTADO'] = 'biblioteca-0'))
+  await pagina.reload()
   await opcion('Descargas').click()
   await pagina.getByRole('button', { name: 'Ver la Biblioteca' }).press('Enter')
   await esperarSeccion('Biblioteca')

@@ -5,7 +5,11 @@ let pagina: Page
 const fallos: string[] = []
 
 test.beforeAll(async ({}, info) => {
-  app = await _electron.launch({ args: ['.', `--user-data-dir=${info.outputPath('datos')}`] })
+  // Con la Biblioteca y Descargas vacías se ven sus escenas enteras, con el pulpo y la grúa.
+  app = await _electron.launch({
+    args: ['.', `--user-data-dir=${info.outputPath('datos')}`],
+    env: { ...process.env, SEASTORE_ESTADO: 'biblioteca-0' }
+  })
   app.on('window', (ventana) => {
     ventana.on('console', (mensaje) => mensaje.type() === 'error' && fallos.push(mensaje.text()))
     ventana.on('pageerror', (error) => fallos.push(String(error)))
