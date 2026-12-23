@@ -92,6 +92,14 @@ export const AJUSTES = {
     balanceo: 1
   },
 
+  /** La cabecera de cada ficha. */
+  ficha: {
+    /** Velocidad de las olas en el horizonte y en primer plano. */
+    olas: [0.5, 2.5],
+    /** Cambios por segundo en el reflejo del color de la app. */
+    reflejos: 9
+  },
+
   /** Velocidad de las motas de luz de Descargas: de las lejanas a las cercanas. */
   plancton: [0.5, 1.6]
 }

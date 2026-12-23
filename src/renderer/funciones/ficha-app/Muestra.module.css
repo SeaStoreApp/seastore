@@ -1,0 +1,98 @@
+.titulo {
+  margin-bottom: var(--espacio-2);
+  font: var(--letra-titulo);
+}
+
+.muestra {
+  display: grid;
+  grid-template-columns: repeat(var(--columnas), minmax(0, calc(var(--pixel) * 320)));
+  gap: var(--espacio-2);
+  list-style: none;
+}
+
+.muestra > li {
+  container-type: inline-size;
+}
+
+@container (width < 55rem) {
+  .muestra {
+    grid-template-columns: repeat(min(var(--columnas), 2), minmax(0, calc(var(--pixel) * 320)));
+  }
+}
+
+.video {
+  position: relative;
+}
+
+/* Las capturas son como fotos: se encogen con suavidad y sin ningún filtro. */
+.captura {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La portada es pixel art: no se encoge, se recorta por los lados con el dibujo en el centro. */
+.portada {
+  --lado: var(--pixel-fino);
+  position: absolute;
+  top: calc(50% - var(--lado) * 135);
+  left: min(0%, max(100% - var(--lado) * 480, 50% - var(--lado) * 348));
+  width: calc(var(--lado) * 480);
+  image-rendering: pixelated;
+}
+
+/* En una miniatura mayor que la portada, se amplía al doble. */
+@container (width > 30rem) {
+  .portada {
+    --lado: var(--pixel);
+  }
+}
+
+/* En la esquina, donde las portadas dejan sitio: en el centro taparía el dibujo. */
+.reproducir {
+  position: absolute;
+  bottom: calc(var(--pixel) * 5);
+  left: calc(var(--pixel) * 5);
+  display: flex;
+  align-items: center;
+  gap: var(--pixel);
+  padding-right: calc(var(--pixel) * 5);
+  border: var(--pixel) solid var(--texto);
+  background: var(--fondo);
+  color: var(--texto);
+  font: var(--letra-boton);
+}
+
+@container (width < 17rem) {
+  /* Aquí la portada no cabe de alto: baja un poco para que no se corte lo que lleva encima del dibujo. */
+  .portada {
+    top: calc(50% - var(--lado) * 126);
+  }
+
+  .reproducir {
+    padding-right: 0;
+  }
+
+  .palabra {
+    display: none;
+  }
+}
+
+.video:hover .reproducir {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+.aviso {
+  position: absolute;
+  inset: calc(var(--pixel) * 6) calc(var(--pixel) * 6) auto;
+  padding: calc(var(--pixel) * 2) var(--espacio-1);
+  border: var(--pixel) solid var(--aviso);
+  background: var(--fondo);
+  font: var(--letra-dato);
+}
+
+.aviso:empty {
+  display: none;
+}

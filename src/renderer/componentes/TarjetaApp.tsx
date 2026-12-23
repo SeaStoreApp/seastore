@@ -1,6 +1,7 @@
 import type { App } from '../../compartido'
 import { textos } from '../textos'
 import { DatosApp } from './DatosApp'
+import { Sello } from './Sello'
 import estilos from './TarjetaApp.module.css'
 
 /** Tarjeta de una app. Se puede pulsar entera, aunque para el teclado solo cuenta el nombre. */
@@ -20,6 +21,7 @@ export function TarjetaApp({ app, alAbrir }: { app: App; alAbrir: () => void }) 
         </h4>
         <p className={estilos.resumen}>{app.resumen}</p>
         <DatosApp app={app} />
+        <Sello app={app} />
       </div>
       {proxima && <p className={estilos.cinta}>{textos.proximamente}</p>}
     </article>

@@ -1,1 +1,1 @@
-export { FondoEscena, FondoMenu } from './Fondo'
+export { FondoEscena, FondoHorizonte, FondoMenu } from './Fondo'

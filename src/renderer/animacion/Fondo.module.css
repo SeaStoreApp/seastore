@@ -42,6 +42,26 @@
   }
 }
 
+/* El icono de la app, a flote sobre el horizonte. La altura del agua es la de horizonte.ts. */
+.horizonte {
+  --margen-motivo: 52;
+  background: var(--fondo);
+}
+
+@container (width < 58rem) {
+  .horizonte {
+    --margen-motivo: 14;
+  }
+}
+
+.icono {
+  position: absolute;
+  right: calc(var(--pixel-escena) * var(--margen-motivo));
+  bottom: calc(var(--pixel-escena) * 43);
+  width: calc(var(--pixel-escena) * 64);
+  image-rendering: pixelated;
+}
+
 /* Asoma un poco por encima de la superficie, para que las olas y la boya puedan subir. */
 .menu {
   --lado-pixel: var(--pixel);

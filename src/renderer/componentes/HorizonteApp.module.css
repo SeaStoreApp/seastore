@@ -1,0 +1,20 @@
+.horizonte {
+  container-type: inline-size;
+}
+
+/* A la derecha se deja libre lo que ocupa el icono, con su margen. */
+.texto {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: calc(var(--pixel) * 7);
+  min-height: calc(var(--pixel-escena) * 120);
+  padding: calc(var(--pixel) * 12) calc(var(--pixel-escena) * 158) calc(var(--pixel) * 12) calc(var(--pixel) * 16);
+}
+
+@container (width < 58rem) {
+  .texto {
+    padding-right: calc(var(--pixel-escena) * 86);
+    padding-left: calc(var(--pixel) * 10);
+  }
+}

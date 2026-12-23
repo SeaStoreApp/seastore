@@ -39,6 +39,7 @@
   /* Lado de un píxel del dibujo. pixel.ts los ajusta a la escala de Windows. */
   --pixel: 2px;
   --pixel-grande: 3px;
+  --pixel-fino: 1px;
   --pixel-escena: var(--pixel);
 
   /* Las letras pixeladas solo quedan nítidas a estos tamaños: su rejilla coincide con la del dibujo. */

@@ -1,0 +1,1 @@
+export { FichaApp } from './FichaApp'

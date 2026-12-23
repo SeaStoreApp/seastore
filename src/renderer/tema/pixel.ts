@@ -12,5 +12,7 @@ export function ajustarPixel(): void {
   const { style } = document.documentElement
   style.setProperty('--pixel', `${medidaPixel(2, escala)}px`)
   style.setProperty('--pixel-grande', `${medidaPixel(3, escala)}px`)
+  // La mitad del normal, hacia arriba: lo que se dibuja con él nunca se queda corto.
+  style.setProperty('--pixel-fino', `${Math.ceil(Math.round(medidaPixel(2, escala) * escala) / 2) / escala}px`)
   window.matchMedia(`(resolution: ${escala}dppx)`).addEventListener('change', ajustarPixel, { once: true })
 }

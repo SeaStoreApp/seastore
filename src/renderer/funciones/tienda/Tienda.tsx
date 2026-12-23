@@ -13,10 +13,11 @@ interface Props {
   catalogo: EstadoCatalogo
   reintentar: () => void
   irABiblioteca: () => void
+  abrirFicha: (app: App) => void
 }
 
-export function Tienda({ catalogo, reintentar, irABiblioteca }: Props) {
-  if (catalogo.estado === 'listo' && catalogo.apps.length > 0) return <Escaparate apps={catalogo.apps} />
+export function Tienda({ catalogo, reintentar, irABiblioteca, abrirFicha }: Props) {
+  if (catalogo.estado === 'listo' && catalogo.apps.length > 0) return <Escaparate apps={catalogo.apps} abrirFicha={abrirFicha} />
   return (
     <Pagina titulo={textos.tienda.titulo}>
       {catalogo.estado === 'listo' && <Vacia reintentar={reintentar} />}
@@ -27,7 +28,7 @@ export function Tienda({ catalogo, reintentar, irABiblioteca }: Props) {
   )
 }
 
-function Escaparate({ apps }: { apps: App[] }) {
+function Escaparate({ apps, abrirFicha }: { apps: App[]; abrirFicha: (app: App) => void }) {
   const [categoria, setCategoria] = useState<Categoria | 'todas'>('todas')
   const [busqueda, setBusqueda] = useState('')
   const buscador = useRef<HTMLInputElement>(null)
@@ -67,8 +68,8 @@ function Escaparate({ apps }: { apps: App[] }) {
       {visibles.length === 0 ? (
         <SinResultados verTodas={verTodas} />
       ) : (
-        <Listado titulo={titulo} apps={visibles} contar={!enPortada} vista={`${categoria} ${buscando}`}>
-          {(abrir) => enPortada && <Destacadas apps={apps} alAbrir={abrir} />}
+        <Listado titulo={titulo} apps={visibles} contar={!enPortada} vista={`${categoria} ${buscando}`} alAbrir={abrirFicha}>
+          {enPortada && <Destacadas apps={apps} alAbrir={abrirFicha} />}
         </Listado>
       )}
     </Pagina>

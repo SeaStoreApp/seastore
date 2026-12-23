@@ -20,6 +20,18 @@
   --dibujo: url('./imagenes/menu-estudios.png');
 }
 
+.flecha {
+  --dibujo: url('./imagenes/menu-flecha.png');
+}
+
+.reproducir {
+  --dibujo: url('./imagenes/menu-reproducir.png');
+}
+
+.sello {
+  --dibujo: url('./imagenes/menu-sello.png');
+}
+
 .juegos {
   --dibujo: url('./imagenes/menu-juegos.png');
 }

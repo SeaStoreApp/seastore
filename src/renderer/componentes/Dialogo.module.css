@@ -1,0 +1,29 @@
+.dialogo {
+  width: min(calc(var(--pixel) * 300), 100% - var(--espacio-5) * 2);
+  max-height: calc(100vh - var(--alto-barra) * 2);
+  margin: auto;
+  overflow: auto;
+  border: 0;
+  background: var(--panel);
+  color: var(--texto);
+}
+
+/* Por debajo de los botones de Windows, que siempre quedan encima. */
+.entero {
+  width: 100%;
+  max-width: none;
+  height: calc(100vh - var(--alto-barra));
+  max-height: none;
+  margin: var(--alto-barra) 0 0;
+  overflow: hidden;
+  background: none;
+}
+
+.dialogo::backdrop {
+  background: var(--fondo);
+  opacity: 0.88;
+}
+
+.entero::backdrop {
+  opacity: 1;
+}

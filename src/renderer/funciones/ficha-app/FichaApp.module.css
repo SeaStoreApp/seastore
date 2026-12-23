@@ -1,0 +1,110 @@
+.volver {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 2);
+  margin: calc(var(--pixel) * -1) 0 calc(var(--pixel) * -1) calc(var(--pixel) * -5);
+}
+
+.ficha {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.resumen {
+  font: var(--letra-titulo);
+  text-wrap: balance;
+}
+
+/* Las dos respuestas que busca quien llega: si es para él y qué tiene que hacer. */
+.claves {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--pixel) * 3) var(--espacio-3);
+}
+
+.claves dt {
+  color: var(--texto-suave);
+}
+
+.claves dd {
+  text-wrap: pretty;
+}
+
+.cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-columns: calc(var(--pixel) * 160);
+  grid-auto-flow: column;
+  align-items: start;
+  gap: var(--espacio-2);
+}
+
+.lado {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-2);
+}
+
+.descripcion {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+.funciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--pixel) * 130)), 1fr));
+  gap: var(--espacio-3) var(--espacio-4);
+  margin-top: var(--espacio-1);
+  list-style: none;
+}
+
+/* Un cabo del color de la app al lado de cada función. */
+.funcion {
+  padding-left: calc(var(--pixel) * 6);
+  border-left: calc(var(--pixel) * 2) solid var(--color-app);
+}
+
+.subtitulo {
+  margin-bottom: calc(var(--pixel) * 2);
+  font: var(--letra-boton);
+}
+
+.datos,
+.novedades {
+  display: grid;
+  gap: var(--espacio-2);
+  list-style: none;
+}
+
+.datos dt,
+.fecha {
+  color: var(--texto-suave);
+  font: var(--letra-dato);
+}
+
+/* Con sitio de sobra, los datos y las novedades van cada uno en su columna. */
+@container (width >= 80rem) {
+  .lado {
+    display: contents;
+  }
+}
+
+@container (width < 55rem) {
+  /* Volver y el botón de la app comparten la primera línea, y el nombre baja a la suya. */
+  .antes {
+    order: -2;
+  }
+
+  .cuerpo {
+    grid-auto-flow: row;
+  }
+
+  .claves {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .claves dd + dt {
+    margin-top: var(--espacio-1);
+  }
+}

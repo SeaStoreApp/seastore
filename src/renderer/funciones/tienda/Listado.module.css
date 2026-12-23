@@ -24,16 +24,3 @@
 .hueco {
   display: grid;
 }
-
-.aviso {
-  position: fixed;
-  right: var(--espacio-4);
-  bottom: var(--espacio-3);
-  padding: var(--espacio-1) var(--espacio-2);
-  border: var(--pixel) solid var(--aviso);
-  background: var(--fondo);
-}
-
-.aviso:empty {
-  display: none;
-}

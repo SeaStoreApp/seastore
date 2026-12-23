@@ -52,8 +52,60 @@
     "listado": "Todas las apps",
     "resultados": "Resultados",
     "unaApp": "1 app",
-    "variasApps": "{n} apps",
-    "sinFicha": "La ficha de {nombre} todavía no está hecha."
+    "variasApps": "{n} apps"
+  },
+  "ficha": {
+    "volver": "Volver",
+    "volverATienda": "Volver a la Tienda",
+    "acciones": {
+      "store": "Obtener en Microsoft Store",
+      "web": "Abrir en el navegador"
+    },
+    "pendiente": {
+      "store": "Todavía no se puede obtener. SeaStore está en construcción.",
+      "web": "Todavía no se puede abrir. SeaStore está en construcción.",
+      "video": "El vídeo todavía no está listo."
+    },
+    "paraQuien": "Para quién es",
+    "como": "Cómo conseguirla",
+    "conseguir": {
+      "store": "Gratis. Se instala desde la Microsoft Store.",
+      "web": "Gratis. Se abre en tu navegador, sin instalar nada.",
+      "proximamente": "Todavía no ha salido. Cuando salga, estará aquí y será gratis."
+    },
+    "muestra": "Cómo se ve",
+    "video": "Vídeo",
+    "verVideo": "Ver el vídeo",
+    "capturas": "Capturas",
+    "ampliar": "Ampliar la captura {n} de {total}",
+    "captura": "Captura {n} de {total}",
+    "anterior": "Captura anterior",
+    "siguiente": "Captura siguiente",
+    "cerrar": "Cerrar",
+    "queHace": "Qué puedes hacer",
+    "datos": "Datos de la app",
+    "tipo": "Tipo de app",
+    "tipos": {
+      "store": "Programa para Windows",
+      "web": "Página web"
+    },
+    "internet": "Internet",
+    "conInternet": "Hace falta para usarla",
+    "sinInternet": "No hace falta para usarla",
+    "edad": "Edad recomendada",
+    "desdeEdad": "A partir de {edad} años",
+    "versionActual": "Versión",
+    "novedades": "Novedades",
+    "version": "Versión {version}"
+  },
+  "sello": {
+    "nombre": "Cálculos comprobados",
+    "que": "Se han resuelto casos a mano y {nombre} ha dado el mismo resultado.",
+    "referencias": "Con qué se ha comprobado",
+    "version": "En qué versión",
+    "fecha": "Cuándo",
+    "limites": "No es una certificación oficial ni asegura que no haya ningún error. Tampoco sustituye la revisión de un técnico.",
+    "cerrar": "Entendido"
   },
   "biblioteca": {
     "titulo": "Biblioteca",

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { escenas } from './escenas'
 import estilos from './Fondo.module.css'
+import { Horizonte } from './horizonte'
 import { Menu } from './menu'
 import { montar, refrescar } from './motor'
 
@@ -11,6 +12,18 @@ export function FondoEscena({ escena }: { escena: keyof typeof escenas }) {
   return (
     <div className={`${estilos.escena} ${estilos[escena]}`} aria-hidden="true">
       <canvas ref={lienzo} className={estilos.lienzo} />
+    </div>
+  )
+}
+
+/** El mar con una app en el horizonte: su icono y su color, reflejado en el agua. */
+export function FondoHorizonte({ color, icono }: { color: string; icono: string }) {
+  const lienzo = useRef<HTMLCanvasElement>(null)
+  useLayoutEffect(() => montar(lienzo.current!, () => new Horizonte(color)), [color])
+  return (
+    <div className={`${estilos.escena} ${estilos.horizonte}`} aria-hidden="true">
+      <canvas ref={lienzo} className={estilos.lienzo} />
+      <img className={estilos.icono} src={icono} alt="" draggable={false} />
     </div>
   )
 }

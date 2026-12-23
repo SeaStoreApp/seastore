@@ -1,0 +1,16 @@
+.panel {
+  composes: borde from './Borde.module.css';
+  --borde: var(--agua-4);
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-2);
+  padding: calc(var(--pixel) * 10);
+  background: var(--panel);
+  box-shadow:
+    var(--marco),
+    inset 0 var(--pixel) var(--agua-3);
+}
+
+.titulo {
+  font: var(--letra-titulo);
+}

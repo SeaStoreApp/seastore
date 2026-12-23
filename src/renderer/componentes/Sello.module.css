@@ -1,0 +1,60 @@
+.sello {
+  composes: borde from './Borde.module.css';
+  --borde: var(--acento-sombra);
+  /* En la tarjeta, por encima de la zona que abre la ficha. */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 2);
+  justify-self: start;
+  padding: 0 calc(var(--pixel) * 5) 0 calc(var(--pixel) * 2);
+  background: var(--fondo);
+  box-shadow: var(--marco);
+  color: var(--acento);
+  font: var(--letra-dato);
+}
+
+.sello:hover {
+  --borde: var(--acento);
+  color: var(--acento-luz);
+}
+
+.sello:focus-visible {
+  outline-offset: calc(var(--pixel) * 3);
+}
+
+.detalle {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-2);
+  padding: calc(var(--pixel) * 10);
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 4);
+  color: var(--acento);
+  font: var(--letra-titulo);
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--pixel) * 2) var(--espacio-3);
+}
+
+.datos dt {
+  grid-column: 1;
+  color: var(--texto-suave);
+}
+
+.datos dd {
+  grid-column: 2;
+}
+
+.limites {
+  padding-left: calc(var(--pixel) * 5);
+  border-left: calc(var(--pixel) * 2) solid var(--aviso);
+}
