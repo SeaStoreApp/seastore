@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0, 1, 2, 3 y 4 terminadas. La siguiente es la 5, la ficha de app y el sello.
+**Fase 1:** partes 0, 1, 2, 3 y 4 terminadas. La 5, la ficha de app y el sello, está hecha en la rama `parte-5-ficha`, a falta de que se apruebe.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -15,7 +15,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2 | Protecciones automáticas | Terminada |
 | 3 | Estilo y menú | Terminada |
 | 4 | Tienda | Terminada |
-| 5 | Ficha de app y sello | Pendiente |
+| 5 | Ficha de app y sello | Hecha, por aprobar |
 | 6 | Biblioteca y Descargas | Pendiente |
 | 7 | GitHub | Pendiente |
 | 8 | Cierre de la fase | Pendiente |
@@ -39,6 +39,9 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 2026-12-23 | La Tienda usa el mar ya aprobado, sin las tres capas de fondo de la especificación | Se pidió no tocar el fondo. Detrás de las tarjetas va sin el puesto y atenuado, para que no compita con ellas |
 | 2026-12-23 | La destacada rota entre todas las apps publicadas | El catálogo de la especificación no tiene ningún campo para elegir destacadas |
 | 2026-12-23 | Buscar mira siempre en todas las categorías | Buscando dentro de una, una app de otra parecería no existir |
+| 2026-12-23 | El catálogo tiene un campo nuevo, `paraQuien` | Se pidió que la ficha diga enseguida para quién es la app. El apartado 4 de la especificación no lo recoge: falta decidir si se añade |
+| 2026-12-23 | La Tienda se esconde en vez de cerrarse al abrir una ficha | Así conserva la posición, la búsqueda y la categoría. También al volver de la Biblioteca o de Descargas |
+| 2026-12-23 | El botón de la ficha va arriba, en la línea del título, que no se desplaza | Está siempre a la vista y no tapa el contenido |
 | 2026-12-23 | Código público en una organización gratuita de GitHub | El plan gratuito solo permite proteger `main` y usar Pages en repositorios públicos |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
@@ -88,11 +91,22 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Ver cada estado:** `npm run estado vacio`, `cargando`, `sin-conexion` o `error`. No funciona en la app empaquetada.
 - **Destacada:** cambia cada 9 segundos (`ESPERA`, en `Destacadas.tsx`). Con las animaciones reducidas no cambia sola.
 - **Cambio de app destacada:** suben burbujas, lo tapan todo un instante y descubren la siguiente, en menos de un segundo. Se eligió el 2026-12-23 entre tres. El tiempo está en `usarRelevo.ts` y el dibujo en `herramientas/dibujos/burbujas.mjs`. Si se pulsa otra vez a mitad, el efecto sigue y descubre la última pedida.
-- **Provisional:** al abrir una app sale el aviso «La ficha de… todavía no está hecha». Se quita en la parte 5, en `Listado.tsx`.
 - **Imágenes de las apps:** son bocetos rotulados que dibuja `npm run dibujos`, en `src/renderer/public/apps/`. Tienen el nombre y el tamaño finales. Quien las sustituya en la fase 2 tiene que quitarlas antes de `generar.mjs`, o las pisaría.
 - **Portadas:** la Tienda las recorta por arriba y por abajo. Lo importante tiene que caber en las 140 filas centrales y a la derecha.
 - **Cortes por tamaño:** los `@container` nuevos van en `rem`, que son ocho píxeles del dibujo. En píxeles fijos se descolocaban con Windows al 125 %.
 - **Falta comprobar:** la app con un lector de pantalla, y el consumo del fondo con las tarjetas delante.
+
+## Ficha de app y sello (parte 5)
+
+- **Una sola plantilla**, en `src/renderer/funciones/ficha-app/`. Se rellena con `src/main/catalogo/datos.ts`, y lo que una app no tenga no aparece.
+- **Los textos son un borrador** por revisar: para quién es, descripción, funciones, versiones y fechas. También cuáles necesitan internet.
+- **Cabecera:** el icono de la app está sobre el horizonte y su color se refleja en el agua. El dibujo está en `animacion/horizonte.ts` y sus velocidades, en `ajustes.ts`.
+- **Capturas y portadas:** son bocetos rotulados que dibuja `npm run dibujos`. Las capturas finales son de 1280×720 y se llaman `captura-1.png`, `captura-2.png`…
+- **Vídeo:** solo la portada. `ID_DEL_VIDEO` es un hueco y no hay nada conectado con YouTube.
+- **App de ejemplo:** es inventada y la única con el sello. Sale en la Tienda y en la rotación de destacadas, así que hay que quitarla antes de publicar. Si otra app lleva el sello, falla `tests/catalogo.test.ts`.
+- **El sello vale para una sola versión:** si la app cambia de versión, desaparece solo.
+- **Adelantado de la fase 6:** la galería de capturas y la cabecera animada. En `funciones.json` siguen sin verificar hasta entonces.
+- **Falta comprobar:** la ficha con un lector de pantalla y el consumo de la cabecera animada.
 
 ## Icono de Windows
 

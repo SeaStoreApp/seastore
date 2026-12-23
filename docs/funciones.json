@@ -137,28 +137,28 @@
     "fase": 1,
     "descripcion": "Una única plantilla de ficha: cabecera con el color de la app, funciones, novedades, tipo, si necesita internet y edad recomendada",
     "comoSeComprueba": "Abrir una ficha de la Store, una web y una próximamente",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "ficha-accion",
     "fase": 1,
     "descripcion": "El botón de acción está siempre visible, y las apps próximamente no lo tienen",
     "comoSeComprueba": "Desplazar la ficha entera y abrir una app próximamente",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "sello-visible",
     "fase": 1,
     "descripcion": "El sello \"Cálculos comprobados\" aparece en la tarjeta y en la ficha con icono y texto, no solo con color",
     "comoSeComprueba": "Mirar la App de ejemplo en la Tienda y en su ficha",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "sello-detalle",
     "fase": 1,
     "descripcion": "Al pulsar el sello se ve qué se comprobó, con qué referencia, versión y fecha, sin prometer que no haya errores ni sustituir a un técnico",
     "comoSeComprueba": "Pulsar el sello y leer el texto",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "biblioteca",
