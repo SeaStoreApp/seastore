@@ -7,14 +7,19 @@ import { Biblioteca } from './funciones/biblioteca'
 import { Descargas } from './funciones/descargas'
 import { FichaApp } from './funciones/ficha-app'
 import { Tienda } from './funciones/tienda'
-import { usarCatalogo } from './usarCatalogo'
+import { usarLectura } from './usarLectura'
+
+const leerCatalogo = () => window.seastore.leerCatalogo()
+const leerInstaladas = () => window.seastore.leerInstaladas()
 
 export function App() {
   const [seccion, setSeccion] = useState<Seccion>('tienda')
   const [ficha, setFicha] = useState<DatosDeApp>()
   const desdeDonde = useRef<Element>(null)
   const contenido = useRef<HTMLElement>(null)
-  const { catalogo, reintentar } = usarCatalogo()
+  const [catalogo, pedirCatalogo] = usarLectura(leerCatalogo)
+  // Va aparte del catálogo: sin internet, las apps instaladas siguen a mano.
+  const [instaladas, pedirInstaladas] = usarLectura(leerInstaladas)
 
   // El menú lleva siempre a la sección entera, también desde la ficha de una app.
   const elegir = (destino: Seccion) => {
@@ -27,16 +32,16 @@ export function App() {
     contenido.current?.focus()
     elegir(destino)
   }
-  const reintentarDesdeContenido = () => {
+  const reintentar = (pedir: () => void) => () => {
     contenido.current?.focus()
-    reintentar()
+    pedir()
   }
   const abrirFicha = (app: DatosDeApp) => {
     desdeDonde.current = document.activeElement
     contenido.current?.focus()
     setFicha(app)
   }
-  // Al volver, el foco regresa a la app que se abrió, sin mover la Tienda de donde estaba.
+  // Al volver, el foco regresa a la app que se abrió, sin mover la lista de donde estaba.
   const cerrarFicha = () => {
     contenido.current?.focus()
     flushSync(() => setFicha(undefined))
@@ -48,18 +53,33 @@ export function App() {
       <MenuLateral activa={seccion} alElegir={elegir} />
       <main ref={contenido} tabIndex={-1} className={estilos.contenido}>
         <div className={estilos.barra} />
-        {/* La Tienda no se cierra, solo se esconde: así conserva la posición, la búsqueda y la categoría. */}
+        {/* La Tienda y la Biblioteca no se cierran, solo se esconden: así conservan la posición, la búsqueda y lo elegido. */}
         <Activity mode={seccion === 'tienda' && ficha === undefined ? 'visible' : 'hidden'}>
           <Tienda
             catalogo={catalogo}
-            reintentar={reintentarDesdeContenido}
+            reintentar={reintentar(pedirCatalogo)}
             irABiblioteca={irDesdeContenido('biblioteca')}
             abrirFicha={abrirFicha}
           />
         </Activity>
-        {ficha !== undefined && <FichaApp app={ficha} volver={cerrarFicha} />}
-        {seccion === 'biblioteca' && <Biblioteca irATienda={irDesdeContenido('tienda')} />}
-        {seccion === 'descargas' && <Descargas irABiblioteca={irDesdeContenido('biblioteca')} />}
+        <Activity mode={seccion === 'biblioteca' && ficha === undefined ? 'visible' : 'hidden'}>
+          <Biblioteca
+            instaladas={instaladas}
+            reintentar={reintentar(pedirInstaladas)}
+            irATienda={irDesdeContenido('tienda')}
+            abrirFicha={abrirFicha}
+          />
+        </Activity>
+        {ficha !== undefined && (
+          <FichaApp app={ficha} desde={seccion === 'biblioteca' ? 'biblioteca' : 'tienda'} volver={cerrarFicha} />
+        )}
+        {seccion === 'descargas' && (
+          <Descargas
+            instaladas={instaladas}
+            reintentar={reintentar(pedirInstaladas)}
+            irABiblioteca={irDesdeContenido('biblioteca')}
+          />
+        )}
       </main>
     </div>
   )

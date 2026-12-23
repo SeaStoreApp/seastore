@@ -1,0 +1,49 @@
+.dibujo {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.cargando {
+  composes: dibujo;
+  width: calc(var(--pixel) * 32);
+  height: calc(var(--pixel) * 32);
+  background: url('./imagenes/anim-carga.png') 0 0 / 800%;
+  animation: rodar var(--duracion-carga) steps(8) infinite;
+}
+
+/* Con ocho fotogramas en tira, el 800 % deja a la vista uno, y el final queda uno más allá del último. */
+@keyframes rodar {
+  to {
+    background-position-x: calc(var(--pixel) * -256);
+  }
+}
+
+.sinConexion {
+  composes: dibujo;
+  width: calc(var(--pixel) * 72);
+  height: calc(var(--pixel) * 40);
+  background: url('./imagenes/estado-sin-conexion.png') 0 0 / 100%;
+}
+
+.error {
+  composes: dibujo;
+  width: calc(var(--pixel) * 56);
+  height: calc(var(--pixel) * 48);
+  background: url('./imagenes/estado-error.png') 0 0 / 100%;
+}
+
+.sinResultados {
+  composes: dibujo;
+  width: calc(var(--pixel) * 64);
+  height: calc(var(--pixel) * 48);
+  background: url('./imagenes/estado-sin-resultados.png') 0 0 / 100%;
+}
+
+/* En las ventanas más bajas el dibujo se saldría del marco, y lo importante es el mensaje. */
+@media (height < 680px) {
+  .sinConexion,
+  .error,
+  .sinResultados {
+    display: none;
+  }
+}

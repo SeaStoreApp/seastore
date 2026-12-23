@@ -1,0 +1,15 @@
+.novedades {
+  display: grid;
+  gap: var(--espacio-2);
+  list-style: none;
+}
+
+.version {
+  margin-bottom: calc(var(--pixel) * 2);
+  font: var(--letra-boton);
+}
+
+.fecha {
+  color: var(--texto-suave);
+  font: var(--letra-dato);
+}

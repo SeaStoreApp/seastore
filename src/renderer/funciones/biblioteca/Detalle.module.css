@@ -1,0 +1,37 @@
+.detalle {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--espacio-2);
+  min-height: 0;
+}
+
+.nombre {
+  font: var(--letra-titulo);
+  overflow-wrap: anywhere;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--pixel) * 2);
+}
+
+/* Llega hasta los bordes de la ventana, donde va la barra de desplazamiento en las demás pantallas. */
+.mas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--pixel) * 130)), 1fr));
+  align-content: start;
+  align-items: start;
+  gap: var(--espacio-2);
+  margin-right: calc(var(--espacio-4) * -1);
+  padding: 0 calc(var(--espacio-4) - var(--ancho-desplazar)) var(--espacio-4) 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+/* Aquí se mide la cabecera, no la página. En una estrecha, un nombre largo dejaría sin sitio a lo demás. */
+@container (width < 30rem) {
+  .nombre {
+    font: var(--letra-boton);
+  }
+}

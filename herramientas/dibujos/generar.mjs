@@ -26,6 +26,10 @@ const componentes = {
   'menu-reproducir': tienda.menuReproducir,
   'menu-sello': tienda.menuSello,
   borrar: tienda.borrar,
+  'anim-carga': tienda.animCarga,
+  'estado-sin-conexion': tienda.estadoSinConexion,
+  'estado-error': tienda.estadoError,
+  'estado-sin-resultados': tienda.estadoSinResultados,
   campana: menu.campana,
   'campana-luz': menu.campanaLuz,
   estacion: menu.estacion,
@@ -59,15 +63,11 @@ const animacion = {
   'descargas-motivo': escenas.descargas
 }
 
-/** Adornos y estados que solo usa la Tienda. */
+/** Adornos que solo usa la Tienda. */
 const funcionTienda = {
   flecha: tienda.flecha,
   onda: tienda.onda,
   fundido: tienda.fundido,
-  'anim-carga': tienda.animCarga,
-  'estado-sin-conexion': tienda.estadoSinConexion,
-  'estado-error': tienda.estadoError,
-  'estado-sin-resultados': tienda.estadoSinResultados,
   'transicion-burbujas': burbujas.transicionBurbujas,
   'transicion-burbujas-arriba': burbujas.transicionBurbujasArriba,
   'transicion-burbujas-abajo': burbujas.transicionBurbujasAbajo

@@ -15,6 +15,7 @@
     "web": "Web"
   },
   "proximamente": "Próximamente",
+  "version": "Versión {version}",
   "tienda": {
     "titulo": "Tienda",
     "vacia": {
@@ -56,7 +57,10 @@
   },
   "ficha": {
     "volver": "Volver",
-    "volverATienda": "Volver a la Tienda",
+    "volverA": {
+      "tienda": "Volver a la Tienda",
+      "biblioteca": "Volver a la Biblioteca"
+    },
     "acciones": {
       "store": "Obtener en Microsoft Store",
       "web": "Abrir en el navegador"
@@ -95,8 +99,7 @@
     "edad": "Edad recomendada",
     "desdeEdad": "A partir de {edad} años",
     "versionActual": "Versión",
-    "novedades": "Novedades",
-    "version": "Versión {version}"
+    "novedades": "Novedades"
   },
   "sello": {
     "nombre": "Cálculos comprobados",
@@ -111,16 +114,56 @@
     "titulo": "Biblioteca",
     "vacia": {
       "titulo": "Tu biblioteca está vacía",
-      "texto": "Las apps que instales se quedarán aquí, listas para abrir. ¿Buscas la primera?",
+      "texto": "Soy el pulpo de la Biblioteca: ocho brazos y ni una app que colocar. Elige la primera en la Tienda y aquí la tendrás, lista para abrir.",
       "accion": "Ir a la Tienda"
-    }
+    },
+    "cargando": {
+      "titulo": "Ordenando tu biblioteca",
+      "texto": "Estamos mirando qué apps tienes. Suele tardar un momento."
+    },
+    "error": {
+      "titulo": "La Biblioteca no se ha podido abrir",
+      "texto": "El fallo es de SeaStore y a tus apps no les ha pasado nada. También puedes abrirlas desde el menú Inicio de Windows.",
+      "accion": "Reintentar"
+    },
+    "sinResultados": {
+      "titulo": "No está en la estantería",
+      "texto": "Ninguna de tus apps se llama así. Prueba con otra palabra o mira todas.",
+      "accion": "Ver todas mis apps"
+    },
+    "buscar": "Buscar mis apps",
+    "lista": "Mis apps",
+    "unaApp": "1 app",
+    "variasApps": "{n} apps",
+    "abrir": "Abrir",
+    "pendiente": "Todavía no se puede abrir. SeaStore está en construcción.",
+    "verFicha": "Ver ficha",
+    "queEs": "Qué es",
+    "novedades": "Novedades"
   },
   "descargas": {
     "titulo": "Descargas",
+    "quienDescarga": "De descargar y actualizar tus apps se encarga la Microsoft Store.",
+    "abrirStore": "Abrir Microsoft Store",
+    "sinStore": {
+      "titulo": "La Microsoft Store no se ha podido abrir",
+      "texto": "Ábrela tú desde el menú Inicio de Windows: se llama «Microsoft Store». Dentro, entra en sus descargas.",
+      "motivo": "Si no la encuentras, puede que este ordenador no la tenga o que alguien la haya bloqueado, como pasa a veces en los de clase o del trabajo.",
+      "cerrar": "Entendido"
+    },
     "vacia": {
       "titulo": "No hay novedades",
       "texto": "Cuando una de tus apps se actualice, aquí verás qué ha cambiado.",
       "accion": "Ver la Biblioteca"
+    },
+    "cargando": {
+      "titulo": "Buscando novedades",
+      "texto": "Estamos mirando qué ha cambiado en tus apps. Suele tardar un momento."
+    },
+    "error": {
+      "titulo": "Las novedades no han llegado",
+      "texto": "El fallo es de SeaStore y a tus apps no les ha pasado nada. Vuelve a intentarlo dentro de un momento.",
+      "accion": "Reintentar"
     }
   }
 }

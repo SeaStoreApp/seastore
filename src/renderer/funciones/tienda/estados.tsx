@@ -1,4 +1,4 @@
-import { Boton, EscenaVacia } from '../../componentes'
+import { Boton, DibujoEstado, EscenaVacia } from '../../componentes'
 import { textos } from '../../textos'
 import estilos from './estados.module.css'
 
@@ -20,7 +20,7 @@ export function Cargando() {
       escena="tienda"
       titulo={cargando.titulo}
       texto={cargando.texto}
-      dibujo={<span className={estilos.cargando} />}
+      dibujo={<DibujoEstado nombre="cargando" />}
     />
   )
 }
@@ -31,7 +31,7 @@ export function SinConexion({ reintentar, irABiblioteca }: { reintentar: () => v
       escena="tienda"
       titulo={sinConexion.titulo}
       texto={sinConexion.texto}
-      dibujo={<span className={estilos.sinConexion} />}
+      dibujo={<DibujoEstado nombre="sinConexion" />}
     >
       <div className={estilos.botones}>
         <Boton alPulsar={reintentar}>{sinConexion.accion}</Boton>
@@ -49,7 +49,7 @@ export function FalloCarga({ reintentar }: { reintentar: () => void }) {
       escena="tienda"
       titulo={error.titulo}
       texto={error.texto}
-      dibujo={<span className={estilos.error} />}
+      dibujo={<DibujoEstado nombre="error" />}
     >
       <Boton alPulsar={reintentar}>{error.accion}</Boton>
     </EscenaVacia>
@@ -62,7 +62,7 @@ export function SinResultados({ verTodas }: { verTodas: () => void }) {
       escena="tienda"
       titulo={sinResultados.titulo}
       texto={sinResultados.texto}
-      dibujo={<span className={estilos.sinResultados} />}
+      dibujo={<DibujoEstado nombre="sinResultados" />}
     >
       <Boton alPulsar={verTodas}>{sinResultados.accion}</Boton>
     </EscenaVacia>

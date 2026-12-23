@@ -1,0 +1,25 @@
+.cuantas {
+  color: var(--texto-suave);
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: calc(var(--pixel) * 150) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--espacio-2);
+  height: 100%;
+}
+
+@container (width >= 80rem) {
+  .columnas {
+    grid-template-columns: calc(var(--pixel) * 190) minmax(0, 1fr);
+    gap: var(--espacio-3);
+  }
+}
+
+@container (width < 55rem) {
+  .columnas {
+    grid-template-columns: calc(var(--pixel) * 92) minmax(0, 1fr);
+    gap: var(--espacio-1);
+  }
+}

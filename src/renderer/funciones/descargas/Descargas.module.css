@@ -1,0 +1,51 @@
+.quien {
+  flex: 1;
+  color: var(--texto-suave);
+  text-wrap: balance;
+}
+
+/* Sin sitio para todo en una línea, la explicación baja a la suya. */
+@container (width < 55rem) {
+  .quien {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
+.dias,
+.novedades {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.novedades {
+  list-style: none;
+}
+
+.novedad {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--pixel) * 8);
+  align-items: start;
+}
+
+.icono {
+  width: calc(var(--pixel-fino) * 64);
+  background: var(--fondo);
+  image-rendering: pixelated;
+}
+
+.texto {
+  max-width: 75ch;
+  text-wrap: pretty;
+}
+
+.nombre {
+  font: var(--letra-boton);
+  overflow-wrap: anywhere;
+}
+
+.version {
+  color: var(--texto-suave);
+  font: var(--letra-dato);
+}

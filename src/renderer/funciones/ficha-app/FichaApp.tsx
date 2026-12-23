@@ -1,22 +1,29 @@
 import type { CSSProperties } from 'react'
 import type { App } from '../../../compartido'
-import { Boton, DatosApp, HorizonteApp, Icono, Pagina, Panel, Sello, SobreElMar } from '../../componentes'
-import { fechaLarga, textos } from '../../textos'
+import { Boton, DatosApp, HorizonteApp, Icono, Novedades, Pagina, Panel, Sello, SobreElMar } from '../../componentes'
+import { textos } from '../../textos'
 import { Accion } from './Accion'
 import estilos from './FichaApp.module.css'
 import { Muestra } from './Muestra'
 
 const t = textos.ficha
 
+interface Props {
+  app: App
+  /** La sección a la que se vuelve. */
+  desde: keyof typeof t.volverA
+  volver: () => void
+}
+
 /** La misma plantilla para todas las apps. Lo que una no tenga no se menciona ni deja hueco. */
-export function FichaApp({ app, volver }: { app: App; volver: () => void }) {
+export function FichaApp({ app, desde, volver }: Props) {
   const { descripcion, funciones, novedades } = app
   return (
     <Pagina
       titulo={app.nombre}
       antes={
         <div className={estilos.antes}>
-          <Boton tipo="secundario" etiqueta={t.volverATienda} alPulsar={volver}>
+          <Boton tipo="secundario" etiqueta={t.volverA[desde]} alPulsar={volver}>
             <span className={estilos.volver}>
               <Icono nombre="flecha" />
               {t.volver}
@@ -60,15 +67,7 @@ export function FichaApp({ app, volver }: { app: App; volver: () => void }) {
               </Panel>
               {novedades.length > 0 && (
                 <Panel titulo={t.novedades}>
-                  <ul className={estilos.novedades}>
-                    {novedades.map(({ version, fecha, texto }) => (
-                      <li key={version}>
-                        <h4 className={estilos.subtitulo}>{t.version.replace('{version}', version)}</h4>
-                        <p className={estilos.fecha}>{fechaLarga(fecha)}</p>
-                        <p>{texto}</p>
-                      </li>
-                    ))}
-                  </ul>
+                  <Novedades novedades={novedades} />
                 </Panel>
               )}
             </div>

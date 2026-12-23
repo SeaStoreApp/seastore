@@ -1,0 +1,27 @@
+.hueco {
+  position: relative;
+}
+
+/* Justo debajo del botón, sin mover nada. */
+.aviso {
+  position: absolute;
+  top: calc(100% + var(--pixel) * 6);
+  z-index: 1;
+  width: max-content;
+  max-width: 38ch;
+  padding: var(--espacio-1) var(--espacio-2);
+  border: var(--pixel) solid var(--aviso);
+  background: var(--fondo);
+}
+
+.derecha {
+  right: calc(var(--pixel) * 2);
+}
+
+.izquierda {
+  left: calc(var(--pixel) * 2);
+}
+
+.aviso:empty {
+  display: none;
+}

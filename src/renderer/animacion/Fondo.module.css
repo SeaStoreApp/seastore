@@ -22,16 +22,20 @@
   background: var(--fondo);
 }
 
-.biblioteca {
+.biblioteca,
+.agua {
   background: var(--agua-3);
 }
 
-.descargas {
+.descargas,
+.abismo {
   background: var(--agua-1);
 }
 
-/* Detrás de las tarjetas, el mar se atenúa para no competir con ellas. */
-.mar .lienzo {
+/* Detrás de las tarjetas y los paneles, el mar se atenúa para no competir con ellos. */
+.mar .lienzo,
+.agua .lienzo,
+.abismo .lienzo {
   opacity: 0.55;
 }
 

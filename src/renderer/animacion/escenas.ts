@@ -81,8 +81,10 @@ function filasDeOlas(): { y: number; tira: OffscreenCanvas }[] {
   return [...filas].map(([y, tira]) => ({ y, tira }))
 }
 
-/** Bajo el agua, con la estantería y el pulpo. */
+/** Bajo el agua y, si la Biblioteca está vacía, con la estantería y el pulpo. */
 class Biblioteca implements Pieza {
+  constructor(private readonly conPulpo: boolean) {}
+
   private tiempo = 0
   private readonly rayos = new Rayos()
   private readonly pulpo = new Pulpo()
@@ -126,6 +128,7 @@ class Biblioteca implements Pieza {
     fondo(ctx, 'biblioteca-algas', ancho, alto, plano.altoAlgas, vaivenAlgas(this.tiempo, 8))
     fondo(ctx, 'biblioteca-suelo', ancho, alto)
 
+    if (!this.conPulpo) return
     const [x, y] = [motivoX(medidas), alto - 260]
     ctx.drawImage(imagen('biblioteca-motivo'), x, y)
     this.pulpo.pintar(ctx, x + plano.pulpo[0]!, y + plano.pulpo[1]!)
@@ -134,8 +137,10 @@ class Biblioteca implements Pieza {
   }
 }
 
-/** El fondo del mar, con la grúa. */
+/** El fondo del mar y, si no hay novedades, con la grúa. */
 class Descargas implements Pieza {
+  constructor(private readonly conGrua: boolean) {}
+
   private tiempo = 0
   private readonly travesia = new Travesia([0, 0, 2])
   // Las que salen por debajo del texto se deshacen antes de llegar a él.
@@ -160,6 +165,7 @@ class Descargas implements Pieza {
     this.travesia.pintar(ctx, ancho, alto)
     fondo(ctx, 'descargas-algas', ancho, alto, plano.altoAlgas, vaivenAlgas(this.tiempo, 11))
     fondo(ctx, 'descargas-suelo', ancho, alto)
+    if (!this.conGrua) return
     const motivo = imagen('descargas-motivo')
     ctx.drawImage(motivo, motivoX(medidas), alto - motivo.height)
     for (const b of this.burbujas) b.pintar(ctx, 0, alto)
@@ -186,6 +192,8 @@ function vaivenAlgas(tiempo: number, semilla: number): number {
 export const escenas = {
   tienda: () => new Tienda(true),
   mar: () => new Tienda(false),
-  biblioteca: () => new Biblioteca(),
-  descargas: () => new Descargas()
+  biblioteca: () => new Biblioteca(true),
+  agua: () => new Biblioteca(false),
+  descargas: () => new Descargas(true),
+  abismo: () => new Descargas(false)
 }

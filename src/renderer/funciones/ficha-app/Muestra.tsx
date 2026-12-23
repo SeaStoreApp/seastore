@@ -1,9 +1,8 @@
 import { useState, type CSSProperties } from 'react'
 import type { App } from '../../../compartido'
-import { Icono, Miniatura } from '../../componentes'
+import { Icono, Miniatura, usarAviso } from '../../componentes'
 import { textos } from '../../textos'
 import estilos from './Muestra.module.css'
-import { usarAviso } from './usarAviso'
 import { Visor } from './Visor'
 
 const t = textos.ficha

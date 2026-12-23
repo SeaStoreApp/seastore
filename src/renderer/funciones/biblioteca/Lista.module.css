@@ -1,0 +1,65 @@
+/* Tan alta como sus apps, hasta donde llegue la ventana. */
+.lista {
+  --hueco: calc(var(--pixel) * 2);
+  align-self: start;
+  max-height: calc(100% - var(--hueco) * 2 - var(--espacio-4));
+  margin: var(--hueco);
+  overflow-y: auto;
+  background: var(--panel);
+  box-shadow:
+    0 calc(var(--hueco) * -1) var(--agua-4),
+    0 var(--hueco) var(--agua-4),
+    calc(var(--hueco) * -1) 0 var(--agua-4),
+    var(--hueco) 0 var(--agua-4);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--pixel) * 5);
+  align-items: center;
+  width: 100%;
+  padding: calc(var(--pixel) * 3) calc(var(--pixel) * 4) calc(var(--pixel) * 3) calc(var(--pixel) * 7);
+  color: var(--texto-suave);
+  font: var(--letra-boton);
+  text-align: left;
+}
+
+.app:hover {
+  background: var(--agua-3);
+  color: var(--texto);
+}
+
+/* La elegida lleva algo más que otro fondo: un cabo de su color. */
+.app[aria-selected='true'] {
+  background: var(--agua-4);
+  box-shadow: inset calc(var(--pixel) * 3) 0 var(--color-app);
+  color: var(--texto);
+}
+
+.app:focus-visible {
+  outline-offset: calc(var(--pixel) * -2);
+}
+
+.icono {
+  width: calc(var(--pixel-fino) * 64);
+  background: var(--fondo);
+  image-rendering: pixelated;
+}
+
+/* Los nombres largos se ven enteros, en las líneas que hagan falta. */
+.nombre {
+  overflow-wrap: anywhere;
+}
+
+/* En ventanas pequeñas, el sitio es para los nombres. */
+@container (width < 55rem) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(var(--pixel) * 24);
+  }
+
+  .icono {
+    display: none;
+  }
+}

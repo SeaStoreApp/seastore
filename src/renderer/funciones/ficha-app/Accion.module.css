@@ -3,27 +3,6 @@
   margin-left: auto;
 }
 
-.accion {
-  position: relative;
-}
-
-/* Justo debajo del botón, sin mover nada. */
-.aviso {
-  position: absolute;
-  top: calc(100% + var(--pixel) * 6);
-  right: calc(var(--pixel) * 2);
-  z-index: 1;
-  width: max-content;
-  max-width: 38ch;
-  padding: var(--espacio-1) var(--espacio-2);
-  border: var(--pixel) solid var(--aviso);
-  background: var(--fondo);
-}
-
-.aviso:empty {
-  display: none;
-}
-
 /* La misma cinta que en las tarjetas. */
 .proximamente {
   padding: var(--pixel) calc(var(--pixel) * 5) calc(var(--pixel) * 2);

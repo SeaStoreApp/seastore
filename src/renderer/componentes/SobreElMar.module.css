@@ -14,3 +14,9 @@
   overflow-y: auto;
   scrollbar-gutter: stable;
 }
+
+.quieto {
+  padding: var(--espacio-1) var(--espacio-4) 0;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}

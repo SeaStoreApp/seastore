@@ -69,15 +69,13 @@
   font: var(--letra-boton);
 }
 
-.datos,
-.novedades {
+.datos {
   display: grid;
   gap: var(--espacio-2);
   list-style: none;
 }
 
-.datos dt,
-.fecha {
+.datos dt {
   color: var(--texto-suave);
   font: var(--letra-dato);
 }

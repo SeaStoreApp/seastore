@@ -1,0 +1,14 @@
+.accion {
+  margin-left: auto;
+}
+
+.mensaje {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-2);
+  padding: calc(var(--pixel) * 10);
+}
+
+.titulo {
+  font: var(--letra-titulo);
+}
