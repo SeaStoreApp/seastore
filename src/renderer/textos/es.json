@@ -1,0 +1,31 @@
+{
+  "menu": {
+    "nombre": "Secciones",
+    "tienda": "Tienda",
+    "biblioteca": "Biblioteca",
+    "descargas": "Descargas"
+  },
+  "tienda": {
+    "titulo": "Tienda",
+    "vacia": {
+      "titulo": "Todavía no hay apps",
+      "texto": "Aquí aparecerán las apps de SeaStore. Todas son gratuitas."
+    }
+  },
+  "biblioteca": {
+    "titulo": "Biblioteca",
+    "vacia": {
+      "titulo": "Tu biblioteca está vacía",
+      "texto": "Las apps que instales se quedarán aquí, listas para abrir. ¿Buscas la primera?",
+      "accion": "Ir a la Tienda"
+    }
+  },
+  "descargas": {
+    "titulo": "Descargas",
+    "vacia": {
+      "titulo": "No hay novedades",
+      "texto": "Cuando una de tus apps se actualice, aquí verás qué ha cambiado.",
+      "accion": "Ver la Biblioteca"
+    }
+  }
+}

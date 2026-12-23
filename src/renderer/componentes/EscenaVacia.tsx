@@ -1,0 +1,22 @@
+import type { ReactNode } from 'react'
+import estilos from './EscenaVacia.module.css'
+
+interface Props {
+  escena: 'tienda' | 'biblioteca' | 'descargas'
+  titulo: string
+  texto: string
+  children?: ReactNode
+}
+
+/** Pantalla sin contenido: qué pasa, qué se puede hacer y una escena de fondo. */
+export function EscenaVacia({ escena, titulo, texto, children }: Props) {
+  return (
+    <section className={`${estilos.marco} ${estilos[escena]}`}>
+      <div className={estilos.mensaje}>
+        <h3 className={estilos.titulo}>{titulo}</h3>
+        <p className={estilos.texto}>{texto}</p>
+        {children}
+      </div>
+    </section>
+  )
+}

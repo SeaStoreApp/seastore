@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Menu, session } from 'electron'
+import { app, BrowserWindow, Menu, nativeTheme, session } from 'electron'
 import { join } from 'node:path'
 import { registrarEsquema, servirPaginas } from './paginas'
 import { esPaginaPropia, PAGINA_INICIAL } from './rutas'
@@ -8,6 +8,9 @@ const servidorDesarrollo = app.isPackaged ? undefined : process.env['ELECTRON_RE
 const paginaInicial = servidorDesarrollo ?? PAGINA_INICIAL
 
 registrarEsquema()
+
+// Sin esto, Windows tiñe de rojo y azul los cantos de las letras pixeladas.
+app.commandLine.appendSwitch('disable-lcd-text')
 
 app.on('web-contents-created', (_evento, contenido) => {
   contenido.on('will-navigate', (evento) => {
@@ -27,11 +30,17 @@ async function abrirVentana(): Promise<void> {
   session.defaultSession.setPermissionCheckHandler(() => false)
   servirPaginas(join(import.meta.dirname, '../renderer'))
   Menu.setApplicationMenu(null)
+  nativeTheme.themeSource = 'dark'
 
   const ventana = new BrowserWindow({
     title: 'SeaStore',
     width: 1280,
     height: 720,
+    minWidth: 960,
+    minHeight: 600,
+    // Los botones de Windows flotan sobre la interfaz. El alto es `--alto-barra` en tema.css.
+    titleBarStyle: 'hidden',
+    titleBarOverlay: { color: '#00000000', symbolColor: 'white', height: 36 },
     show: false,
     webPreferences: {
       preload: join(import.meta.dirname, '../preload/index.cjs'),

@@ -1,0 +1,144 @@
+/* Un corte del mar: arriba el nombre, luego la superficie y, debajo, una sección por profundidad.
+   Todas las medidas son píxeles del dibujo, para que los adornos y los botones encajen. */
+.columna {
+  --boya: calc(var(--pixel) * 23);
+  --fila: calc(var(--pixel) * 40);
+  --primera-fila: calc(var(--pixel) * 34);
+  --superficie: calc(var(--pixel) * 12);
+  display: grid;
+  grid-template-rows: calc(var(--pixel) * 42) minmax(0, 1fr);
+  width: calc(var(--pixel) * 120);
+  image-rendering: pixelated;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 5);
+  padding: calc(var(--pixel) * 6) 0 0 calc(var(--pixel) * 8);
+  app-region: drag;
+}
+
+.logo {
+  width: calc(var(--pixel) * 32);
+  aspect-ratio: 1;
+  background: url('./imagenes/logo-32.png') 0 0 / 100%;
+}
+
+.nombre {
+  font: var(--letra-titulo);
+}
+
+.mar {
+  position: relative;
+  overflow: hidden;
+  background:
+    url('./imagenes/menu-superficie.png') left top / 100% no-repeat,
+    url('./imagenes/menu-fondo.png') left bottom / 100% no-repeat,
+    linear-gradient(var(--panel), var(--panel)) 0 calc(var(--pixel) * 28) no-repeat;
+}
+
+.lista {
+  position: relative;
+  padding-top: var(--primera-fila);
+  list-style: none;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 11);
+  width: 100%;
+  height: var(--fila);
+  padding-left: calc(var(--pixel) * 11);
+  color: var(--texto-suave);
+  font: var(--letra-boton);
+  text-align: left;
+}
+
+.opcion:hover,
+.opcion[aria-current] {
+  color: var(--texto);
+}
+
+.opcion:focus-visible {
+  outline-offset: calc(var(--pixel) * -2);
+}
+
+.parada {
+  display: grid;
+  place-items: center;
+  width: calc(var(--pixel) * 24);
+  aspect-ratio: 1;
+  background: url('./imagenes/estacion.png') 0 0 / 100%;
+}
+
+.opcion[aria-current] .parada {
+  background: none;
+}
+
+/* El dibujo hace de plantilla y el color lo pone el texto. */
+.icono {
+  width: calc(var(--pixel) * 16);
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: var(--dibujo) 0 0 / 100%;
+}
+
+.opcion:hover .icono {
+  background: var(--acento);
+}
+
+.tienda {
+  --dibujo: url('./imagenes/menu-tienda.png');
+}
+
+.biblioteca {
+  --dibujo: url('./imagenes/menu-biblioteca.png');
+}
+
+.descargas {
+  --dibujo: url('./imagenes/menu-descargas.png');
+}
+
+/* Campana de buceo: cuelga de la boya y baja hasta la sección elegida. El cable y la luz van por
+   detrás de los botones y la campana por delante: son dos piezas que se mueven a la vez. */
+.cable {
+  position: absolute;
+  inset: var(--superficie) 0 0;
+  overflow: hidden;
+}
+
+.campana,
+.luz {
+  position: absolute;
+  transform: translateY(calc(var(--fila) * var(--profundidad)));
+  transition: transform var(--duracion-inmersion) cubic-bezier(0.5, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.campana {
+  top: calc(var(--primera-fila) + var(--pixel));
+  left: calc(var(--boya) - var(--pixel) * 18);
+  width: calc(var(--pixel) * 36);
+  height: calc(var(--pixel) * 40);
+  background: url('./imagenes/campana.png') 0 0 / 100%;
+}
+
+.luz {
+  top: calc(var(--primera-fila) - var(--superficie) + var(--pixel) * 6);
+  left: calc(var(--pixel) * 38);
+  width: calc(var(--pixel) * 78);
+  height: calc(var(--pixel) * 28);
+  background: url('./imagenes/campana-luz.png') 0 0 / 100%;
+}
+
+.luz::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: calc(var(--pixel) * -16);
+  width: calc(var(--pixel) * 2);
+  height: 100vh;
+  background: linear-gradient(to right, var(--texto-suave) 50%, var(--agua-5) 50%);
+}

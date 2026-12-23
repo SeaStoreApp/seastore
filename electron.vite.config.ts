@@ -27,6 +27,8 @@ export default defineConfig({
   },
   renderer: {
     plugins: [react()],
+    // La CSP de la app compilada no admite `data:`, así que ninguna imagen puede ir dentro del CSS.
+    build: { assetsInlineLimit: 0 },
     server: {
       headers: { 'Content-Security-Policy': cspDesarrollo }
     }

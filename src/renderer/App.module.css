@@ -1,0 +1,19 @@
+.app {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  height: 100vh;
+}
+
+.contenido {
+  position: relative;
+  min-height: 0;
+  outline: none;
+}
+
+/* Sustituye a la barra de título: desde aquí se arrastra la ventana. */
+.barra {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--alto-barra);
+  app-region: drag;
+}

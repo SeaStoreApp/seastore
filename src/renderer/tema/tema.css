@@ -1,0 +1,106 @@
+/* Único sitio con colores, letras y medidas (docs/SPEC.md, apartado 3). Lo vigila eslint.config.js. */
+
+@font-face {
+  font-family: 'Jersey 10';
+  src: url('./letras/jersey-10.woff2') format('woff2');
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Jersey 15';
+  src: url('./letras/jersey-15.woff2') format('woff2');
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./letras/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  /* Colores del apartado 7 */
+  --fondo: #0b1622;
+  --panel: #13263a;
+  --acento: #2dd4bf;
+  --aviso: #ff7a59;
+  --texto: #e6f1f5;
+
+  /* Sus sombras y luces */
+  --texto-suave: #b4cad6;
+  --agua-1: #0f1e2e;
+  --agua-3: #1b3650;
+  --agua-4: #274b69;
+  --agua-5: #3d6c8c;
+  --acento-sombra: #178a80;
+  --acento-luz: #a3f7ea;
+
+  /* Lado de un píxel del dibujo. pixel.ts los ajusta a la escala de Windows. */
+  --pixel: 2px;
+  --pixel-grande: 3px;
+  --pixel-escena: var(--pixel);
+
+  /* Las letras pixeladas solo quedan nítidas a estos tamaños: su rejilla coincide con la del dibujo. */
+  --letra-pagina: calc(var(--pixel) * 27) / 1.1 'Jersey 15', sans-serif;
+  --letra-titulo: calc(var(--pixel) * 18.6667) / 0.95 'Jersey 10', sans-serif;
+  --letra-boton: calc(var(--pixel) * 13.5) / 1.1 'Jersey 15', sans-serif;
+  --letra-texto: 400 17px / 1.6 'Inter', sans-serif;
+
+  --espacio-1: 8px;
+  --espacio-2: 16px;
+  --espacio-3: 24px;
+  --espacio-4: 32px;
+  --espacio-5: 48px;
+
+  /* Franja de arriba para mover la ventana. Coincide con la de src/main/index.ts. */
+  --alto-barra: 36px;
+
+  --duracion-corta: 90ms;
+  --duracion-inmersion: 420ms;
+
+  color-scheme: dark;
+}
+
+/* Desde esta anchura cabe el dibujo más ampliado. */
+@media (min-width: 1600px) {
+  :root {
+    --pixel-escena: var(--pixel-grande);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracion-corta: 0ms;
+    --duracion-inmersion: 0ms;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--fondo);
+  color: var(--texto);
+  font: var(--letra-texto);
+  user-select: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--pixel) solid var(--texto);
+  outline-offset: var(--pixel);
+}
