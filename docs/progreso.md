@@ -4,7 +4,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 ## Estado
 
-**Fase 1:** partes 0 a 7 terminadas. La siguiente es la 8, el cierre de la fase.
+**Fase 1:** las ocho partes están hechas. Falta que quien lleva el proyecto una la parte 8 y pruebe la opción de Windows que reduce las animaciones. La fase 2 no se empieza hasta entonces.
 
 El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). Al acabar cada parte se para hasta que esté probada y aprobada.
 
@@ -18,7 +18,7 @@ El plan aprobado de las partes 1 a 8 está en [plan-fase-1.md](plan-fase-1.md). 
 | 5 | Ficha de app y sello | Terminada |
 | 6 | Biblioteca y Descargas | Terminada |
 | 7 | GitHub | Terminada |
-| 8 | Cierre de la fase | Pendiente |
+| 8 | Cierre de la fase | Pendiente de unir |
 
 ## Decisiones y motivos
 
@@ -100,7 +100,7 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Imágenes de las apps:** son bocetos rotulados que dibuja `npm run dibujos`, en `src/renderer/public/apps/`. Tienen el nombre y el tamaño finales. Quien las sustituya en la fase 2 tiene que quitarlas antes de `generar.mjs`, o las pisaría.
 - **Portadas:** la Tienda las recorta por arriba y por abajo. Lo importante tiene que caber en las 140 filas centrales y a la derecha.
 - **Cortes por tamaño:** los `@container` nuevos van en `rem`, que son ocho píxeles del dibujo. En píxeles fijos se descolocaban con Windows al 125 %.
-- **Falta comprobar:** la app con un lector de pantalla, y el consumo del fondo con las tarjetas delante.
+- **Falta comprobar:** la app con un lector de pantalla.
 
 ## Ficha de app y sello (parte 5)
 
@@ -112,7 +112,7 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **App de ejemplo:** es inventada y la única con el sello. Sale en la Tienda y en la rotación de destacadas, así que hay que quitarla antes de publicar. Si otra app lleva el sello, falla `tests/catalogo.test.ts`.
 - **El sello vale para una sola versión:** si la app cambia de versión, desaparece solo.
 - **Adelantado de la fase 6:** la galería de capturas y la cabecera animada. En `funciones.json` siguen sin verificar hasta entonces.
-- **Falta comprobar:** la ficha con un lector de pantalla y el consumo de la cabecera animada.
+- **Falta comprobar:** la ficha con un lector de pantalla.
 
 ## Biblioteca y Descargas (parte 6)
 
@@ -137,6 +137,50 @@ Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El n
 - **Probado** con un cambio roto a propósito: el botón de unir quedó desactivado. Se cerró sin unir y se borró su rama.
 - **El Windows de GitHub** trae las animaciones apagadas, una pantalla de 1024 de ancho y ninguna Microsoft Store. Las pruebas no deben dar por hecho lo contrario.
 - **Visto de paso, sin tocar:** en ventanas estrechas, al final de la lista de la Biblioteca se recortan 0,7 píxeles del borde de la última app. No se aprecia.
+
+## Cierre de la fase 1 (parte 8)
+
+- **Simplificado sin cambiar nada a la vista:** se comparan 86 capturas, 43 pantallas y estados a 1280×720 y a 1920×1080. Todas son idénticas, píxel a píxel, a las de antes de la parte 8.
+- **Accesibilidad:** medido el contraste de 414 textos sobre su fondo real; todos superan el mínimo (4,5 a 1, o 3 a 1 en letra grande). Con el teclado se llega a todo, y el foco vuelve a su sitio al cerrar un diálogo o una ficha.
+- **Protecciones:** provocado un fallo de cada clase en una copia. Todos se detectan, y el hook `Stop` bloquea.
+
+Una revisión independiente encontró doce posibles fallos. Corregidos, con su prueba:
+
+| Fallo | Arreglo |
+|---|---|
+| Con Windows al 125 % y la ventana pequeña, en la Biblioteca «Abrir» quedaba fuera de la pantalla | En esa cabecera tan estrecha se quita el dibujo y los botones caben |
+| En pantallas pequeñas o muy ampliadas, la ventana no cabía | La medida mínima se limita a la pantalla (`src/main/medidas.ts`) |
+| Al pasar de app destacada con las flechas desde «Ver la app», se perdía el foco | Pasa al botón de la app nueva |
+| Un aviso viejo de «Abrir» reaparecía al volver a la Biblioteca | Se borra al salir |
+| Un doble clic en el sello podía abrirlo y cerrarlo | El segundo clic no cuenta |
+| Los temas de contraste de Windows borraban iconos y bordes | La app conserva siempre sus colores |
+| El lint dejaba pasar textos en `titulo`, `texto`, `etiqueta` y `aviso`, estilos sueltos en `style` y archivos de otro módulo en el CSS | Ahora dan error. `tests/limites.test.ts` vigila también las importaciones y su orden |
+
+Descartados tras comprobarlos: el permiso de PowerShell ya cubre `git -c`, porque ahí no se distinguen mayúsculas, y los tres plugins de la especificación están activos.
+
+**Medidas** en el mismo i5-1135G7 con gráfica Iris Xe, con batería. Procesador y gráfica son la parte del total del equipo. Es la app compilada, sin empaquetar todavía:
+
+| Situación | Procesador | Gráfica | Memoria privada |
+|---|---|---|---|
+| Tienda, a 1280×720 | 2,6 % | 2,8 % | 227 MB |
+| Biblioteca | 2,1 % | 2,6 % | 247 MB |
+| Descargas | 2,2 % | 2,6 % | 247 MB |
+| Ficha | 2,4 % | 3,0 % | 260 MB |
+| Tienda, a pantalla completa (1920×1080) | 2,6 % | 6,3 % | 290 MB |
+| Con las animaciones reducidas (simulado) | 0,0 % | 0 % | 259 MB |
+| Minimizada | 0,0 % | 0 % | 224 MB |
+
+- **Abrirse:** de 0,6 a 0,7 segundos hasta la primera imagen y de 0,7 a 0,8 hasta ver la Tienda entera, en seis veces. El primer arranque tras encender el ordenador será más lento y no se ha medido.
+- **No se ha podido comprobar:** un lector de pantalla, la opción de Windows que reduce las animaciones activada de verdad, un ordenador sin Microsoft Store y la app instalada.
+- **Por decidir:** con una búsqueda escrita, elegir una categoría busca solo dentro de ella y puede decir que no hay nada. Al escribir, en cambio, se busca en todas.
+- **Sin tocar:** `Fondo.module.css` y `EscenaVacia.module.css` cambian de tamaño a 880 píxeles fijos, no en `rem`. Pasarlo a `rem` cambiaría el aspecto al 125 %.
+
+Para otras fases:
+
+- **Fase 4:** se pueden abrir dos SeaStore a la vez, y las dos escribirían la misma copia del catálogo.
+- **Fase 4:** una fecha mal escrita en el catálogo dejaría la app en blanco. Hay que validar las fechas y que un fallo en una pantalla no tire toda la interfaz.
+- **Fase 4:** la Biblioteca y la Tienda leen el catálogo cada una por su lado; con internet serían dos descargas.
+- **Al empaquetar:** desactivar en Electron lo que solo sirve para desarrollar (`RunAsNode`, `NODE_OPTIONS`, `--inspect`) y cargar solo desde el paquete.
 
 ## Icono de Windows
 
