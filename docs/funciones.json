@@ -74,14 +74,14 @@
     "fase": 1,
     "descripcion": "Las letras van dentro de la app y muestran bien tildes, ñ, ¿ y ¡",
     "comoSeComprueba": "Abrir la app sin internet y mirar esos caracteres",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "textos-separados",
     "fase": 1,
     "descripcion": "Todos los textos de la interfaz están en textos/es.json, listo para añadir otro idioma",
     "comoSeComprueba": "Cambiar un texto del archivo y ver que cambia en la app",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "tienda-destacada",
