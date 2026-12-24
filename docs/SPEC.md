@@ -329,22 +329,7 @@ En las apps de cálculo, separa el motor de cálculo de la interfaz. El motor so
 
 ### 8.1 Calculadora eléctrica
 
-Sencilla. **La prioridad es la exactitud, no la cantidad de funciones.**
-
-| Cálculo | Fórmula | Caso de prueba |
-|---|---|---|
-| Ley de Ohm | I = V / R | 230 V, 46 Ω → 5 A |
-| Intensidad monofásica | I = P / (V · cos φ) | 2.300 W, 230 V, cos φ 1 → 10 A |
-| Intensidad trifásica | I = P / (√3 · V · cos φ) | 10 kW, 400 V, cos φ 0,9 → 16,04 A |
-| Consumo y coste | E = P · t | 2.000 W, 3 h, 0,15 €/kWh → 6 kWh y 0,90 € |
-
-- Unidades siempre visibles y elegidas por el usuario.
-- Bloquea datos imposibles: resistencia o tensión cero, valores negativos, cos φ fuera de 0 a 1 (el 0 no se admite). Da un aviso, nunca un resultado.
-- Coma como separador decimal. Si un número es ambiguo, como `1.500`, pregunta al usuario qué quiso decir.
-- Etiquetas precisas: "tensión entre fases" en trifásica y "potencia eléctrica absorbida". Avisa de que la placa de un motor indica la potencia en el eje.
-- Muestra la fórmula con los números del usuario. Redondea solo al mostrar el resultado.
-- El precio del kWh lo pone el usuario. No inventes una tarifa.
-- **Ejemplos:** los cuatro casos de prueba de la tabla, presentados como situaciones cotidianas. Por ejemplo, un aparato de 2.000 W encendido 3 horas.
+Sus cálculos, casos de prueba y reglas están solo en [su propia especificación](https://github.com/SeaStoreApp/calculadora-electrica/blob/main/docs/SPEC.md). Lo común de este documento también se le aplica.
 
 ### 8.2 Canalizaciones
 
