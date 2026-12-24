@@ -249,7 +249,7 @@
     "fase": 3,
     "descripcion": "La Calculadora eléctrica cumple su propia especificación y está en la Microsoft Store",
     "comoSeComprueba": "Todas las funciones de docs/funciones.json de su repositorio están verificadas",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "catalogo-validar",
@@ -365,42 +365,42 @@
   },
   {
     "id": "actualizar-apps",
-    "fase": 5,
+    "fase": 10,
     "descripcion": "Las apps se actualizan por la Microsoft Store sin perder datos",
     "comoSeComprueba": "Pasar la Calculadora de la 1.0.0 a la 1.0.1",
     "verificada": false
   },
   {
     "id": "actualizar-app-abierta",
-    "fase": 5,
+    "fase": 10,
     "descripcion": "Se sabe qué ocurre si la app está abierta al actualizarse",
     "comoSeComprueba": "Actualizar con la app abierta y anotar el resultado",
     "verificada": false
   },
   {
     "id": "actualizar-cortada",
-    "fase": 5,
+    "fase": 10,
     "descripcion": "Una descarga cortada o corrupta no estropea la versión instalada",
     "comoSeComprueba": "Cortar la conexión durante una actualización",
     "verificada": false
   },
   {
     "id": "actualizar-seastore",
-    "fase": 5,
+    "fase": 10,
     "descripcion": "SeaStore se actualiza por la Microsoft Store sin perder datos",
     "comoSeComprueba": "Pasar SeaStore de la 1.0.0 a la 1.0.1",
     "verificada": false
   },
   {
     "id": "descargas-store",
-    "fase": 5,
+    "fase": 4,
     "descripcion": "Un botón de Descargas abre \"Descargas y actualizaciones\" de la Microsoft Store",
     "comoSeComprueba": "Pulsarlo en la versión instalada",
     "verificada": false
   },
   {
     "id": "desinstalar-datos",
-    "fase": 5,
+    "fase": 8,
     "descripcion": "Actualizar o desinstalar nunca borra los datos del usuario sin preguntarle",
     "comoSeComprueba": "Desinstalar una app con datos guardados",
     "verificada": false
