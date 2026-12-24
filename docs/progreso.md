@@ -8,7 +8,22 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 **Fase 2, las imágenes:** terminada. Todas sus funciones están verificadas, salvo `imagenes-cupo`, aparcada con Cloudflare.
 
-**Fase 3, la Calculadora eléctrica:** en marcha, en [su propio repositorio](https://github.com/SeaStoreApp/calculadora-electrica). Allí están su especificación, sus funciones y su progreso.
+**Fase 3, la Calculadora eléctrica:** terminada, con sus 28 funciones verificadas en [su propio repositorio](https://github.com/SeaStoreApp/calculadora-electrica). Está en la Microsoft Store en privado.
+
+**Fase 4, el catálogo y la Microsoft Store:** en marcha. El plan aprobado está en [plan-fase-4.md](plan-fase-4.md). Al acabar cada parte se para hasta que esté probada y aprobada.
+
+| Parte | Contenido | Estado |
+|---|---|---|
+| 1 | El catálogo en `seastore-catalogo`, validado y publicado | En marcha |
+| 2 | La firma | Pendiente |
+| 3 | SeaStore lee el catálogo | Pendiente |
+| 4 | Obtener, detectar y abrir la Calculadora | Pendiente |
+| 5 | Las skills | Pendiente |
+| 6 | Cierre | Pendiente |
+
+**Fase 5:** repartida entre la 4, la 8 y la 10.
+
+**Fase 2, por partes:**
 
 | Parte | Contenido | Estado |
 |---|---|---|
@@ -66,6 +81,12 @@ El plan aprobado de las partes 1 a 8 de la fase 1 está en [plan-fase-1.md](plan
 | 2026-12-23 | El logo se queda en 32×32 y la Tienda, con su mar de la fase 1 | Ya estaban aprobados. La especificación pedía un logo de 64×64 y un fondo nuevo de tres capas |
 | 2026-12-24 | El apartado 8.1 y las 15 funciones de la fase 3 pasan al repositorio de la Calculadora | Cada requisito tiene un solo sitio válido. La tabla aprobada está en su `docs/traslado.md` |
 | 2026-12-24 | La Calculadora copia la base de SeaStore en vez de compartirla | Un cambio hecho para la Tienda no puede alterar la Calculadora. Un fallo en lo copiado se arregla en los dos sitios. Se revisa en la fase 7, con Canalizaciones |
+| 2026-12-24 | La fase 5 se reparte entre la 4, la 8 y la 10 | De instalar y actualizar se encarga la Microsoft Store |
+| 2026-12-24 | SeaStore no se hace pública sin haber probado una actualización real a la 1.0.1 | La Calculadora 1.0.1 se envía cuando haya un cambio que publicar, así que la prueba queda para la fase 10 |
+| 2026-12-24 | La Calculadora sigue privada hasta que SeaStore sea pública, en la fase 10 | Hacerla pública no tiene vuelta atrás |
+| 2026-12-24 | En el primer catálogo solo está publicada la Calculadora | Las otras cinco no existen o no se han revisado. Pasan a `publicada` en sus fases |
+| 2026-12-24 | Los programas de la clave solo usan lo que trae Node, y los revisa un subagente antes de usarlos | Una librería ajena podría leer la clave o la contraseña |
+| 2026-12-24 | El primer catálogo real no se firma hasta dar por buena una copia de la clave en un USB | Sin copia, perder el archivo obligaría a sacar otra versión de SeaStore |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
 
@@ -81,6 +102,12 @@ Hecha con Electron 45.8.2 en desarrollo y la Calculadora de Windows 11.2607.0.0,
 | `app.getApplicationInfoForProtocol` | Da error con apps de la Store: no usarla |
 
 Falta repetirla con SeaStore empaquetada y con la Calculadora desinstalada. El nombre que devuelve Windows está traducido, así que solo sirve para saber si hay algo instalado, no para identificar la app.
+
+## Prueba técnica: la página privada de la Calculadora (2026-12-24)
+
+`ms-windows-store://pdp/?ProductId=9PMT6SQSNJX4`, abierta desde Windows, enseña la página de la Calculadora aunque sea privada. La cuenta del portátil está en el grupo que puede verla. Falta abrirla desde SeaStore (parte 4) y desde una cuenta que no esté en el grupo.
+
+El nombre de paquete que le da la Store lleva el de su autor: no se escribe en ningún repositorio.
 
 ## Límites de las protecciones (parte 2)
 
@@ -238,8 +265,7 @@ Fuentes: [iconos de apps de Windows](https://learn.microsoft.com/en-us/windows/a
 ## Pendiente de decidir
 
 - **Fase 8:** dónde guardan sus datos Scratchy SEA y Asistente SEA. La Calculadora no guarda nada. Al desinstalar una app de la Store, Windows puede borrar los que guarda en su carpeta privada, y la especificación pide no borrarlos sin preguntar.
-- **Fase 4:** cuándo pasa la Calculadora de privada a pública. La Store admite [publicarla solo para ciertas cuentas](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/visibility-options), pero una vez pública ya no se puede volver atrás.
-- **Fase 4:** el texto de la ficha de la Calculadora. El borrador dice que Ohm calcula solo la intensidad, y calculará también la tensión y la resistencia.
+- **Fase 4, parte 1:** los textos de las seis fichas y las cuatro capturas de la Calculadora, en la propuesta del primer catálogo.
 - **Fase 8:** edad de Scratchy SEA según el cuestionario IARC. Puede salir PEGI 12, 16 o 18. Si supera la de SeaStore, hay que pedir confirmación antes de mostrarla.
 
 ## Normas del repositorio

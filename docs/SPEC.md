@@ -136,7 +136,7 @@ Al empezar una sesión: lee ambos archivos y los últimos commits, ejecuta `npm 
 
 ## 4. Catálogo
 
-Es un `catalogo.json` publicado en GitHub Pages. Cada app se define solo con datos:
+Es un `catalogo.json` publicado en GitHub Pages desde `seastore-catalogo`. Cada app se define solo con datos:
 
 ```json
 {
@@ -176,13 +176,16 @@ Es un `catalogo.json` publicado en GitHub Pages. Cada app se define solo con dat
 ```
 
 - `tipo`: `store` o `web`. Las `web` llevan `url` en lugar del bloque `store`.
-- `estado`: `publicada` o `proximamente`. Las próximas muestran la ficha sin botón de acción.
+- `estado`: `publicada` o `proximamente`. Las próximas muestran la ficha sin botón de acción. No llevan `store`, `url`, versión, novedades ni sello: así no hay enlaces falsos.
 - `paraQuien`: para quién es la app, en una frase. Se ve en la cabecera de su ficha.
 - `calculosComprobados`: opcional, solo para apps de cálculo. Las `web` indican también su `version`, para poder compararla.
 - `store`: identificador de la app en la Microsoft Store, protocolo con el que SeaStore sabe si está instalada y la abre, y versión.
 - Valida el catálogo al leerlo. Si una app tiene datos incorrectos, se omite esa y el resto sigue funcionando.
 - Guarda la última copia válida para poder usar la Biblioteca sin internet.
 - Crea un script que valide el catálogo y lo firme.
+- Se valida antes de publicarse. Al publicar no se admite ningún error, aunque SeaStore sepa omitir la app equivocada.
+- El catálogo y su firma viajan en un solo archivo, para que nunca lleguen desparejados. Lleva además un número que sube en cada firma, para rechazar uno antiguo, la fecha y la huella de cada imagen.
+- Los protocolos de mis apps empiezan por `seastore-`. El catálogo no puede abrir ninguna otra cosa de Windows.
 
 ## 5. Funciones
 
@@ -318,6 +321,8 @@ Crea un script que compruebe que cada imagen tiene el nombre y el tamaño correc
 | REBT Suite | web | publicada | `#FB923C` | Revisar y enlazar |
 | Planner SEA | web | proximamente | `#F472B6` | Solo ficha |
 
+La columna Estado es la final. Hasta que una app exista, esté revisada y se pueda obtener, va en `proximamente`.
+
 En las apps de cálculo, separa el motor de cálculo de la interfaz. El motor son funciones puras, sin nada de pantalla, y con sus propias pruebas. Así un cambio visual no puede alterar un resultado.
 
 **Ejemplos resueltos.** La Calculadora y Canalizaciones incluyen un botón "Ver ejemplo" en cada cálculo:
@@ -393,13 +398,13 @@ Las soluciones deben ser generales. No escribas código que solo sirva para pasa
 | **1. Base y diseño** | Ruta para que Windows no bloquee las apps (6.1), estructura, protecciones, skills del apartado 12, seguimiento y pantallas con datos inventados | He elegido la ruta de distribución, navego por las cuatro secciones y un fallo provocado queda bloqueado |
 | **2. Imágenes** | Iconos, portadas y animaciones, dibujados por código (apartado 11) | He aprobado cada imagen y todas tienen el tamaño y el nombre correctos |
 | **3. Calculadora eléctrica** | App completa y su paquete para la Microsoft Store | Pasan los casos del apartado 8.1 y otros 10 que haré a mano, funcionan los ejemplos y Defender no detecta nada |
-| **4. Catálogo e instalación** | Catálogo firmado; obtener por la Microsoft Store, detectar y abrir. La Calculadora tiene que estar ya en la Store | Obtengo la Calculadora desde SeaStore a través de la Store, se rechaza un catálogo manipulado y el sello desaparece al simular una versión sin revisar |
-| **5. Actualizar y desinstalar** | Apps y la propia SeaStore | Paso de la 1.0.0 a la 1.0.1 por la Store sin perder datos, también en SeaStore, y desinstalar no borra datos sin preguntar |
+| **4. Catálogo e instalación** | Catálogo firmado; obtener por la Microsoft Store, detectar y abrir. La Calculadora tiene que estar ya en la Store | Obtengo la Calculadora desde SeaStore a través de la Store, se rechaza un catálogo manipulado, el sello desaparece al simular una versión sin revisar y el botón de Descargas funciona en SeaStore empaquetada |
+| **5. Actualizar y desinstalar** | Repartida, porque de esto se encarga la Microsoft Store. El botón de Descargas pasa a la 4; los datos al desinstalar, a la 8; las actualizaciones, a la 10 | No se hace como fase aparte |
 | **6. Fichas completas** | Vídeos, capturas y animaciones | Un vídeo se reproduce en la versión instalada |
 | **7. Canalizaciones** | App web e informe en PDF | Antes de programar los cálculos me has enseñado las tablas con su apartado y página, las he comparado con el BOE, y pasan los casos resueltos a mano y los ejemplos |
-| **8. Integración** | Pídeme el zip de Scratchy SEA. Integrar Scratchy SEA, Asistente SEA, REBT Suite y ficha de Planner SEA | Cada app cumple su apartado y no contiene datos personales |
+| **8. Integración** | Pídeme el zip de Scratchy SEA. Integrar Scratchy SEA, Asistente SEA, REBT Suite y ficha de Planner SEA | Cada app cumple su apartado, no contiene datos personales y desinstalarla no borra datos sin preguntar |
 | **9. Prueba general** | Subagentes que prueban SeaStore y todas sus apps como usuarios (apartado 13) | Tengo el informe, he decidido qué se arregla y lo arreglado se ha vuelto a probar |
-| **10. Publicación** | Imágenes definitivas, paquete para la Microsoft Store, privacidad, y publicación por la ruta elegida | Alguien ajeno al proyecto la descarga, instala y usa sin ayuda y sin que Windows la bloquee |
+| **10. Publicación** | Imágenes definitivas, paquete para la Microsoft Store, privacidad, y publicación por la ruta elegida | **Antes de hacer pública SeaStore:** paso de la 1.0.0 a la 1.0.1 por la Store sin perder datos, también en SeaStore, con la app abierta y cortando la conexión. Alguien ajeno al proyecto la descarga, instala y usa sin ayuda y sin que Windows la bloquee |
 
 Dentro de cada fase, trabaja en una función cada vez: hazla, compruébala, guarda el commit y pasa a la siguiente.
 
@@ -652,12 +657,12 @@ No instales ninguna otra skill, plugin ni servidor MCP sin preguntarme. Si propo
 
 ### Skills propias
 
-Créalas en `.claude/skills/` cuando llegue su fase, cortas y probadas con un caso real:
+Créalas en `.claude/skills/` cuando llegue su fase, cortas y probadas con un caso real. `/anadir-app` y `/publicar-version` van en `seastore-catalogo`:
 
 | Skill | Qué hace | Fase |
 |---|---|---|
 | `/comprobar-calculo` | Contrasta un cálculo con su fuente, lo resuelve por un segundo método y prueba los casos límite. Informa de las diferencias sin modificar nada | 3 |
-| `/anadir-app` | Pide los datos de una app nueva, prepara su ficha e imágenes, y valida y firma el catálogo sin tocar el código de SeaStore. Nunca activa el sello sin mi confirmación | 4 |
+| `/anadir-app` | Pide los datos de una app nueva, prepara su ficha e imágenes, valida el catálogo y lo deja listo para que lo firme yo, sin tocar el código de SeaStore. Nunca activa el sello sin mi confirmación | 4 |
 | `/publicar-version` | Sigue la lista del apartado 6.1, actualiza versión y novedades, y prepara la publicación | 4 |
 
 `/anadir-app` y `/publicar-version` solo puedo iniciarlas yo (`disable-model-invocation: true`), y paran para pedir mi confirmación antes de publicar nada.
