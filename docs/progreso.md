@@ -14,7 +14,7 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 | Parte | Contenido | Estado |
 |---|---|---|
-| 1 | El catálogo en `seastore-catalogo`, validado y publicado | En marcha |
+| 1 | El catálogo en `seastore-catalogo`, validado y publicado | Terminada |
 | 2 | La firma | Pendiente |
 | 3 | SeaStore lee el catálogo | Pendiente |
 | 4 | Obtener, detectar y abrir la Calculadora | Pendiente |
@@ -262,10 +262,21 @@ Lo que pedirá la Microsoft Store al preparar el paquete (MSIX), según Microsof
 
 Fuentes: [iconos de apps de Windows](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction), [imágenes de la ficha de la Store](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/screenshots-and-images).
 
+## Catálogo (fase 4, parte 1)
+
+- **Repositorio:** [SeaStoreApp/seastore-catalogo](https://github.com/SeaStoreApp/seastore-catalogo), público, sin librerías y sin ninguna clave. Lo publicado está en `https://seastoreapp.github.io/seastore-catalogo/catalogo.json`, todavía sin firma. SeaStore no lo lee hasta la parte 3.
+- **Validador:** `validador/validar.ts` no importa nada, porque en la parte 3 se copia igual a SeaStore. Distingue problemas, que dejan fuera la app, y avisos, que no. Para publicar no se admite ninguno de los dos.
+- **Imágenes:** los iconos y las portadas se traen de aquí con `npm run imagenes`, solo si están en `aprobadas.json`. Las capturas se dejan a mano. Se comprueban las medidas, que el PNG no lleve datos escondidos y su huella.
+- **El sello** lo vigila `tests/sellos.test.mjs`, con la lista de versiones confirmadas vacía.
+- **La regla «Proteger main»** es la misma que la de SeaStore, y la página se publica con GitHub Actions.
+- **Probado:** los 17 archivos publicados son idénticos a los del repositorio, y una propuesta con un enlace falso salió en rojo y no se pudo unir.
+- **GitHub tarda** alrededor de un minuto en enseñar sin sesión los cambios de sus ajustes: conviene mirar dos veces antes de darlos por mal hechos.
+- **Para la parte 3:** `datos.ts` y sus imágenes siguen aquí. La ficha de la Calculadora pasa de cuatro a seis funciones y de dos a cuatro capturas: hay que mirar cómo queda.
+
 ## Pendiente de decidir
 
 - **Fase 8:** dónde guardan sus datos Scratchy SEA y Asistente SEA. La Calculadora no guarda nada. Al desinstalar una app de la Store, Windows puede borrar los que guarda en su carpeta privada, y la especificación pide no borrarlos sin preguntar.
-- **Fase 4, parte 1:** los textos de las seis fichas y las cuatro capturas de la Calculadora, en la propuesta del primer catálogo.
+- **Fases 7 y 8:** los textos de las cinco fichas próximas siguen siendo un borrador. Se revisan cuando exista cada app.
 - **Fase 8:** edad de Scratchy SEA según el cuestionario IARC. Puede salir PEGI 12, 16 o 18. Si supera la de SeaStore, hay que pedir confirmación antes de mostrarla.
 
 ## Normas del repositorio
