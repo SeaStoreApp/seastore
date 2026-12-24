@@ -8,6 +8,8 @@ La única especificación válida es `docs/SPEC.md`. Aquí solo se apunta qué s
 
 **Fase 2, las imágenes:** terminada. Todas sus funciones están verificadas, salvo `imagenes-cupo`, aparcada con Cloudflare.
 
+**Fase 3, la Calculadora eléctrica:** en marcha, en [su propio repositorio](https://github.com/SeaStoreApp/calculadora-electrica). Allí están su especificación, sus funciones y su progreso.
+
 | Parte | Contenido | Estado |
 |---|---|---|
 | 1 | Muestra: icono y portada de la Calculadora | Aprobada el 2026-12-23 |
@@ -62,6 +64,8 @@ El plan aprobado de las partes 1 a 8 de la fase 1 está en [plan-fase-1.md](plan
 | 2026-12-23 | Se publican el nombre del autor de los commits y los documentos de `docs/` | Aprobado antes de subir nada, tras revisar todo el historial |
 | 2026-12-23 | Las imágenes se dibujan por código y no con Cloudflare, que queda aparcado | Lo decidió quien lleva el proyecto, por la calidad del pulpo, la boya y el logo |
 | 2026-12-23 | El logo se queda en 32×32 y la Tienda, con su mar de la fase 1 | Ya estaban aprobados. La especificación pedía un logo de 64×64 y un fondo nuevo de tres capas |
+| 2026-12-24 | El apartado 8.1 y las 15 funciones de la fase 3 pasan al repositorio de la Calculadora | Cada requisito tiene un solo sitio válido. La tabla aprobada está en su `docs/traslado.md` |
+| 2026-12-24 | La Calculadora copia la base de SeaStore en vez de compartirla | Un cambio hecho para la Tienda no puede alterar la Calculadora. Un fallo en lo copiado se arregla en los dos sitios. Se revisa en la fase 7, con Canalizaciones |
 
 Fuentes: [normas de la Microsoft Store 7.20](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies), [opciones de firma](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options), [condiciones de SignPath](https://signpath.org/terms.html).
 
@@ -233,8 +237,9 @@ Fuentes: [iconos de apps de Windows](https://learn.microsoft.com/en-us/windows/a
 
 ## Pendiente de decidir
 
-- **Antes de la fase 3:** dónde guarda cada app sus datos. Al desinstalar una app de la Store, Windows puede borrar los que guarda en su carpeta privada, y la especificación pide no borrarlos sin preguntar.
-- **Fase 4:** comprobar si la Calculadora se puede publicar con visibilidad limitada.
+- **Fase 8:** dónde guardan sus datos Scratchy SEA y Asistente SEA. La Calculadora no guarda nada. Al desinstalar una app de la Store, Windows puede borrar los que guarda en su carpeta privada, y la especificación pide no borrarlos sin preguntar.
+- **Fase 4:** cuándo pasa la Calculadora de privada a pública. La Store admite [publicarla solo para ciertas cuentas](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/visibility-options), pero una vez pública ya no se puede volver atrás.
+- **Fase 4:** el texto de la ficha de la Calculadora. El borrador dice que Ohm calcula solo la intensidad, y calculará también la tensión y la resistencia.
 - **Fase 8:** edad de Scratchy SEA según el cuestionario IARC. Puede salir PEGI 12, 16 o 18. Si supera la de SeaStore, hay que pedir confirmación antes de mostrarla.
 
 ## Normas del repositorio
